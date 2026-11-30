@@ -84,11 +84,11 @@ Copy `docker/local/.env.example` to `docker/local/.env` to override default port
 
 ### Keycloak setup
 
-El compose local importa solo la realm `mab` desde `docker/local/kc-exports/mab-dev-realm.json` la primera vez que arranca Keycloak (si la realm ya existe, el import se salta). Queda configurado el SMTP de prueba, los clientes y el cliente `restapi` con su service account, roles de `realm-management` y el client scope `kc-admin-api` que Keycloak 26.8.2+ exige para la Admin API.
+El compose local importa solo la realm `mab` desde `docker/local/kc-exports/mab-dev-realm.json` la primera vez que arranca Keycloak (si la realm ya existe, el import se salta). Queda configurado el SMTP de prueba, los clientes, y `admin-dashboard` (el `KC_ADMIN_CLIENT_ID` de la restapi: login del dashboard + service account) con sus roles de `realm-management` y el client scope `kc-admin-api` que Keycloak 26.8.2+ exige para la Admin API.
 
 Después de levantarlo, entrar a `http://localhost:8080` con admin / admin (configurable en `docker/local/.env`) y:
 
-1. En la realm `mab`: Clients → `restapi` → Credentials → **Regenerate**, y copiar el secret a `KC_ADMIN_CLIENT_SECRET` del `.env` de la restapi. Lo mismo con `admin-dashboard` si se usa.
+1. En la realm `mab`: Clients → `admin-dashboard` → Credentials → **Regenerate**, y copiar el secret a `KC_ADMIN_CLIENT_SECRET` del `.env` de la restapi.
 2. Crear los usuarios a mano: el export no trae usuarios (salvo el service account) ni secrets reales.
 
 Si se cambia la configuración de la realm y se quiere compartir, hay que volver a exportarla a ese mismo archivo (sin secrets ni llaves).

@@ -100,12 +100,6 @@
                 "client": "account-console",
                 "roles": ["manage-account", "view-groups"]
             }
-        ],
-        "realm-management": [
-            {
-                "client": "restapi",
-                "roles": ["manage-realm", "view-realm", "manage-users", "view-users", "query-users"]
-            }
         ]
     },
     "clients": [
@@ -236,7 +230,7 @@
             "standardFlowEnabled": true,
             "implicitFlowEnabled": false,
             "directAccessGrantsEnabled": false,
-            "serviceAccountsEnabled": false,
+            "serviceAccountsEnabled": true,
             "publicClient": false,
             "frontchannelLogout": true,
             "protocol": "openid-connect",
@@ -259,7 +253,16 @@
             "authenticationFlowBindingOverrides": {},
             "fullScopeAllowed": true,
             "nodeReRegistrationTimeout": -1,
-            "defaultClientScopes": ["web-origins", "acr", "profile", "roles", "basic", "email"],
+            "defaultClientScopes": [
+                "web-origins",
+                "acr",
+                "profile",
+                "roles",
+                "basic",
+                "email",
+                "service_account",
+                "kc-admin-api"
+            ],
             "optionalClientScopes": ["address", "phone", "organization", "offline_access", "microprofile-jwt"]
         },
         {
@@ -419,47 +422,6 @@
             ],
             "defaultClientScopes": [],
             "optionalClientScopes": []
-        },
-        {
-            "id": "b50e8d10-f67b-4a20-a6d4-989ecc65d189",
-            "clientId": "restapi",
-            "name": "restapi",
-            "description": "REST API service account (Keycloak Admin API)",
-            "surrogateAuthRequired": false,
-            "enabled": true,
-            "alwaysDisplayInConsole": false,
-            "clientAuthenticatorType": "client-secret",
-            "secret": "**********",
-            "redirectUris": [],
-            "webOrigins": [],
-            "notBefore": 0,
-            "bearerOnly": false,
-            "consentRequired": false,
-            "standardFlowEnabled": false,
-            "implicitFlowEnabled": false,
-            "directAccessGrantsEnabled": false,
-            "serviceAccountsEnabled": true,
-            "publicClient": false,
-            "frontchannelLogout": false,
-            "protocol": "openid-connect",
-            "attributes": {
-                "realm_client": "false",
-                "client.secret.creation.time": "1796065203"
-            },
-            "authenticationFlowBindingOverrides": {},
-            "fullScopeAllowed": false,
-            "nodeReRegistrationTimeout": -1,
-            "defaultClientScopes": [
-                "web-origins",
-                "service_account",
-                "acr",
-                "kc-admin-api",
-                "profile",
-                "roles",
-                "basic",
-                "email"
-            ],
-            "optionalClientScopes": ["address", "phone", "organization", "offline_access", "microprofile-jwt"]
         }
     ],
     "clientScopes": [
@@ -2241,13 +2203,12 @@
     },
     "users": [
         {
-            "id": "9f69a26d-ed21-4bfe-b410-02dd5fec5d12",
-            "username": "service-account-restapi",
+            "username": "service-account-admin-dashboard",
             "emailVerified": false,
             "enabled": true,
             "createdTimestamp": 1796065203681,
             "totp": false,
-            "serviceAccountClientId": "restapi",
+            "serviceAccountClientId": "admin-dashboard",
             "credentials": [],
             "disableableCredentialTypes": [],
             "requiredActions": [],
