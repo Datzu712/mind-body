@@ -1,0 +1,33 @@
+{
+    "$schema": "../../node_modules/oxlint/configuration_schema.json",
+    "extends": ["../../.oxlintrc.json"],
+    "plugins": ["typescript", "import", "node", "promise"],
+    "env": {
+        "node": true
+    },
+    "ignorePatterns": ["dist/**", "drizzle/**", "**/*.js", "**/*.cjs", "**/*.mjs"],
+    "rules": {
+        "promise/avoid-new": ["error"],
+        "promise/param-names": ["error"],
+        "node/handle-callback-err": ["error", "^(err|error)$"],
+        "node/no-exports-assign": ["error"],
+        "node/no-new-require": ["error"],
+        "node/no-path-concat": ["error"]
+    },
+    "overrides": [
+        {
+            "files": ["tests/**"],
+            "env": {
+                "vitest": true
+            },
+            "rules": {
+                "typescript/no-unsafe-argument": "off",
+                "typescript/no-unsafe-assignment": "off",
+                "typescript/no-unsafe-call": "off",
+                "typescript/no-unsafe-member-access": "off",
+                "typescript/no-unsafe-return": "off",
+                "typescript/unbound-method": "off"
+            }
+        }
+    ]
+}
