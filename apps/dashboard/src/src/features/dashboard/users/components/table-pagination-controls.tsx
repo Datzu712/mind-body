@@ -1,4 +1,4 @@
-import { type RowData, type Table as TTable } from '@tanstack/react-table';
+import type { RowData, Table as TTable } from '@tanstack/react-table';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';

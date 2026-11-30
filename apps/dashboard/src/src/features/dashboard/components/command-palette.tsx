@@ -35,7 +35,7 @@ const navItems: NavItem[] = [
     { group: 'Entrenamiento', title: 'Rutinas', href: '/dashboard/routines', icon: ClipboardList },
 ];
 
-const groups: NavItem['group'][] = ['Principal', 'Entrenamiento'];
+const groups: Array<NavItem['group']> = ['Principal', 'Entrenamiento'];
 
 interface CommandPaletteProps {
     open: boolean;

@@ -7,7 +7,11 @@ import { cn } from '@/lib/utils';
 import { useRecentReservations } from '../stats/hooks';
 import type { ReservationStatus } from '../stats/types';
 
-type StatusMeta = { icon: typeof Activity; label: string; color: string };
+interface StatusMeta {
+    icon: typeof Activity;
+    label: string;
+    color: string;
+}
 
 const statusMeta: Record<ReservationStatus, StatusMeta> = {
     CONFIRMED: { icon: CalendarCheck, label: 'reservó', color: 'bg-primary/20 text-primary' },

@@ -18,7 +18,7 @@ export const Route = createFileRoute('/dashboard/')({
  * happen in person and the system never records money, so any figure here would
  * be invented.
  */
-const KPIS: { key: keyof StatsOverview; label: string; icon: string }[] = [
+const KPIS: Array<{ key: keyof StatsOverview; label: string; icon: string }> = [
     { key: 'activeMembers', label: 'Miembros activos', icon: 'users' },
     { key: 'reservationsToday', label: 'Reservas hoy', icon: 'calendar' },
     { key: 'sessionsToday', label: 'Sesiones hoy', icon: 'calendar' },

@@ -12,7 +12,7 @@ export const Route = createFileRoute('/dashboard')({
         try {
             const user = await context.queryClient.ensureQueryData({
                 queryKey: AUTH_QUERY_KEY,
-                queryFn: () => apiFetch<AuthUser>('/api/v1/auth/me'),
+                queryFn: async () => apiFetch<AuthUser>('/api/v1/auth/me'),
                 staleTime: 1000 * 60 * 5,
             });
             return { user };

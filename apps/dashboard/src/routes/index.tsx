@@ -30,7 +30,7 @@ export const Route = createFileRoute('/')({
 
 const HERO_FACTS = ['Todo el gimnasio en un panel', 'Tus miembros reservan desde el celular', 'Sin instalar nada'];
 
-const APP_FEATURES: { icon: LucideIcon; text: string }[] = [
+const APP_FEATURES: Array<{ icon: LucideIcon; text: string }> = [
     { icon: CalendarClock, text: 'Reserva, cancela y reprograma clases desde el celular.' },
     { icon: ListChecks, text: 'Sigue la rutina que le asignó su entrenador, ejercicio por ejercicio.' },
     { icon: TrendingUp, text: 'Registra sus medidas y ve su progreso mes a mes.' },
@@ -38,7 +38,7 @@ const APP_FEATURES: { icon: LucideIcon; text: string }[] = [
     { icon: HeartPulse, text: 'Sus pasos y calorías del día se registran solos.' },
 ];
 
-const TRUST: { icon: LucideIcon; title: string; text: string }[] = [
+const TRUST: Array<{ icon: LucideIcon; title: string; text: string }> = [
     {
         icon: KeyRound,
         title: 'Cada quien con su cuenta',

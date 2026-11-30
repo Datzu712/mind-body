@@ -85,9 +85,12 @@ function RoutineBuilderPage() {
                     aria-label={`Agregar ${exercise.name}`}
                     disabled={chat.isStreaming || addExercise.isPending}
                     onClick={() => {
-                        addExercise
-                            .mutateAsync({ exerciseId: exercise.id })
-                            .catch((e: Error) => sileo.error({ title: 'No se pudo agregar', description: e.message }));
+                        addExercise.mutateAsync({ exerciseId: exercise.id }).catch((e: unknown) =>
+                            sileo.error({
+                                title: 'No se pudo agregar',
+                                description: e instanceof Error ? e.message : String(e),
+                            }),
+                        );
                     }}
                 >
                     <Plus className="h-4 w-4" />

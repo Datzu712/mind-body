@@ -22,7 +22,7 @@ interface UsersActiveFiltersProps {
 }
 
 export function UsersActiveFilters({ filters, onChange }: UsersActiveFiltersProps) {
-    const chips: { key: keyof UsersFilters; label: string }[] = [];
+    const chips: Array<{ key: keyof UsersFilters; label: string }> = [];
     if (filters.name) chips.push({ key: 'name', label: `Nombre: ${filters.name}` });
     if (filters.email) chips.push({ key: 'email', label: `Email: ${filters.email}` });
     if (filters.phone) chips.push({ key: 'phone', label: `Teléfono: ${filters.phone}` });

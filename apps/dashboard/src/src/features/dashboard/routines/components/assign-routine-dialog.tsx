@@ -68,7 +68,9 @@ export function AssignRoutineDialog({ routineId, routineName, open, onOpenChange
                 });
                 onOpenChange(false);
             })
-            .catch((e: Error) => sileo.error({ title: 'No se pudo asignar', description: e.message }));
+            .catch((e: unknown) =>
+                sileo.error({ title: 'No se pudo asignar', description: e instanceof Error ? e.message : String(e) }),
+            );
     };
 
     return (

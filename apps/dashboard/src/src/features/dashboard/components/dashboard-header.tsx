@@ -25,7 +25,7 @@ import { SidebarTrigger } from '@/components/ui/sidebar';
 import { CommandPalette } from '@/src/features/dashboard/components/command-palette';
 
 interface DashboardHeaderProps {
-    breadcrumbs?: { label: string; href?: string }[];
+    breadcrumbs?: Array<{ label: string; href?: string }>;
 }
 
 const notifications = [

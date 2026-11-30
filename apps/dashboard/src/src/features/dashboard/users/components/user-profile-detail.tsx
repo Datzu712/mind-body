@@ -69,10 +69,10 @@ export function UserProfileDetail({ user, profileType, isOwnProfile = false }: U
                 emergencyContactPhone: v.emergencyContactPhone,
                 notes: v.notes,
             };
-            if (hasChanges(data, user.memberProfile)) profileMutate = () => updateMember.mutateAsync(data);
+            if (hasChanges(data, user.memberProfile)) profileMutate = async () => updateMember.mutateAsync(data);
         } else if (profileType === 'TRAINER' && user.trainerProfile) {
             const data = { specialty: v.specialty, biography: v.biography };
-            if (hasChanges(data, user.trainerProfile)) profileMutate = () => updateTrainer.mutateAsync(data);
+            if (hasChanges(data, user.trainerProfile)) profileMutate = async () => updateTrainer.mutateAsync(data);
         }
 
         const userChanged = Object.keys(userPayload).length > 0;

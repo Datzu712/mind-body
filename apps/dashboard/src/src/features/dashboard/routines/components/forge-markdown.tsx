@@ -56,8 +56,10 @@ const components: Components = {
 /** Markdown de las respuestas de Forge. remark-breaks: los LLM usan saltos
  *  simples esperando <br> (convención de chat). memo: durante el stream solo
  *  re-parsea el mensaje que está creciendo, no todo el historial. */
-export const ForgeMarkdown = memo(({ content }: { content: string }) => (
+const ForgeMarkdownView = ({ content }: { content: string }) => (
     <ReactMarkdown remarkPlugins={[remarkGfm, remarkBreaks]} components={components}>
         {content}
     </ReactMarkdown>
-));
+);
+
+export const ForgeMarkdown = memo(ForgeMarkdownView);

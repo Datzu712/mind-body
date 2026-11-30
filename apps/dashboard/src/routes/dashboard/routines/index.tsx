@@ -40,7 +40,12 @@ function ArchiveRunner({ routine, onDone }: { routine: RoutineSummary; onDone: (
                 update
                     .mutateAsync({ status: 'ARCHIVED' })
                     .then(() => sileo.success({ title: 'Rutina archivada' }))
-                    .catch((e: Error) => sileo.error({ title: 'No se pudo archivar', description: e.message }))
+                    .catch((e: unknown) =>
+                        sileo.error({
+                            title: 'No se pudo archivar',
+                            description: e instanceof Error ? e.message : String(e),
+                        }),
+                    )
                     .finally(onDone);
             }}
         />
@@ -71,7 +76,12 @@ function RoutinesPage() {
         createRoutine
             .mutateAsync({})
             .then((created) => openBuilder(created.id))
-            .catch((e: Error) => sileo.error({ title: 'No se pudo crear la rutina', description: e.message }));
+            .catch((e: unknown) =>
+                sileo.error({
+                    title: 'No se pudo crear la rutina',
+                    description: e instanceof Error ? e.message : String(e),
+                }),
+            );
     };
 
     return (
@@ -169,7 +179,12 @@ function RoutinesPage() {
                         deleteRoutine
                             .mutateAsync(toDelete.id)
                             .then(() => sileo.success({ title: 'Rutina eliminada' }))
-                            .catch((e: Error) => sileo.error({ title: 'No se pudo eliminar', description: e.message }))
+                            .catch((e: unknown) =>
+                                sileo.error({
+                                    title: 'No se pudo eliminar',
+                                    description: e instanceof Error ? e.message : String(e),
+                                }),
+                            )
                             .finally(() => setToDelete(null));
                     }}
                 />

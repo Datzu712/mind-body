@@ -144,7 +144,7 @@ export function createUsersColumns(
     onNavigate: (path: string) => void,
     onCreateProfile: (user: UserBase, type: ProfileType) => void,
     canCreateProfile: boolean,
-): ColumnDef<UsersTableFeatures, UserBase>[] {
+): Array<ColumnDef<UsersTableFeatures, UserBase>> {
     return [
         {
             accessorKey: 'fullName',
