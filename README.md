@@ -122,10 +122,10 @@ La restapi dentro de su flujo principal SOLO valida tokens que lleguen en las co
 ## Common tasks
 
 ```sh
-pnpm lint          # ESLint across all apps
+pnpm lint          # oxlint across all apps
 pnpm typecheck   # TypeScript check across all apps
-pnpm format        # Prettier format
-pnpm format:check  # Prettier check
+pnpm format        # oxfmt format (also sorts imports)
+pnpm format:check  # oxfmt check
 pnpm build         # Build all apps
 ```
 
