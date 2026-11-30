@@ -1,6 +1,7 @@
 import { Inject, Injectable, Logger } from '@nestjs/common';
 import { openai, type OpenAIResponsesProviderOptions } from '@ai-sdk/openai';
-import { type ModelMessage, stepCountIs, streamText } from 'ai';
+import { type ModelMessage, isStepCount, streamText } from 'ai';
+import { turnResponseMessages } from '@/utils/turn-messages';
 import type Redis from 'ioredis';
 
 import { TypedConfigService } from '@/config/typed-config.service';
@@ -125,7 +126,7 @@ export class RoutinesForgeService {
         } satisfies OpenAIResponsesProviderOptions;
 
         const result = streamText({
-            // AI SDK 6 usa Responses API por defecto; se deja explícito porque
+            // El AI SDK usa Responses API por defecto; se deja explícito porque
             // Forge combina razonamiento con varias tools en el mismo turno.
             model: openai.responses(modelId),
             system: buildForgeSystemPrompt(draft, readOnly, editedOutsideChat),
@@ -141,7 +142,7 @@ export class RoutinesForgeService {
                     ...mutationPermissions,
                 }),
             },
-            stopWhen: stepCountIs(FORGE_MAX_STEPS),
+            stopWhen: isStepCount(FORGE_MAX_STEPS),
             onStepFinish: ({ toolCalls }) => {
                 if (toolCalls?.length) {
                     this.logger.debug(`forge tools: ${toolCalls.map((c) => c.toolName).join(', ')}`);
@@ -214,7 +215,7 @@ export class RoutinesForgeService {
             };
         }
 
-        const { messages: responseMessages } = await result.response;
+        const responseMessages = await turnResponseMessages(result);
         try {
             // Se guarda el updatedAt POST-turno (incluye las escrituras de este
             // turno) para poder detectar ediciones manuales antes del próximo.

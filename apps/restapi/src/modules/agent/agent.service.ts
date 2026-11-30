@@ -1,6 +1,7 @@
 import { Inject, Injectable, Logger } from '@nestjs/common';
 import { openai, type OpenAIResponsesProviderOptions } from '@ai-sdk/openai';
-import { type ModelMessage, stepCountIs, streamText, tool } from 'ai';
+import { type ModelMessage, isStepCount, streamText, tool } from 'ai';
+import { turnResponseMessages } from '@/utils/turn-messages';
 import { z } from 'zod';
 import type Redis from 'ioredis';
 import { DateTime } from 'luxon';
@@ -81,7 +82,7 @@ export class AgentService {
                 ...buildExerciseCatalogTools(this.exercises, (t, e) => this.toolError(t, e)),
                 ...this.buildUserTools(currentUser, actor),
             },
-            stopWhen: stepCountIs(5),
+            stopWhen: isStepCount(5),
             onStepFinish: ({ toolCalls, toolResults }) => {
                 if (toolCalls?.length) {
                     this.logger.debug(`tools called: ${toolCalls.map((c) => c.toolName).join(', ')}`);
@@ -94,7 +95,7 @@ export class AgentService {
             yield token;
         }
 
-        const { messages: responseMessages } = await result.response;
+        const responseMessages = await turnResponseMessages(result);
         await this.saveHistory(currentUser.keycloakSubject, [...inputMessages, ...responseMessages]);
     }
 
