@@ -3,7 +3,7 @@ import { Body, Controller, Delete, Get, HttpCode, Param, ParseUUIDPipe, Patch, P
 import { DASHBOARD_ROLES, Role } from '@/common/constant/roles.constant';
 import { CurrentUser } from '@/common/decorators/current-user.decorator';
 import { Roles } from '@/common/decorators/roles.decorator';
-import { type User } from '@/infra/database/pg/schemas/schema';
+import type { User } from '@/infra/database/pg/schemas/schema';
 
 import {
     AddRoutineExerciseDto,

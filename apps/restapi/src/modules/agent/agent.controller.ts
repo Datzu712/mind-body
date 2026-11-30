@@ -4,7 +4,7 @@ import type { FastifyReply } from 'fastify';
 import type { Actor } from '@/common/auth/actor';
 import { CurrentActor } from '@/common/decorators/current-actor.decorator';
 import { CurrentUser } from '@/common/decorators/current-user.decorator';
-import { type User } from '@/infra/database/pg/schemas/schema';
+import type { User } from '@/infra/database/pg/schemas/schema';
 import { openSseStream } from '@/utils/sse';
 
 import { Public } from '../auth/decorators/public-endpoint.decorator';

@@ -18,9 +18,9 @@ const draft = (exercises: RoutineDetailDto['exercises'] = []): RoutineDetailDto 
     exercises,
 });
 
-type ExecutableTool = {
-    execute?: (input: never, options: { toolCallId: string; messages: never[] }) => Promise<unknown> | unknown;
-};
+interface ExecutableTool {
+    execute?: (input: never, options: { toolCallId: string; messages: never[] }) => unknown;
+}
 
 async function execute(tools: object, name: string, input: unknown): Promise<unknown> {
     const selected = (tools as Record<string, ExecutableTool>)[name];

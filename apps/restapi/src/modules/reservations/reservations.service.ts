@@ -591,8 +591,9 @@ export class ReservationsService {
 
     private async lockSession(tx: DbTx, id: string): Promise<ClassSessionRow> {
         const [session] = await tx.select().from(classSessionsInApp).where(eq(classSessionsInApp.id, id)).for('update');
-        if (!session)
+        if (!session) {
             throw new DomainHttpException(404, 'SESSION_NOT_FOUND', 'La sesión no existe.', { sessionId: id });
+        }
         return session;
     }
 
@@ -641,7 +642,7 @@ export class ReservationsService {
             .innerJoin(usersInApp, eq(membersInApp.userId, usersInApp.id))
             .where(viewerUserId ? eq(membersInApp.userId, viewerUserId) : eq(membersInApp.id, memberId!));
         const row = rows[0];
-        if (!row || row.member.status !== 'ACTIVE' || row.member.deletedAt || row.userStatus !== 'ACTIVE') {
+        if (row?.member.status !== 'ACTIVE' || row.member.deletedAt || row.userStatus !== 'ACTIVE') {
             throw new DomainHttpException(
                 409,
                 'MEMBER_PROFILE_REQUIRED',

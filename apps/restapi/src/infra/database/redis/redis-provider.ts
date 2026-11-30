@@ -33,7 +33,7 @@ export const redisProvider: Provider = {
         client = new Redis(configModule.getOrThrow('REDIS_URL'), {
             reconnectOnError: (error) => {
                 const targetError = 'READONLY';
-                if (error.message.slice(0, targetError.length) === targetError) {
+                if (error.message.startsWith(targetError)) {
                     return true;
                 }
                 return false;

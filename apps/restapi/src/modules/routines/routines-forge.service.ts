@@ -65,10 +65,10 @@ export class RoutinesForgeService {
 
     /** Conversación visible para hidratar el panel: solo texto user/assistant,
      *  sin tool calls ni resultados (esos son internos del modelo). */
-    async getChatHistory(routineId: string): Promise<{ role: 'user' | 'assistant'; content: string }[]> {
+    async getChatHistory(routineId: string): Promise<Array<{ role: 'user' | 'assistant'; content: string }>> {
         await this.routines.detail(routineId); // 404 si la rutina no existe
         const { messages } = await this.loadHistory(routineId);
-        const out: { role: 'user' | 'assistant'; content: string }[] = [];
+        const out: Array<{ role: 'user' | 'assistant'; content: string }> = [];
         for (const m of messages) {
             if (m.role !== 'user' && m.role !== 'assistant') continue;
             const content =

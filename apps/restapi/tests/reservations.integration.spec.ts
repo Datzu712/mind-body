@@ -34,14 +34,14 @@ import { ClassesService } from '@/modules/classes/classes.service';
 import { SessionMaterializerService } from '@/modules/classes/session-materializer.service';
 import { ReservationsService } from '@/modules/reservations/reservations.service';
 
-const BASE_URL = process.env['DATABASE_URL'];
+const BASE_URL = process.env.DATABASE_URL;
 const SCRATCH_DB = 'mab_reservations_int_test';
 const runIf = BASE_URL ? describe : describe.skip;
 
 // En local se salta sin ruido, pero en CI un "skipped" se lee como "passed" y
 // aquí viven las pruebas de autorización a nivel de servicio: si falta la BD,
 // que truene.
-if (!BASE_URL && process.env['CI']) {
+if (!BASE_URL && process.env.CI) {
     throw new Error('DATABASE_URL es obligatorio en CI: la suite de integración de reservas no puede saltarse.');
 }
 
@@ -120,8 +120,8 @@ runIf('reservations backend (PostgreSQL real)', () => {
             .values({
                 classSeriesId: seriesId,
                 originDate: startsAt.setZone('America/Costa_Rica').toISODate()!,
-                startsAt: startsAt.toISO()!,
-                endsAt: startsAt.plus({ minutes: 60 }).toISO()!,
+                startsAt: startsAt.toISO(),
+                endsAt: startsAt.plus({ minutes: 60 }).toISO(),
                 className: 'Seed',
                 description: '',
                 trainerId,
@@ -181,9 +181,9 @@ runIf('reservations backend (PostgreSQL real)', () => {
         await migrate(drizzle(migrator), { migrationsFolder: './drizzle' });
         await migrator.end();
 
-        process.env['DATABASE_URL'] = url;
+        process.env.DATABASE_URL = url;
         drizzleService = new DrizzleService();
-        process.env['DATABASE_URL'] = BASE_URL;
+        process.env.DATABASE_URL = BASE_URL;
 
         clock = new ClockService(fakeConfig);
         materializer = new SessionMaterializerService(drizzleService, clock, fakeConfig);
@@ -290,7 +290,7 @@ runIf('reservations backend (PostgreSQL real)', () => {
         const failed = outcomes.filter((o) => o.status === 'rejected');
         expect(ok).toHaveLength(1);
         expect(failed).toHaveLength(1);
-        const reason = (failed[0] as PromiseRejectedResult).reason as DomainHttpException;
+        const reason = failed[0].reason as DomainHttpException;
         expect((reason.getResponse() as { code: string }).code).toBe('SESSION_FULL');
     });
 
@@ -524,7 +524,7 @@ runIf('reservations backend (PostgreSQL real)', () => {
                 memberId: member.memberId,
                 status: 'CONFIRMED',
                 statusReason: 'MEMBER_BOOKED',
-                confirmedAt: DateTime.now().minus({ hours: 5 }).toISO()!,
+                confirmedAt: DateTime.now().minus({ hours: 5 }).toISO(),
                 createdByUserId: member.userId,
             })
             .returning();

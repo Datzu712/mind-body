@@ -8,7 +8,7 @@ import { z } from 'zod';
 import type { Actor } from '@/common/auth/actor';
 import { ClockService } from '@/common/clock/clock.service';
 import { TypedConfigService } from '@/config/typed-config.service';
-import { type User } from '@/infra/database/pg/schemas/schema';
+import type { User } from '@/infra/database/pg/schemas/schema';
 import { REDIS_KEY } from '@/infra/database/redis/redis-provider';
 import { ActivityService } from '@/modules/activity/activity.service';
 import { ClassSessionsService } from '@/modules/class-sessions/class-sessions.service';

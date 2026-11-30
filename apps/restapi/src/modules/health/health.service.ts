@@ -35,7 +35,7 @@ export class HealthService {
         return this.runHealthCheck(async () => {
             await Promise.race([
                 this.drizzle.db.execute('SELECT 1+1;'),
-                new Promise((_, reject) =>
+                new Promise((_resolve, reject) =>
                     setTimeout(() => reject(new Error('Database query timeout')), this.GENERAL_HEALTH_TTL_MS),
                 ),
             ]);
@@ -46,7 +46,7 @@ export class HealthService {
         return this.runHealthCheck(async () => {
             const r = await Promise.race([
                 this.redis.ping(),
-                new Promise((_, reject) =>
+                new Promise((_resolve, reject) =>
                     setTimeout(() => reject(new Error('Redis ping timeout')), this.GENERAL_HEALTH_TTL_MS),
                 ),
             ]);

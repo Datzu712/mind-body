@@ -13,7 +13,7 @@ export class DrizzleService implements OnModuleDestroy, OnModuleInit {
     readonly db: PostgresJsDatabase<typeof fullSchema>;
 
     constructor() {
-        this.client = postgres(process.env['DATABASE_URL'] ?? '');
+        this.client = postgres(process.env.DATABASE_URL ?? '');
         this.db = drizzle(this.client, { schema: fullSchema, casing: 'snake_case' });
     }
 

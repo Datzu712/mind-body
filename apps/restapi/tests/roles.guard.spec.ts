@@ -21,7 +21,11 @@ type Handler = (...args: any[]) => unknown;
 // Real Reflector reading real @Roles()/@Public() metadata off the actual controller
 // classes — this is a regression guard: if `@Roles(...)` is ever removed from one of
 // these production handlers, the corresponding case below fails immediately.
-function makeContext(handler: Handler, cls: Function, roles: AppRole[] | undefined): ExecutionContext {
+function makeContext(
+    handler: Handler,
+    cls: abstract new (...args: never[]) => unknown,
+    roles: AppRole[] | undefined,
+): ExecutionContext {
     const request = { roles } as unknown as FastifyRequest;
     return {
         getHandler: () => handler,
@@ -39,7 +43,7 @@ const guard = new RolesGuard(new Reflector());
 interface Case {
     label: string;
     handler: Handler;
-    cls: Function;
+    cls: abstract new (...args: never[]) => unknown;
     roles: AppRole[] | undefined;
     allowed: boolean;
 }

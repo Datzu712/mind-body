@@ -485,7 +485,7 @@ export class RoutinesService {
      */
     async listAssignedMembers(
         routineId: string,
-    ): Promise<{ memberId: string; fullName: string; assignedAt: string }[]> {
+    ): Promise<Array<{ memberId: string; fullName: string; assignedAt: string }>> {
         await this.ensureExists(routineId);
 
         return this.drizzle.db
@@ -649,7 +649,7 @@ export class RoutinesService {
     private toDetail(
         routine: RoutineRow,
         createdByName: string | null,
-        rows: { item: ItemRow; exercise: ExerciseRow }[],
+        rows: Array<{ item: ItemRow; exercise: ExerciseRow }>,
     ): RoutineDetailDto {
         return {
             id: routine.id,

@@ -10,7 +10,7 @@ import {
 } from '../src/common/constant/roles.constant';
 
 function makePayload(roles: string[]): JWTPayload {
-    return { realm_access: { roles } } as JWTPayload;
+    return { realm_access: { roles } };
 }
 
 describe('catálogo de roles', () => {
@@ -44,11 +44,11 @@ describe('extractRealmRoles', () => {
     });
 
     it('returns an empty array when realm_access is missing', () => {
-        expect(extractRealmRoles({} as JWTPayload)).toEqual([]);
+        expect(extractRealmRoles({})).toEqual([]);
     });
 
     it('returns an empty array when realm_access.roles is missing', () => {
-        expect(extractRealmRoles({ realm_access: {} } as JWTPayload)).toEqual([]);
+        expect(extractRealmRoles({ realm_access: {} })).toEqual([]);
     });
 
     it('returns an empty array instead of throwing when realm_access.roles is not an array', () => {

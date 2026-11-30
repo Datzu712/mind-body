@@ -4,7 +4,7 @@ import { delay } from 'rxjs/operators';
 
 @Injectable()
 export class DelayedResponseInterceptor implements NestInterceptor {
-    private logger = new Logger('DR Interceptor');
+    private readonly logger = new Logger('DR Interceptor');
 
     intercept(_ctx: ExecutionContext, next: CallHandler): Observable<unknown> {
         this.logger.log(`Delaying response...`);
