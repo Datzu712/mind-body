@@ -135,10 +135,10 @@ runIf('reservations backend (PostgreSQL real)', () => {
 
     /**
      * A trainer of its own. `excl_class_sessions_trainer_overlap` is scoped by
-     * trainer, so a test that pins a wall-clock start time must not share the
-     * suite-wide trainer: `seedSession` lays sessions down at now+2h, now+4h, …
-     * and one of them lands inside the pinned window depending on the hour the
-     * suite happens to run at.
+     * trainer, so a test that materializes a series at a wall-clock time must not
+     * share the suite-wide trainer: `seedSession` lays sessions down at now+N h
+     * and one of them lands inside that series depending on the hour the suite
+     * happens to run at.
      */
     async function seedTrainer(fullName: string): Promise<string> {
         const [user] = await db()
@@ -172,11 +172,11 @@ runIf('reservations backend (PostgreSQL real)', () => {
     }
 
     beforeAll(async () => {
-        admin = postgres(BASE_URL!, { max: 1 });
+        admin = postgres(BASE_URL, { max: 1 });
         await admin.unsafe(`DROP DATABASE IF EXISTS ${SCRATCH_DB}`);
         await admin.unsafe(`CREATE DATABASE ${SCRATCH_DB}`);
 
-        const url = scratchUrl(BASE_URL!);
+        const url = scratchUrl(BASE_URL);
         const migrator = postgres(url, { max: 1 });
         await migrate(drizzle(migrator), { migrationsFolder: './drizzle' });
         await migrator.end();
@@ -222,7 +222,7 @@ runIf('reservations backend (PostgreSQL real)', () => {
             {
                 name: 'Yoga Integración',
                 description: 'test',
-                trainerId,
+                trainerId: await seedTrainer('Trainer Yoga'),
                 weekdays: [1, 3],
                 localStartTime: '23:30',
                 durationMinutes: 25,
@@ -245,7 +245,7 @@ runIf('reservations backend (PostgreSQL real)', () => {
         const today = DateTime.now().setZone('America/Costa_Rica').toISODate()!;
         const base = {
             description: '',
-            trainerId,
+            trainerId: await seedTrainer('Trainer Spinning'),
             weekdays: [2],
             localStartTime: '22:00',
             durationMinutes: 60,
