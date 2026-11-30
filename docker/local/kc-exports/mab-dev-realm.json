@@ -100,6 +100,12 @@
                 "client": "account-console",
                 "roles": ["manage-account", "view-groups"]
             }
+        ],
+        "realm-management": [
+            {
+                "client": "restapi",
+                "roles": ["manage-realm", "view-realm", "manage-users", "view-users", "query-users"]
+            }
         ]
     },
     "clients": [
@@ -413,6 +419,47 @@
             ],
             "defaultClientScopes": [],
             "optionalClientScopes": []
+        },
+        {
+            "id": "b50e8d10-f67b-4a20-a6d4-989ecc65d189",
+            "clientId": "restapi",
+            "name": "restapi",
+            "description": "REST API service account (Keycloak Admin API)",
+            "surrogateAuthRequired": false,
+            "enabled": true,
+            "alwaysDisplayInConsole": false,
+            "clientAuthenticatorType": "client-secret",
+            "secret": "**********",
+            "redirectUris": [],
+            "webOrigins": [],
+            "notBefore": 0,
+            "bearerOnly": false,
+            "consentRequired": false,
+            "standardFlowEnabled": false,
+            "implicitFlowEnabled": false,
+            "directAccessGrantsEnabled": false,
+            "serviceAccountsEnabled": true,
+            "publicClient": false,
+            "frontchannelLogout": false,
+            "protocol": "openid-connect",
+            "attributes": {
+                "realm_client": "false",
+                "client.secret.creation.time": "1796065203"
+            },
+            "authenticationFlowBindingOverrides": {},
+            "fullScopeAllowed": false,
+            "nodeReRegistrationTimeout": -1,
+            "defaultClientScopes": [
+                "web-origins",
+                "service_account",
+                "acr",
+                "kc-admin-api",
+                "profile",
+                "roles",
+                "basic",
+                "email"
+            ],
+            "optionalClientScopes": ["address", "phone", "organization", "offline_access", "microprofile-jwt"]
         }
     ],
     "clientScopes": [
@@ -1100,6 +1147,30 @@
                 "consent.screen.text": "${offlineAccessScopeConsentText}",
                 "display.on.consent.screen": "true"
             }
+        },
+        {
+            "id": "0a4938a9-ef49-4c66-a130-21fa5485ae8d",
+            "name": "kc-admin-api",
+            "description": "Grants access to the Keycloak Admin REST API by adding its required audience to the token",
+            "protocol": "openid-connect",
+            "attributes": {
+                "include.in.token.scope": "true",
+                "display.on.consent.screen": "false"
+            },
+            "protocolMappers": [
+                {
+                    "id": "8350cfe0-9d44-408d-8aef-edf9de63443b",
+                    "name": "admin-api-audience",
+                    "protocol": "openid-connect",
+                    "protocolMapper": "oidc-admin-api-audience-mapper",
+                    "consentRequired": false,
+                    "config": {
+                        "lightweight.claim": "true",
+                        "introspection.token.claim": "true",
+                        "access.token.claim": "true"
+                    }
+                }
+            ]
         }
     ],
     "defaultDefaultClientScopes": [
@@ -2167,5 +2238,25 @@
     },
     "clientPolicies": {
         "policies": []
-    }
+    },
+    "users": [
+        {
+            "id": "9f69a26d-ed21-4bfe-b410-02dd5fec5d12",
+            "username": "service-account-restapi",
+            "emailVerified": false,
+            "enabled": true,
+            "createdTimestamp": 1796065203681,
+            "totp": false,
+            "serviceAccountClientId": "restapi",
+            "credentials": [],
+            "disableableCredentialTypes": [],
+            "requiredActions": [],
+            "realmRoles": ["default-roles-mab"],
+            "clientRoles": {
+                "realm-management": ["manage-users", "view-users", "view-realm", "manage-realm", "query-users"]
+            },
+            "notBefore": 0,
+            "groups": []
+        }
+    ]
 }
