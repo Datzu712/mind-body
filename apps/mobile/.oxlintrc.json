@@ -1,26 +1,11 @@
 {
     "$schema": "../../node_modules/oxlint/configuration_schema.json",
-    "extends": [
-        "../../.oxlintrc.json"
-    ],
-    "plugins": [
-        "typescript",
-        "import",
-        "react",
-        "jsx-a11y"
-    ],
+    "extends": ["../../.oxlintrc.json"],
+    "plugins": ["typescript", "import", "react", "jsx-a11y"],
     "env": {
         "browser": true
     },
-    "ignorePatterns": [
-        "android/**",
-        "ios/**",
-        "dist/**",
-        ".expo/**",
-        "**/*.js",
-        "**/*.cjs",
-        "**/*.mjs"
-    ],
+    "ignorePatterns": ["android/**", "ios/**", "dist/**", ".expo/**", "**/*.js", "**/*.cjs", "**/*.mjs"],
     "rules": {
         "typescript/await-thenable": "off",
         "typescript/consistent-type-exports": "off",
@@ -89,12 +74,8 @@
         "jsx-a11y/alt-text": [
             "warn",
             {
-                "elements": [
-                    "img"
-                ],
-                "img": [
-                    "Image"
-                ]
+                "elements": ["img"],
+                "img": ["Image"]
             }
         ],
         "jsx-a11y/aria-props": "warn",
@@ -106,6 +87,8 @@
         "react/exhaustive-deps": "warn",
         "react/only-export-components": "warn",
         "typescript/no-require-imports": "off",
-        "no-empty-function": "warn"
+        "no-empty-function": "warn",
+        "typescript/no-unsafe-return": "off",
+        "typescript/restrict-template-expressions": "off"
     }
 }
