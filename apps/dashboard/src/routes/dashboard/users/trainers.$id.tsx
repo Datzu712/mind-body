@@ -25,12 +25,12 @@ function crumbs(last: string) {
 
 function TrainerDetailPage() {
     const { id = '' }: { id: string } = Route.useParams();
+    // `useUser` is disabled for an empty id, so it can run before the early return.
+    const { data: user, isLoading, error } = useUser(id);
 
     if (!id) {
         return <></>;
     }
-
-    const { data: user, isLoading, error } = useUser(id);
 
     if (isLoading) {
         return (
