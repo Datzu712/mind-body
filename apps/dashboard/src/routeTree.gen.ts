@@ -9,25 +9,25 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root';
-import { Route as PlaygroundRouteImport } from './routes/playground';
-import { Route as DashboardRouteRouteImport } from './routes/dashboard/route';
 import { Route as IndexRouteImport } from './routes/index';
-import { Route as DashboardIndexRouteImport } from './routes/dashboard/index';
-import { Route as DashboardUsersRouteImport } from './routes/dashboard/users';
-import { Route as DashboardReservationsRouteImport } from './routes/dashboard/reservations';
-import { Route as DashboardExercisesRouteImport } from './routes/dashboard/exercises';
-import { Route as DashboardClassesRouteImport } from './routes/dashboard/classes';
+import { Route as DashboardRouteRouteImport } from './routes/dashboard/route';
+import { Route as PlaygroundRouteImport } from './routes/playground';
 import { Route as AuthForbiddenRouteImport } from './routes/auth/forbidden';
-import { Route as DashboardUsersIndexRouteImport } from './routes/dashboard/users/index';
+import { Route as DashboardIndexRouteImport } from './routes/dashboard/index';
+import { Route as DashboardClassesRouteImport } from './routes/dashboard/classes';
+import { Route as DashboardExercisesRouteImport } from './routes/dashboard/exercises';
+import { Route as DashboardReservationsRouteImport } from './routes/dashboard/reservations';
+import { Route as DashboardUsersRouteImport } from './routes/dashboard/users';
 import { Route as DashboardRoutinesIndexRouteImport } from './routes/dashboard/routines/index';
 import { Route as DashboardRoutinesRoutineIdRouteImport } from './routes/dashboard/routines/$routineId';
-import { Route as DashboardUsersTrainersIdRouteImport } from './routes/dashboard/users/trainers.$id';
-import { Route as DashboardUsersStaffIdRouteImport } from './routes/dashboard/users/staff.$id';
+import { Route as DashboardUsersIndexRouteImport } from './routes/dashboard/users/index';
 import { Route as DashboardUsersMembersIdRouteImport } from './routes/dashboard/users/members.$id';
+import { Route as DashboardUsersStaffIdRouteImport } from './routes/dashboard/users/staff.$id';
+import { Route as DashboardUsersTrainersIdRouteImport } from './routes/dashboard/users/trainers.$id';
 
-const PlaygroundRoute = PlaygroundRouteImport.update({
-  id: '/playground',
-  path: '/playground',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any);
 const DashboardRouteRoute = DashboardRouteRouteImport.update({
@@ -35,9 +35,14 @@ const DashboardRouteRoute = DashboardRouteRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => rootRouteImport,
 } as any);
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const PlaygroundRoute = PlaygroundRouteImport.update({
+  id: '/playground',
+  path: '/playground',
+  getParentRoute: () => rootRouteImport,
+} as any);
+const AuthForbiddenRoute = AuthForbiddenRouteImport.update({
+  id: '/auth/forbidden',
+  path: '/auth/forbidden',
   getParentRoute: () => rootRouteImport,
 } as any);
 const DashboardIndexRoute = DashboardIndexRouteImport.update({
@@ -45,14 +50,9 @@ const DashboardIndexRoute = DashboardIndexRouteImport.update({
   path: '/',
   getParentRoute: () => DashboardRouteRoute,
 } as any);
-const DashboardUsersRoute = DashboardUsersRouteImport.update({
-  id: '/users',
-  path: '/users',
-  getParentRoute: () => DashboardRouteRoute,
-} as any);
-const DashboardReservationsRoute = DashboardReservationsRouteImport.update({
-  id: '/reservations',
-  path: '/reservations',
+const DashboardClassesRoute = DashboardClassesRouteImport.update({
+  id: '/classes',
+  path: '/classes',
   getParentRoute: () => DashboardRouteRoute,
 } as any);
 const DashboardExercisesRoute = DashboardExercisesRouteImport.update({
@@ -60,20 +60,15 @@ const DashboardExercisesRoute = DashboardExercisesRouteImport.update({
   path: '/exercises',
   getParentRoute: () => DashboardRouteRoute,
 } as any);
-const DashboardClassesRoute = DashboardClassesRouteImport.update({
-  id: '/classes',
-  path: '/classes',
+const DashboardReservationsRoute = DashboardReservationsRouteImport.update({
+  id: '/reservations',
+  path: '/reservations',
   getParentRoute: () => DashboardRouteRoute,
 } as any);
-const AuthForbiddenRoute = AuthForbiddenRouteImport.update({
-  id: '/auth/forbidden',
-  path: '/auth/forbidden',
-  getParentRoute: () => rootRouteImport,
-} as any);
-const DashboardUsersIndexRoute = DashboardUsersIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => DashboardUsersRoute,
+const DashboardUsersRoute = DashboardUsersRouteImport.update({
+  id: '/users',
+  path: '/users',
+  getParentRoute: () => DashboardRouteRoute,
 } as any);
 const DashboardRoutinesIndexRoute = DashboardRoutinesIndexRouteImport.update({
   id: '/routines/',
@@ -86,15 +81,9 @@ const DashboardRoutinesRoutineIdRoute =
     path: '/routines/$routineId',
     getParentRoute: () => DashboardRouteRoute,
   } as any);
-const DashboardUsersTrainersIdRoute =
-  DashboardUsersTrainersIdRouteImport.update({
-    id: '/trainers/$id',
-    path: '/trainers/$id',
-    getParentRoute: () => DashboardUsersRoute,
-  } as any);
-const DashboardUsersStaffIdRoute = DashboardUsersStaffIdRouteImport.update({
-  id: '/staff/$id',
-  path: '/staff/$id',
+const DashboardUsersIndexRoute = DashboardUsersIndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => DashboardUsersRoute,
 } as any);
 const DashboardUsersMembersIdRoute = DashboardUsersMembersIdRouteImport.update({
@@ -102,6 +91,17 @@ const DashboardUsersMembersIdRoute = DashboardUsersMembersIdRouteImport.update({
   path: '/members/$id',
   getParentRoute: () => DashboardUsersRoute,
 } as any);
+const DashboardUsersStaffIdRoute = DashboardUsersStaffIdRouteImport.update({
+  id: '/staff/$id',
+  path: '/staff/$id',
+  getParentRoute: () => DashboardUsersRoute,
+} as any);
+const DashboardUsersTrainersIdRoute =
+  DashboardUsersTrainersIdRouteImport.update({
+    id: '/trainers/$id',
+    path: '/trainers/$id',
+    getParentRoute: () => DashboardUsersRoute,
+  } as any);
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute;
@@ -214,11 +214,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/playground': {
-      id: '/playground';
-      path: '/playground';
-      fullPath: '/playground';
-      preLoaderRoute: typeof PlaygroundRouteImport;
+    '/': {
+      id: '/';
+      path: '/';
+      fullPath: '/';
+      preLoaderRoute: typeof IndexRouteImport;
       parentRoute: typeof rootRouteImport;
     };
     '/dashboard': {
@@ -228,11 +228,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardRouteRouteImport;
       parentRoute: typeof rootRouteImport;
     };
-    '/': {
-      id: '/';
-      path: '/';
-      fullPath: '/';
-      preLoaderRoute: typeof IndexRouteImport;
+    '/playground': {
+      id: '/playground';
+      path: '/playground';
+      fullPath: '/playground';
+      preLoaderRoute: typeof PlaygroundRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    '/auth/forbidden': {
+      id: '/auth/forbidden';
+      path: '/auth/forbidden';
+      fullPath: '/auth/forbidden';
+      preLoaderRoute: typeof AuthForbiddenRouteImport;
       parentRoute: typeof rootRouteImport;
     };
     '/dashboard/': {
@@ -242,18 +249,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardIndexRouteImport;
       parentRoute: typeof DashboardRouteRoute;
     };
-    '/dashboard/users': {
-      id: '/dashboard/users';
-      path: '/users';
-      fullPath: '/dashboard/users';
-      preLoaderRoute: typeof DashboardUsersRouteImport;
-      parentRoute: typeof DashboardRouteRoute;
-    };
-    '/dashboard/reservations': {
-      id: '/dashboard/reservations';
-      path: '/reservations';
-      fullPath: '/dashboard/reservations';
-      preLoaderRoute: typeof DashboardReservationsRouteImport;
+    '/dashboard/classes': {
+      id: '/dashboard/classes';
+      path: '/classes';
+      fullPath: '/dashboard/classes';
+      preLoaderRoute: typeof DashboardClassesRouteImport;
       parentRoute: typeof DashboardRouteRoute;
     };
     '/dashboard/exercises': {
@@ -263,26 +263,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardExercisesRouteImport;
       parentRoute: typeof DashboardRouteRoute;
     };
-    '/dashboard/classes': {
-      id: '/dashboard/classes';
-      path: '/classes';
-      fullPath: '/dashboard/classes';
-      preLoaderRoute: typeof DashboardClassesRouteImport;
+    '/dashboard/reservations': {
+      id: '/dashboard/reservations';
+      path: '/reservations';
+      fullPath: '/dashboard/reservations';
+      preLoaderRoute: typeof DashboardReservationsRouteImport;
       parentRoute: typeof DashboardRouteRoute;
     };
-    '/auth/forbidden': {
-      id: '/auth/forbidden';
-      path: '/auth/forbidden';
-      fullPath: '/auth/forbidden';
-      preLoaderRoute: typeof AuthForbiddenRouteImport;
-      parentRoute: typeof rootRouteImport;
-    };
-    '/dashboard/users/': {
-      id: '/dashboard/users/';
-      path: '/';
-      fullPath: '/dashboard/users/';
-      preLoaderRoute: typeof DashboardUsersIndexRouteImport;
-      parentRoute: typeof DashboardUsersRoute;
+    '/dashboard/users': {
+      id: '/dashboard/users';
+      path: '/users';
+      fullPath: '/dashboard/users';
+      preLoaderRoute: typeof DashboardUsersRouteImport;
+      parentRoute: typeof DashboardRouteRoute;
     };
     '/dashboard/routines/': {
       id: '/dashboard/routines/';
@@ -298,11 +291,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardRoutinesRoutineIdRouteImport;
       parentRoute: typeof DashboardRouteRoute;
     };
-    '/dashboard/users/trainers/$id': {
-      id: '/dashboard/users/trainers/$id';
-      path: '/trainers/$id';
-      fullPath: '/dashboard/users/trainers/$id';
-      preLoaderRoute: typeof DashboardUsersTrainersIdRouteImport;
+    '/dashboard/users/': {
+      id: '/dashboard/users/';
+      path: '/';
+      fullPath: '/dashboard/users/';
+      preLoaderRoute: typeof DashboardUsersIndexRouteImport;
+      parentRoute: typeof DashboardUsersRoute;
+    };
+    '/dashboard/users/members/$id': {
+      id: '/dashboard/users/members/$id';
+      path: '/members/$id';
+      fullPath: '/dashboard/users/members/$id';
+      preLoaderRoute: typeof DashboardUsersMembersIdRouteImport;
       parentRoute: typeof DashboardUsersRoute;
     };
     '/dashboard/users/staff/$id': {
@@ -312,11 +312,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardUsersStaffIdRouteImport;
       parentRoute: typeof DashboardUsersRoute;
     };
-    '/dashboard/users/members/$id': {
-      id: '/dashboard/users/members/$id';
-      path: '/members/$id';
-      fullPath: '/dashboard/users/members/$id';
-      preLoaderRoute: typeof DashboardUsersMembersIdRouteImport;
+    '/dashboard/users/trainers/$id': {
+      id: '/dashboard/users/trainers/$id';
+      path: '/trainers/$id';
+      fullPath: '/dashboard/users/trainers/$id';
+      preLoaderRoute: typeof DashboardUsersTrainersIdRouteImport;
       parentRoute: typeof DashboardUsersRoute;
     };
   }
