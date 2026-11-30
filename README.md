@@ -93,6 +93,10 @@ Luego simplemente hay que importar el JSON de la realm que se encuentra en `dock
 
 Nota: Los export de keycloak NO incluyen usuarios y client-credentials, por lo que se deben volver a crear los usuarios mano y verificar los secrets de los clientes antes de correr cualquier aplicación.
 
+Nota (Keycloak 26.8.2+): el cliente con service account de la restapi (`KC_ADMIN_CLIENT_ID`, por defecto `restapi`) necesita el client scope `kc-admin-api` como **Default** (Clients → `restapi` → Client scopes → Add client scope → `kc-admin-api` → Default). Sin él, la Admin API responde 401 y la restapi no arranca (`Cannot seed roles: not authenticated with Keycloak`). Aplica igual al Keycloak de producción antes de subirlo a 26.8.
+
+Nota (Postgres 19): la imagen de Postgres 19 no arranca sobre un volumen que todavía tiene el cluster de la 18. Recreá el volumen con `docker compose -f docker/local/docker-compose.yml down -v` (si necesitás los datos, sacá antes un `pg_dump` con un contenedor 18).
+
 #### Flujos de autenticación
 
 <!-- me dio pereza pensar en como explicarlo en ingles y ademas el traductor es mala idea en este caso -->
