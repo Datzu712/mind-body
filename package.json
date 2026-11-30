@@ -27,9 +27,9 @@
     "lint-staged": {
         "*.{ts,tsx}": [
             "oxlint --fix",
-            "oxfmt"
+            "oxfmt --no-error-on-unmatched-pattern"
         ],
-        "*.{js,cjs,json,md,yml,yaml}": "oxfmt"
+        "*.{js,cjs,json,md,yml,yaml}": "oxfmt --no-error-on-unmatched-pattern"
     },
     "packageManager": "pnpm@12.23.0",
     "devEngines": {
