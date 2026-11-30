@@ -18,7 +18,7 @@ x-healthcheck-defaults: &healthcheck-defaults
 # host. The restapi reaches them through host.docker.internal (see extra_hosts).
 services:
     redis:
-        image: redis:8.8-alpine
+        image: redis:8.12.0-alpine@sha256:5af80107c1eeecb484a2269b80a26d12bfa6521787da4663bd9f19f60a163483
         <<: *restart-policy
         logging: *logging
         # Cache-only (TSE 24h, user:* 1h — all TTL-based). No persistence:
