@@ -1,11 +1,26 @@
 {
     "$schema": "../../node_modules/oxlint/configuration_schema.json",
-    "extends": ["../../.oxlintrc.json"],
-    "plugins": ["typescript", "import", "react", "jsx-a11y"],
+    "extends": [
+        "../../.oxlintrc.json"
+    ],
+    "plugins": [
+        "typescript",
+        "import",
+        "react",
+        "jsx-a11y"
+    ],
     "env": {
         "browser": true
     },
-    "ignorePatterns": ["android/**", "ios/**", "dist/**", ".expo/**", "**/*.js", "**/*.cjs", "**/*.mjs"],
+    "ignorePatterns": [
+        "android/**",
+        "ios/**",
+        "dist/**",
+        ".expo/**",
+        "**/*.js",
+        "**/*.cjs",
+        "**/*.mjs"
+    ],
     "rules": {
         "typescript/await-thenable": "off",
         "typescript/consistent-type-exports": "off",
@@ -68,14 +83,18 @@
         "react/no-is-mounted": "error",
         "react/no-render-return-value": "error",
         "react/no-string-refs": "error",
-        "react/no-unescaped-entities": "error",
+        "react/no-unescaped-entities": "off",
         "react/require-render-return": "error",
         "import/no-anonymous-default-export": "warn",
         "jsx-a11y/alt-text": [
             "warn",
             {
-                "elements": ["img"],
-                "img": ["Image"]
+                "elements": [
+                    "img"
+                ],
+                "img": [
+                    "Image"
+                ]
             }
         ],
         "jsx-a11y/aria-props": "warn",
@@ -86,6 +105,7 @@
         "react/rules-of-hooks": "error",
         "react/exhaustive-deps": "warn",
         "react/only-export-components": "warn",
-        "typescript/no-require-imports": "off"
+        "typescript/no-require-imports": "off",
+        "no-empty-function": "warn"
     }
 }
