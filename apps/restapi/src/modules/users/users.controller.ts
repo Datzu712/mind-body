@@ -1,17 +1,18 @@
 import { Body, Controller, Get, Param, Post, Put, Query } from '@nestjs/common';
 
+import { APP_ROLES, DASHBOARD_ROLES, MANAGEMENT_ROLES } from '@/common/constant/roles.constant';
 import { CurrentUser } from '@/common/decorators/current-user.decorator';
 import { Roles } from '@/common/decorators/roles.decorator';
-import { APP_ROLES, DASHBOARD_ROLES, MANAGEMENT_ROLES } from '@/common/constant/roles.constant';
 import type { User } from '@/infra/database/pg/schemas/schema';
-import { UpdateProfileDto } from './dto/update-profile.dto';
-import { ListUsersQueryDto } from './dto/list-users-query.dto';
-import { CreateUserDto } from './dto/create-user.dto';
-import { UpdateUserDto } from './dto/update-user.dto';
+
 import { CreateProfileDto } from './dto/create-profile.dto';
+import { CreateUserDto } from './dto/create-user.dto';
+import { ListUsersQueryDto } from './dto/list-users-query.dto';
 import { UpdateMemberProfileDto } from './dto/update-member-profile.dto';
-import { UpdateTrainerProfileDto } from './dto/update-trainer-profile.dto';
+import { UpdateProfileDto } from './dto/update-profile.dto';
 import { UpdateStaffProfileDto } from './dto/update-staff-profile.dto';
+import { UpdateTrainerProfileDto } from './dto/update-trainer-profile.dto';
+import { UpdateUserDto } from './dto/update-user.dto';
 import { UsersService } from './users.service';
 
 // Directorio de usuarios del dashboard. /me es la excepción: la declara con

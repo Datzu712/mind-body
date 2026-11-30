@@ -1,6 +1,9 @@
+import { Loader2, Search, UserRound } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { sileo } from 'sileo';
 
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { Button } from '@/components/ui/button';
 import {
     Dialog,
     DialogContent,
@@ -9,12 +12,10 @@ import {
     DialogHeader,
     DialogTitle,
 } from '@/components/ui/dialog';
-import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Avatar, AvatarFallback } from '@/components/ui/avatar';
-import { Loader2, Search, UserRound } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useUser, useUsers } from '@/src/features/dashboard/users/hooks';
+
 import { useAssignRoutine } from '../hooks';
 
 function initials(name: string): string {

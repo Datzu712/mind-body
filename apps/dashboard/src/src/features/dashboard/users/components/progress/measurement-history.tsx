@@ -1,11 +1,13 @@
-import { useMemo, useState } from 'react';
 import { ArrowDown, ArrowUp, ArrowDownUp, Search } from 'lucide-react';
+import { useMemo, useState } from 'react';
+
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { cn } from '@/lib/utils';
+
 import type { Measurement } from '../../types';
 import {
     METRICS,

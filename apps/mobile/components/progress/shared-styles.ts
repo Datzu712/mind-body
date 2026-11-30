@@ -1,4 +1,5 @@
 import { StyleSheet } from 'react-native';
+
 import { FitColors as T } from '@/constants/theme';
 
 export const progressStyles = StyleSheet.create({

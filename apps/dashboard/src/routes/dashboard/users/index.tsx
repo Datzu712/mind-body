@@ -1,20 +1,21 @@
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
-import { useMemo, useState, useCallback } from 'react';
 import { useTable, type SortingState, type PaginationState } from '@tanstack/react-table';
+import { SlidersHorizontal, Plus } from 'lucide-react';
+import { useMemo, useState, useCallback } from 'react';
+
+import { Button } from '@/components/ui/button';
+import { useAuth, isManagementRole } from '@/hooks/use-auth';
 import { DashboardHeader } from '@/src/features/dashboard/components/dashboard-header';
-import { PageHeader } from '@/src/shared/components/page-header';
+import { CreateProfileModal } from '@/src/features/dashboard/users/components/create-profile-modal';
+import { CreateUserModal } from '@/src/features/dashboard/users/components/create-user-modal';
+import { UsersActiveFilters } from '@/src/features/dashboard/users/components/users-active-filters';
+import { UsersFilterSheet, defaultFilters } from '@/src/features/dashboard/users/components/users-filter-sheet';
+import type { UsersFilters } from '@/src/features/dashboard/users/components/users-filter-sheet';
 import { UsersDataTable, createUsersColumns } from '@/src/features/dashboard/users/components/users-table';
 import { usersTableFeatures } from '@/src/features/dashboard/users/components/users-table-features';
-import { UsersFilterSheet, defaultFilters } from '@/src/features/dashboard/users/components/users-filter-sheet';
-import { UsersActiveFilters } from '@/src/features/dashboard/users/components/users-active-filters';
-import { CreateUserModal } from '@/src/features/dashboard/users/components/create-user-modal';
-import { CreateProfileModal } from '@/src/features/dashboard/users/components/create-profile-modal';
-import type { UserBase, ProfileType } from '@/src/features/dashboard/users/types';
-import { Button } from '@/components/ui/button';
-import { SlidersHorizontal, Plus } from 'lucide-react';
 import { useUsers, type UsersFilters as ApiFilters } from '@/src/features/dashboard/users/hooks';
-import { useAuth, isManagementRole } from '@/hooks/use-auth';
-import type { UsersFilters } from '@/src/features/dashboard/users/components/users-filter-sheet';
+import type { UserBase, ProfileType } from '@/src/features/dashboard/users/types';
+import { PageHeader } from '@/src/shared/components/page-header';
 
 const ALL_PROFILE_TYPES: ProfileType[] = ['MEMBER', 'TRAINER', 'STAFF'];
 

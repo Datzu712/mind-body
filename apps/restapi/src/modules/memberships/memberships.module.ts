@@ -1,6 +1,7 @@
 import { Module } from '@nestjs/common';
 
 import { ClockModule } from '@/common/clock/clock.module';
+
 import { MembershipsController } from './memberships.controller';
 import { MembershipsService } from './memberships.service';
 

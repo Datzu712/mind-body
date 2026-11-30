@@ -14,6 +14,7 @@ import {
     MaxLength,
     Min,
 } from 'class-validator';
+
 import type { ClassLevel, ClassSeriesStatus } from '../class.types';
 
 const TIME_RE = /^([01]\d|2[0-3]):[0-5]\d$/;

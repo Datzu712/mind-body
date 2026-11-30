@@ -1,12 +1,12 @@
-import * as React from 'react';
-import { format, isValid, parse } from 'date-fns';
 import { IconCalendar } from '@tabler/icons-react';
+import { format, isValid, parse } from 'date-fns';
+import * as React from 'react';
 
-import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
 import { Calendar } from '@/components/ui/calendar';
+import { Input } from '@/components/ui/input';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { cn } from '@/lib/utils';
 
 const ISO_FORMAT = 'yyyy-MM-dd';
 const DISPLAY_FORMAT = 'dd/MM/yyyy';

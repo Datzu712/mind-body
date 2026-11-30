@@ -6,13 +6,17 @@
  * Requiere DATABASE_URL (se toma de .env); sin ella el suite se salta.
  */
 import 'dotenv/config';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import postgres from 'postgres';
 import { eq } from 'drizzle-orm';
 import { drizzle } from 'drizzle-orm/postgres-js';
 import { migrate } from 'drizzle-orm/postgres-js/migrator';
 import { DateTime } from 'luxon';
+import postgres from 'postgres';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
+import type { Actor } from '@/common/auth/actor';
+import { ClockService } from '@/common/clock/clock.service';
+import { DomainHttpException } from '@/common/domain/domain-http.exception';
+import type { TypedConfigService } from '@/config/typed-config.service';
 import { DrizzleService } from '@/infra/database/pg/drizzle.service';
 import {
     classSeriesInApp,
@@ -25,14 +29,10 @@ import {
     trainersInApp,
     usersInApp,
 } from '@/infra/database/pg/schemas/schema';
-import type { TypedConfigService } from '@/config/typed-config.service';
-import { ClockService } from '@/common/clock/clock.service';
-import { SessionMaterializerService } from '@/modules/classes/session-materializer.service';
-import { ClassesService } from '@/modules/classes/classes.service';
 import { ClassSessionsService } from '@/modules/class-sessions/class-sessions.service';
+import { ClassesService } from '@/modules/classes/classes.service';
+import { SessionMaterializerService } from '@/modules/classes/session-materializer.service';
 import { ReservationsService } from '@/modules/reservations/reservations.service';
-import { DomainHttpException } from '@/common/domain/domain-http.exception';
-import type { Actor } from '@/common/auth/actor';
 
 const BASE_URL = process.env['DATABASE_URL'];
 const SCRATCH_DB = 'mab_reservations_int_test';

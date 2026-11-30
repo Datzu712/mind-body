@@ -1,13 +1,15 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { ChevronLeft, ChevronRight, Dumbbell, FilterX, Search, SearchX, X } from 'lucide-react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Skeleton } from '@/components/ui/skeleton';
 import { cn } from '@/lib/utils';
 import { useDebouncedValue } from '@/src/features/dashboard/users/use-debounced-value';
-import { useExerciseFacets, useExercises } from '../hooks';
+
 import { bodyPartLabel, equipmentLabel } from '../exercise-labels';
+import { useExerciseFacets, useExercises } from '../hooks';
 import type { ExerciseSlim } from '../types';
 import { ExerciseCard } from './exercise-card';
 

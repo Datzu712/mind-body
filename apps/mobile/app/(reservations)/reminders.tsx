@@ -1,11 +1,11 @@
+import { Ionicons } from '@expo/vector-icons';
 import React, { useState } from 'react';
 import { View, Text, ScrollView, StyleSheet, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Ionicons } from '@expo/vector-icons';
 
-import { FitColors as T } from '@/constants/theme';
-import { ScreenHeader } from '@/components/reservations/ScreenHeader';
 import { ReminderToggleRow } from '@/components/reservations/ReminderToggleRow';
+import { ScreenHeader } from '@/components/reservations/ScreenHeader';
+import { FitColors as T } from '@/constants/theme';
 
 // Preferencias locales de recordatorio (la entrega de notificaciones aún no
 // tiene backend; estas opciones se persistirán cuando exista ese servicio).

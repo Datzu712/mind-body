@@ -1,5 +1,9 @@
 import type { ColumnDef } from '@tanstack/react-table';
-import type { UsersTableFeatures } from './users-table-features';
+import { MoreHorizontal, AlertTriangle, Eye, UserPlus } from 'lucide-react';
+
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -7,14 +11,12 @@ import {
     DropdownMenuSeparator,
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { Button } from '@/components/ui/button';
-import { Avatar, AvatarFallback } from '@/components/ui/avatar';
-import { Badge } from '@/components/ui/badge';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
-import { MoreHorizontal, AlertTriangle, Eye, UserPlus } from 'lucide-react';
 import { formatDate, getInitials } from '@/lib/utils';
-import { hasMismatch } from '../utils';
+
 import type { UserBase, ProfileType, KCRole } from '../types';
+import { hasMismatch } from '../utils';
+import type { UsersTableFeatures } from './users-table-features';
 
 const roleLabels: Record<KCRole, string> = {
     ADMIN: 'Admin',

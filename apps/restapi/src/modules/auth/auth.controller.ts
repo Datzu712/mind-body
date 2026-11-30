@@ -1,15 +1,17 @@
+import { randomBytes } from 'crypto';
+
 import { Controller, Get, Post, Query, Res, Req, UnauthorizedException, Logger } from '@nestjs/common';
 import type { FastifyReply, FastifyRequest } from 'fastify';
-import { randomBytes } from 'crypto';
 import { decodeJwt } from 'jose';
 
-import { Public } from '@/modules/auth/decorators/public-endpoint.decorator';
-import { TypedConfigService } from '@/config/typed-config.service';
-import { OidcService } from './oidc.service';
-import { CurrentUser } from '@/common/decorators/current-user.decorator';
-import type { User } from '@/infra/database/pg/schemas/schema';
-import { NodeEnv } from '@/config/env';
 import { DASHBOARD_ROLES, extractRealmRoles } from '@/common/constant/roles.constant';
+import { CurrentUser } from '@/common/decorators/current-user.decorator';
+import { NodeEnv } from '@/config/env';
+import { TypedConfigService } from '@/config/typed-config.service';
+import type { User } from '@/infra/database/pg/schemas/schema';
+import { Public } from '@/modules/auth/decorators/public-endpoint.decorator';
+
+import { OidcService } from './oidc.service';
 
 interface OAuthStateCookie {
     codeVerifier: string;

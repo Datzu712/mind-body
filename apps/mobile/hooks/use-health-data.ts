@@ -1,8 +1,8 @@
 import { useQuery } from '@tanstack/react-query';
 
-import { useApiClient } from '@/lib/api/client';
 import { getDailyActivityRange } from '@/lib/api/activity';
 import type { DailyActivity } from '@/lib/api/activity';
+import { useApiClient } from '@/lib/api/client';
 import { dayKey, startOfWeek, startOfMonth, ACTIVE_STEPS_THRESHOLD } from '@/lib/date-utils';
 
 export interface HealthData {

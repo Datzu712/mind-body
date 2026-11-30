@@ -1,7 +1,9 @@
-import { View, Text, StyleSheet, ActivityIndicator } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { View, Text, StyleSheet, ActivityIndicator } from 'react-native';
+
 import { FitColors as T } from '@/constants/theme';
 import { useHealthData } from '@/hooks/use-health-data';
+
 import { progressStyles as ps } from './shared-styles';
 
 const Bar = ({ pct, color = T.yellow, h = 5 }: { pct: number; color?: string; h?: number }) => (

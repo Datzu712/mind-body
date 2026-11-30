@@ -182,7 +182,7 @@ sobre `chore/upgrade-deps`, publicada con `gh stack`.
 ### Task 8: Verificación final y publicación
 
 - [ ] **Step 1:** `pnpm install --frozen-lockfile && pnpm build && pnpm typecheck && pnpm test
-&& pnpm lint && pnpm format:check`. Expected: verde.
+  && pnpm lint && pnpm format:check`. Expected: verde.
 - [ ] **Step 2:** `grep -rE "eslint|prettier" --include=package.json -r . --exclude-dir=node_modules`
       y `.github/` sin referencias activas.
 - [ ] **Step 3:** Revisión final de rama (reviewer independiente).

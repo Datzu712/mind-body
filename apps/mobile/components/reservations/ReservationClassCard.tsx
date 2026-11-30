@@ -1,9 +1,11 @@
+import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+
 import { FitColors as T } from '@/constants/theme';
-import { ReservationStatusBadge } from './ReservationStatusBadge';
 import { hasLowSpots, hasNoSpots, type GymSession } from '@/lib/api/reservations';
+
+import { ReservationStatusBadge } from './ReservationStatusBadge';
 
 type Props = {
     data: GymSession;

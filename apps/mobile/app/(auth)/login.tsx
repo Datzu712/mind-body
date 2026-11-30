@@ -14,9 +14,9 @@ const QUOTES = [
     'Empezar es la parte más difícil. Ya empezaste.',
 ];
 
+import * as WebBrowser from 'expo-web-browser';
 import { Platform } from 'react-native';
 import { ActivityIndicator, Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import * as WebBrowser from 'expo-web-browser';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { FitColors as T } from '@/constants/theme';

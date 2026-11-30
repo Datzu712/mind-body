@@ -2,8 +2,8 @@ import { Module } from '@nestjs/common';
 import { LoggerModule } from 'nestjs-pino';
 
 import { AppConfigModule } from '@/config/config.module';
-import { TypedConfigService } from '@/config/typed-config.service';
 import { NodeEnv } from '@/config/env';
+import { TypedConfigService } from '@/config/typed-config.service';
 
 // add pino-roll in the future
 @Module({

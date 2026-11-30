@@ -1,10 +1,11 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type Redis from 'ioredis';
 
-import { DrizzleService } from '@/infra/database/pg/drizzle.service';
 import { TypedConfigService } from '@/config/typed-config.service';
-import { KeycloakAdminService } from '@/infra/keycloak/keycloak-admin.service';
+import { DrizzleService } from '@/infra/database/pg/drizzle.service';
 import { REDIS_KEY } from '@/infra/database/redis/redis-provider';
+import { KeycloakAdminService } from '@/infra/keycloak/keycloak-admin.service';
+
 import type { HealthReport, HealthServicesReport, HealthStatus, LivenessReport, ServiceHealth } from './health.types';
 
 // todo: there is not a RFC standard for health checks but theres a draft about it that we could take as reference

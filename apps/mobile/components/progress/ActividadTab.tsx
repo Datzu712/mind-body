@@ -1,7 +1,8 @@
+import { Ionicons } from '@expo/vector-icons';
 import { useState, useMemo, useCallback } from 'react';
 import { View, Text, StyleSheet, ActivityIndicator, Pressable, type LayoutChangeEvent } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
 import { BarChart } from 'react-native-gifted-charts';
+
 import { FitColors as T } from '@/constants/theme';
 import {
     useActivityHistory,
@@ -17,6 +18,7 @@ import {
     type BarData,
     type PeriodSummary,
 } from '@/hooks/use-activity-history';
+
 import { progressStyles as ps } from './shared-styles';
 
 type Metric = 'steps' | 'calories';

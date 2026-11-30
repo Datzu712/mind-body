@@ -1,8 +1,8 @@
 import { Controller, Get, HttpStatus, Res } from '@nestjs/common';
 import type { FastifyReply } from 'fastify';
 
-import { HealthService } from './health.service';
 import { Public } from '../auth/decorators/public-endpoint.decorator';
+import { HealthService } from './health.service';
 import type { HealthReport } from './health.types';
 
 @Controller({

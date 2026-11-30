@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+
 import { toDetailDto, toSlimDto, type ExerciseRow } from '../src/modules/exercises/exercises.mapper';
 
 const row: ExerciseRow = {

@@ -1,4 +1,5 @@
 import { cn } from '@/lib/utils';
+
 import type { SessionOccupancy } from '../types';
 
 function occupancyTone(session: SessionOccupancy): string {

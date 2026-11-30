@@ -103,7 +103,7 @@ keycloakify, Docker (Debian trixie), GitHub Actions.
       `FROM ${NODE_IMAGE} AS runner`. `PNPM_VERSION=12.23.0`.
 - [ ] **Step 3:** Reemplazar `corepack enable && corepack prepare ...` (Node 26 no trae corepack)
       por `npm install -g pnpm@${PNPM_VERSION}`. Revisar que `pnpm deploy --filter=@mab/restapi --prod
---legacy /app/out` siga siendo válido en pnpm 12 (ajustar flags si cambiaron).
+  --legacy /app/out` siga siendo válido en pnpm 12 (ajustar flags si cambiaron).
 - [ ] **Step 4:** Ajustar la lista apt del runner a nombres de trixie (al menos `libasound2` →
       `libasound2t64`); actualizar comentarios que dicen "bookworm".
 - [ ] **Step 5:** `docker build -f apps/restapi/Dockerfile -t mab-restapi:verify .`
@@ -124,12 +124,12 @@ keycloakify, Docker (Debian trixie), GitHub Actions.
       que el volumen de Postgres siga montado en `/var/lib/postgresql` (layout de 18+).
 - [ ] **Step 2:** `docker compose -f docker/local/docker-compose.yml config -q`. Expected: sin salida.
 - [ ] **Step 3:** Construir el jar del tema si no existe (`pnpm --filter @mab/kc-theme
-build-keycloak-theme`) y levantar: `docker compose -p mab-verify -f docker/local/docker-compose.yml
-up -d` (con `.env` existente o uno de prueba; puertos alternos si los normales están ocupados).
+  build-keycloak-theme`) y levantar: `docker compose -p mab-verify -f docker/local/docker-compose.yml
+  up -d` (con `.env` existente o uno de prueba; puertos alternos si los normales están ocupados).
       Expected: postgres y keycloak `healthy` en `docker compose -p mab-verify ps`; `curl -sf
-localhost:<mailpit-ui>/` → 200; `redis-cli -a mab ping` → `PONG`.
+  localhost:<mailpit-ui>/` → 200; `redis-cli -a mab ping` → `PONG`.
 - [ ] **Step 4:** `DATABASE_URL=postgres://mab:mab@localhost:<pg-port>/mab pnpm --filter
-@mab/restapi db:migrate`. Expected: migraciones aplicadas sin error (incluye `uuidv7()`).
+  @mab/restapi db:migrate`. Expected: migraciones aplicadas sin error (incluye `uuidv7()`).
 - [ ] **Step 5:** Dejar el stack arriba para Task 4; `down -v` al final de Task 4.
 - [ ] **Step 6:** Commit `build(docker): bump local compose images` con cuerpo que indique que el
       volumen `postgres_data` de la 18 debe recrearse (`docker compose down -v` en `docker/local`).
@@ -145,14 +145,14 @@ localhost:<mailpit-ui>/` → 200; `redis-cli -a mab ping` → `PONG`.
 - Consumes: Dockerfile (Task 2), stack `mab-verify` local (Task 3) como "host" de Postgres/Keycloak.
 
 - [ ] **Step 1:** `docker buildx imagetools inspect redis:8.8-alpine` → `image:
-redis:8.8.x-alpine@sha256:<digest>`.
+  redis:8.8.x-alpine@sha256:<digest>`.
 - [ ] **Step 2:** `docker compose -f docker/prod/docker-compose.yml config -q` con un `.env` de
       prueba en el scratchpad (`--env-file`). Expected: sin salida.
 - [ ] **Step 3:** `.env` de prueba: `DATABASE_URL` → Postgres de `mab-verify` vía
       `host.docker.internal`, `KC_PUBLIC_URL`/`KC_HEALTH_URL` → Keycloak de `mab-verify`, secretos
       dummy, `PADRON_FILE` → archivo de prueba con el formato que espera `PadronService` (ver
       `tests/padron.service.spec.ts`). `docker compose -p mab-verify-prod -f docker/prod/docker-compose.yml
---env-file <scratch>/.env up -d --build`.
+  --env-file <scratch>/.env up -d --build`.
 - [ ] **Step 4:** Expected: redis y restapi `healthy`; logs con `Browser launched with 3 pages`;
       `curl -sf localhost:<port>/api/v1/health/live` → 200; `/api/v1/health/ready` con db y cache sanos
       (keycloak puede salir degradado por realm dummy).
@@ -179,16 +179,16 @@ redis:8.8.x-alpine@sha256:<digest>`.
   guía de migración v11 → v12 exija.
 
 - [ ] **Step 1:** `pnpm --filter @mab/restapi up --latest @nestjs/common @nestjs/core
-@nestjs/platform-fastify @nestjs/testing @nestjs/cli @nestjs/schematics @nestjs/config
-@nestjs/schedule nestjs-pino` y fijar `typescript` en `~6.0.3`.
+  @nestjs/platform-fastify @nestjs/testing @nestjs/cli @nestjs/schematics @nestjs/config
+  @nestjs/schedule nestjs-pino` y fijar `typescript` en `~6.0.3`.
 - [ ] **Step 2:** Leer la guía oficial de migración a v12 y aplicar los cambios (adapter Fastify,
       `ConfigModule`, `ScheduleModule`, `LoggerModule` de pino).
 - [ ] **Step 3:** `pnpm --filter @mab/restapi build && pnpm --filter @mab/restapi typecheck &&
-pnpm --filter @mab/restapi test && pnpm --filter @mab/restapi lint` (test con `DATABASE_URL`).
+  pnpm --filter @mab/restapi test && pnpm --filter @mab/restapi lint` (test con `DATABASE_URL`).
       Expected: verde, incluida `reservations.integration.spec.ts` (no saltada).
 - [ ] **Step 4 (Review Focus 2):** Arrancar la API (`pnpm --filter @mab/restapi dev` con `.env`
       local) y `curl -si -X OPTIONS localhost:3000/api/v1/health -H 'Origin: <CORS_ORIGIN>' -H
-'Access-Control-Request-Method: DELETE'`. Expected: `access-control-allow-methods` incluye
+  'Access-Control-Request-Method: DELETE'`. Expected: `access-control-allow-methods` incluye
       `PUT`, `PATCH` y `DELETE`.
 - [ ] **Step 5:** Commits: `build(restapi): upgrade nestjs to v12` (core + código) y, si es un
       cambio aparte, `build(restapi): upgrade nestjs-pino to v5`.
@@ -208,7 +208,7 @@ Un commit por grupo; tras cada grupo `build`, `typecheck`, `test`, `lint` de res
       `build(restapi): upgrade ioredis to v6`.
 - [ ] **Step 3:** `postgres` + `drizzle-orm` + `drizzle-kit`. Si drizzle no soporta `postgres` 4:
       dejar `postgres` en `^3` último, anotarlo para el PR. Commit `build(restapi): upgrade postgres
-driver and drizzle`.
+  driver and drizzle`.
 - [ ] **Step 4:** `vitest`. Commit `build(restapi): upgrade vitest to v5`.
 - [ ] **Step 5:** `@keycloak/keycloak-admin-client` → 26.8.x, `@types/node` → `^26`, y el resto
       (`dotenv`, `jose`, `@fastify/cookie`, `fastify`, `puppeteer`, `@swc/*`, `zod`, `luxon`, `pino-*`,
@@ -232,7 +232,7 @@ Tras cada grupo: `pnpm --filter @mab/dashboard build && typecheck && lint` en ve
 - [ ] **Step 5:** Resto, `@radix-ui/*` manteniendo versión exacta sin `^`, `typescript` → `~6.0.3`,
       `@types/node` → `^26`. Commit `build(dashboard): bump remaining dependencies`.
 - [ ] **Step 6 (Review Focus 5):** `pnpm --filter @mab/dashboard build && pnpm --filter
-@mab/dashboard preview`; abrir `/` en el navegador. Expected: 200 y consola sin errores.
+  @mab/dashboard preview`; abrir `/` en el navegador. Expected: 200 y consola sin errores.
 
 ### Task 9: kc-theme
 
@@ -259,15 +259,15 @@ Tras cada grupo: `pnpm --filter @mab/dashboard build && typecheck && lint` en ve
 - Modify: `package.json`, `pnpm-lock.yaml`
 
 - [ ] **Step 1:** `pnpm up -w --latest turbo @commitlint/cli @commitlint/config-conventional husky
-lint-staged`.
+  lint-staged`.
 - [ ] **Step 2:** `echo "chore: test" | pnpm exec commitlint` → OK; `echo "bad" | pnpm exec
-commitlint` → error. Verificar que el hook de husky corre en el commit.
+  commitlint` → error. Verificar que el hook de husky corre en el commit.
 - [ ] **Step 3:** Commit `build: bump root tooling`.
 
 ### Task 11: verificación final y PR
 
 - [ ] **Step 1:** `pnpm install --frozen-lockfile && pnpm build && pnpm typecheck && pnpm test &&
-pnpm lint && pnpm format:check`. Expected: todo verde.
+  pnpm lint && pnpm format:check`. Expected: todo verde.
 - [ ] **Step 2:** `pnpm -r outdated` (excluyendo mobile y eslint/prettier): solo debe listar lo
       anotado como bloqueado o lo que aún no cumple 2 días.
 - [ ] **Step 3 (Review Focus 1 y 3):** Repetir Task 4 Steps 3–5 con la imagen final (ya en NestJS

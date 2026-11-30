@@ -1,5 +1,6 @@
 import React from 'react';
 import { Text, StyleSheet, TouchableOpacity, ScrollView } from 'react-native';
+
 import { FitColors as T } from '@/constants/theme';
 
 type Props = {

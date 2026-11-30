@@ -1,9 +1,10 @@
 import { Body, Controller, Get, HttpCode, Param, ParseUUIDPipe, Patch, Post, Query } from '@nestjs/common';
 
-import { Roles } from '@/common/decorators/roles.decorator';
 import { APP_ROLES, DASHBOARD_ROLES, MANAGEMENT_ROLES } from '@/common/constant/roles.constant';
 import { CurrentUser } from '@/common/decorators/current-user.decorator';
+import { Roles } from '@/common/decorators/roles.decorator';
 import type { User } from '@/infra/database/pg/schemas/schema';
+
 import { CancelMembershipDto } from './dto/cancel-membership.dto';
 import { CreateMembershipDto } from './dto/create-membership.dto';
 import { ListMembershipsQueryDto } from './dto/list-memberships-query.dto';

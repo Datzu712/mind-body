@@ -1,7 +1,8 @@
-import { TypedConfigService } from '@/config/typed-config.service';
 import { Logger, Provider, Scope } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import Redis from 'ioredis';
+
+import { TypedConfigService } from '@/config/typed-config.service';
 
 export const REDIS_KEY = Symbol('REDIS_KEY');
 

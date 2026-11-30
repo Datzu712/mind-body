@@ -6,6 +6,7 @@ import {
     dailyActivitySummariesInApp as DailyActivity,
     membersInApp as Members,
 } from '@/infra/database/pg/schemas/schema';
+
 import type { UpsertDailyActivityDto } from './dto/upsert-daily-activity.dto';
 
 @Injectable()

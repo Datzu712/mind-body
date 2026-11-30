@@ -2,7 +2,13 @@ import { Injectable } from '@nestjs/common';
 import { and, asc, count, eq, gt, ilike, inArray, ne } from 'drizzle-orm';
 import { DateTime } from 'luxon';
 
+import { isTrainerScoped, requireTrainerId, type Actor } from '@/common/auth/actor';
+import { ClockService } from '@/common/clock/clock.service';
+import { assertVersion } from '@/common/domain/assert-version';
+import { DomainHttpException } from '@/common/domain/domain-http.exception';
 import { DrizzleService } from '@/infra/database/pg/drizzle.service';
+import type { DbTx } from '@/infra/database/pg/drizzle.types';
+import { pgErrorCode } from '@/infra/database/pg/pg-error';
 import {
     classScheduleEventsInApp,
     classSeriesInApp,
@@ -15,15 +21,10 @@ import {
     type ClassSeries,
     type ClassSessionRow,
 } from '@/infra/database/pg/schemas/schema';
-import { pgErrorCode } from '@/infra/database/pg/pg-error';
-import type { DbTx } from '@/infra/database/pg/drizzle.types';
-import { ClockService } from '@/common/clock/clock.service';
-import { DomainHttpException } from '@/common/domain/domain-http.exception';
-import { assertVersion } from '@/common/domain/assert-version';
-import { isTrainerScoped, requireTrainerId, type Actor } from '@/common/auth/actor';
-import { SessionMaterializerService } from './session-materializer.service';
-import type { CreateClassDto, ListClassesQueryDto, SetClassStatusDto, UpdateClassDto } from './dto/class.dtos';
+
 import type { ClassMutationResult, ClassSeriesDto, MutationImpact, TrainerSummary } from './class.types';
+import type { CreateClassDto, ListClassesQueryDto, SetClassStatusDto, UpdateClassDto } from './dto/class.dtos';
+import { SessionMaterializerService } from './session-materializer.service';
 
 /** Estados de reserva que ocupan cupo. */
 const OCCUPYING = ['CONFIRMED', 'ATTENDED', 'NO_SHOW'] as const;

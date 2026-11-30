@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ThinkingOrb, type OrbState, type ThinkingOrbProps } from 'thinking-orbs';
+
 import { cn } from '@/lib/utils';
 
 /** thinking-orbs cambia de animación de un frame al otro (sin transición):

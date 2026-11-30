@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { buildForgeSystemPrompt, getForgeMutationPermissions } from '../src/modules/routines/routines-forge.prompt';
 import type { RoutineDetailDto } from '../src/modules/routines/routine.types';
+import { buildForgeSystemPrompt, getForgeMutationPermissions } from '../src/modules/routines/routines-forge.prompt';
 
 const draft = (status: RoutineDetailDto['status'] = 'DRAFT'): RoutineDetailDto => ({
     id: '0198c0de-0000-7000-8000-000000000001',

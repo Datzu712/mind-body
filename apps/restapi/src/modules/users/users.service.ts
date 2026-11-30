@@ -3,6 +3,7 @@ import { and, asc, count, desc, eq, ilike, ne, sql } from 'drizzle-orm';
 import type { SQL } from 'drizzle-orm';
 import type Redis from 'ioredis';
 
+import type { AppRole } from '@/common/constant/roles.constant';
 import { DrizzleService } from '@/infra/database/pg/drizzle.service';
 import {
     usersInApp as Users,
@@ -13,14 +14,14 @@ import {
 import type { User } from '@/infra/database/pg/schemas/schema';
 import { REDIS_KEY } from '@/infra/database/redis/redis-provider';
 import { KeycloakAdminService } from '@/infra/keycloak/keycloak-admin.service';
-import type { AppRole } from '@/common/constant/roles.constant';
-import type { ListUsersQueryDto } from './dto/list-users-query.dto';
-import type { CreateUserDto } from './dto/create-user.dto';
-import type { UpdateUserDto } from './dto/update-user.dto';
+
 import type { CreateProfileDto } from './dto/create-profile.dto';
+import type { CreateUserDto } from './dto/create-user.dto';
+import type { ListUsersQueryDto } from './dto/list-users-query.dto';
 import type { UpdateMemberProfileDto } from './dto/update-member-profile.dto';
-import type { UpdateTrainerProfileDto } from './dto/update-trainer-profile.dto';
 import type { UpdateStaffProfileDto } from './dto/update-staff-profile.dto';
+import type { UpdateTrainerProfileDto } from './dto/update-trainer-profile.dto';
+import type { UpdateUserDto } from './dto/update-user.dto';
 
 type ProfileType = 'MEMBER' | 'TRAINER' | 'STAFF';
 

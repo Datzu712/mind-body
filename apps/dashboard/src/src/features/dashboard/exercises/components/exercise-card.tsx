@@ -1,7 +1,9 @@
-import { useState, type ReactNode } from 'react';
 import { Dumbbell } from 'lucide-react';
+import { useState, type ReactNode } from 'react';
+
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
+
 import { bodyPartLabel, equipmentLabel } from '../exercise-labels';
 import type { ExerciseSlim } from '../types';
 

@@ -1,13 +1,14 @@
 import { useMemo, useState } from 'react';
 import { CartesianGrid, Line, LineChart, XAxis, YAxis } from 'recharts';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+
 import { Button } from '@/components/ui/button';
-import { Skeleton } from '@/components/ui/skeleton';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from '@/components/ui/chart';
+import { Skeleton } from '@/components/ui/skeleton';
 import { cn } from '@/lib/utils';
+
 import { useMemberMeasurements, useMemberMeasurementSummary } from '../../hooks';
 import type { Measurement } from '../../types';
-import { MeasurementComparisonCard } from './measurement-comparison-card';
 import {
     METRICS,
     MEASUREMENT_PERIODS,
@@ -16,6 +17,7 @@ import {
     type MetricKey,
     type MeasurementPeriodKey,
 } from './constants';
+import { MeasurementComparisonCard } from './measurement-comparison-card';
 
 const chartConfig = {
     value: { label: 'Valor', color: 'var(--chart-1)' },

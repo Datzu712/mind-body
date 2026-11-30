@@ -1,10 +1,12 @@
 import { flexRender, type Table as TTable } from '@tanstack/react-table';
+
 import { Table, TableBody, TableCell, TableRow } from '@/components/ui/table';
+
+import type { UserBase } from '../types';
 import { SortableTableHeader } from './sortable-table-header';
 import { TablePaginationControls } from './table-pagination-controls';
-import { UsersTableEmptyRow, UsersTableErrorRow, UsersTableLoadingRow } from './users-table-states';
-import type { UserBase } from '../types';
 import type { UsersTableFeatures } from './users-table-features';
+import { UsersTableEmptyRow, UsersTableErrorRow, UsersTableLoadingRow } from './users-table-states';
 
 export { createUsersColumns } from './users-table-columns';
 

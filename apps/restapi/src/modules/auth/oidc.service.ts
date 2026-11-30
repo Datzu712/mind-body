@@ -1,7 +1,8 @@
 import { Injectable, OnModuleInit } from '@nestjs/common';
 import * as client from 'openid-client';
-import { TypedConfigService } from '@/config/typed-config.service';
+
 import { NodeEnv } from '@/config/env';
+import { TypedConfigService } from '@/config/typed-config.service';
 
 @Injectable()
 export class OidcService implements OnModuleInit {

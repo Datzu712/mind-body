@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
 
+import type { RoutineDetailDto } from '../src/modules/routines/routine.types';
 import { buildRoutineTools } from '../src/modules/routines/routines-forge.tools';
 import type { RoutinesService } from '../src/modules/routines/routines.service';
-import type { RoutineDetailDto } from '../src/modules/routines/routine.types';
 
 const routineId = '0198c0de-0000-7000-8000-000000000001';
 const exerciseId = '0198c0de-0000-7000-8000-000000000002';

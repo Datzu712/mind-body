@@ -2,9 +2,10 @@ import { Body, Controller, Get, Put, Query } from '@nestjs/common';
 
 import { CurrentUser } from '@/common/decorators/current-user.decorator';
 import type { User } from '@/infra/database/pg/schemas/schema';
+
 import { ActivityService } from './activity.service';
-import { UpsertDailyActivityDto } from './dto/upsert-daily-activity.dto';
 import { BatchDailyActivityDto } from './dto/batch-daily-activity.dto';
+import { UpsertDailyActivityDto } from './dto/upsert-daily-activity.dto';
 
 @Controller({ version: '1', path: 'activity' })
 export class ActivityController {

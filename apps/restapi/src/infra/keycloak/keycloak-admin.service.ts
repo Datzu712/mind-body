@@ -1,3 +1,4 @@
+import KcAdminClient from '@keycloak/keycloak-admin-client';
 import {
     Injectable,
     InternalServerErrorException,
@@ -6,9 +7,9 @@ import {
     OnModuleDestroy,
     OnModuleInit,
 } from '@nestjs/common';
-import KcAdminClient from '@keycloak/keycloak-admin-client';
-import { TypedConfigService } from '@/config/typed-config.service';
+
 import { APP_ROLES, type AppRole } from '@/common/constant/roles.constant';
+import { TypedConfigService } from '@/config/typed-config.service';
 
 @Injectable()
 export class KeycloakAdminService implements OnModuleInit, OnModuleDestroy {

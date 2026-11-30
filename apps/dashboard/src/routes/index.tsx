@@ -12,14 +12,16 @@ import {
     TrendingUp,
     type LucideIcon,
 } from 'lucide-react';
+
 import { Button } from '@/components/ui/button';
 import { getLoginUrl } from '@/lib/api';
 import { BrandLockup } from '@/src/features/landing/components/brand-lockup';
+import { ImagePlaceholder } from '@/src/features/landing/components/image-placeholder';
 import { LiveAgenda } from '@/src/features/landing/components/live-agenda';
 import { ModuleGrid } from '@/src/features/landing/components/module-grid';
 import { PhoneFrame } from '@/src/features/landing/components/phone-frame';
-import { ImagePlaceholder } from '@/src/features/landing/components/image-placeholder';
 import { Reveal } from '@/src/features/landing/components/reveal';
+
 import '@/src/features/landing/landing.css';
 
 export const Route = createFileRoute('/')({

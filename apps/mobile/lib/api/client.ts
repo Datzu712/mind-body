@@ -3,6 +3,7 @@ import { useCallback } from 'react';
 import { useAuth } from '@/context/auth-context';
 import { type AuthSession } from '@/lib/auth/session';
 import { refreshSession } from '@/lib/auth/token-refresh';
+
 import { logger } from '../utils/log';
 
 export interface ApiFetchOptions {

@@ -1,10 +1,10 @@
 import { Body, Controller, Delete, Get, HttpCode, Param, ParseUUIDPipe, Patch, Post, Put, Query } from '@nestjs/common';
 
+import { DASHBOARD_ROLES, Role } from '@/common/constant/roles.constant';
 import { CurrentUser } from '@/common/decorators/current-user.decorator';
 import { Roles } from '@/common/decorators/roles.decorator';
-import { DASHBOARD_ROLES, Role } from '@/common/constant/roles.constant';
 import { type User } from '@/infra/database/pg/schemas/schema';
-import { RoutinesService } from './routines.service';
+
 import {
     AddRoutineExerciseDto,
     AssignRoutineDto,
@@ -14,6 +14,7 @@ import {
     UpdateRoutineDto,
     UpdateRoutineExerciseDto,
 } from './dto/routine.dtos';
+import { RoutinesService } from './routines.service';
 
 /**
  * Routine builder. Designing a routine is a trainer's job and ADMIN/STAFF run the

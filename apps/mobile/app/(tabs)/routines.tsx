@@ -1,3 +1,6 @@
+import { Ionicons } from '@expo/vector-icons';
+import { router } from 'expo-router';
+import { useState } from 'react';
 import {
     ActivityIndicator,
     Alert,
@@ -9,10 +12,7 @@ import {
     TouchableOpacity,
     View,
 } from 'react-native';
-import { useState } from 'react';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { router } from 'expo-router';
-import { Ionicons } from '@expo/vector-icons';
 
 import { FitColors as T } from '@/constants/theme';
 import { useFocusRoutine, useMyRoutines, useRemoveRoutine, type RoutineDetail } from '@/lib/api/routines';

@@ -1,19 +1,19 @@
-import { describe, expect, it } from 'vitest';
 import { ForbiddenException } from '@nestjs/common';
 import type { ExecutionContext } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import type { FastifyRequest } from 'fastify';
+import { describe, expect, it } from 'vitest';
 
-import { RolesGuard } from '../src/modules/auth/guards/roles.guard';
-import { UsersController } from '../src/modules/users/users.controller';
-import { MemberMeasurementsController } from '../src/modules/measurements/member-measurements.controller';
+import type { AppRole } from '../src/common/constant/roles.constant';
 import { MemberActivityController } from '../src/modules/activity/member-activity.controller';
 import { AuthController } from '../src/modules/auth/auth.controller';
-import { ClassesController } from '../src/modules/classes/classes.controller';
+import { RolesGuard } from '../src/modules/auth/guards/roles.guard';
 import { ClassSessionsController } from '../src/modules/class-sessions/class-sessions.controller';
+import { ClassesController } from '../src/modules/classes/classes.controller';
+import { MemberMeasurementsController } from '../src/modules/measurements/member-measurements.controller';
 import { ReservationsController } from '../src/modules/reservations/reservations.controller';
 import { SessionReservationsController } from '../src/modules/reservations/session-reservations.controller';
-import type { AppRole } from '../src/common/constant/roles.constant';
+import { UsersController } from '../src/modules/users/users.controller';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Handler = (...args: any[]) => unknown;

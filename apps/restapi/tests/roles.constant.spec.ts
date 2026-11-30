@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
 import type { JWTPayload } from 'jose';
+import { describe, expect, it } from 'vitest';
 
 import {
     APP_ROLES,

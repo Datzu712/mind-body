@@ -1,4 +1,5 @@
 import { HttpException } from '@nestjs/common';
+
 import type { DomainErrorCode } from './domain-error-codes';
 
 /**

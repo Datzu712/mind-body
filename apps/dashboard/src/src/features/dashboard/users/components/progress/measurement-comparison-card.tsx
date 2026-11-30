@@ -1,6 +1,8 @@
 import { ArrowDown, ArrowUp, Minus } from 'lucide-react';
+
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
+
 import type { MeasurementSummary } from '../../types';
 import { METRICS, deltaTone, fmtMetric, fmtSignedDelta, fmtLongDate } from './constants';
 import { MeasurementHistoryDialog } from './measurement-history-dialog';

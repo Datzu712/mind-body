@@ -1,15 +1,17 @@
 import { useRef, useState } from 'react';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog';
+import { sileo } from 'sileo';
+
 import { Button } from '@/components/ui/button';
+import { DateField } from '@/components/ui/date-field';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Separator } from '@/components/ui/separator';
-import { DateField } from '@/components/ui/date-field';
-import { sileo } from 'sileo';
-import type { ProfileType } from '../types';
+import { Textarea } from '@/components/ui/textarea';
+
 import { useCreateProfile } from '../hooks';
+import type { ProfileType } from '../types';
 
 interface CreateProfileModalProps {
     open: boolean;

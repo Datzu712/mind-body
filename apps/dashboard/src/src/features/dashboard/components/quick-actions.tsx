@@ -1,6 +1,7 @@
 import { Link } from '@tanstack/react-router';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Users, Dumbbell, CalendarDays, BicepsFlexed, ArrowRight } from 'lucide-react';
+
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 
 const quickActions = [

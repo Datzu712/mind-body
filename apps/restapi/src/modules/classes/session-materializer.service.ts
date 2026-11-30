@@ -3,7 +3,11 @@ import { Cron } from '@nestjs/schedule';
 import { eq, sql } from 'drizzle-orm';
 import { DateTime } from 'luxon';
 
+import { ClockService } from '@/common/clock/clock.service';
+import { TypedConfigService } from '@/config/typed-config.service';
 import { DrizzleService } from '@/infra/database/pg/drizzle.service';
+import type { DbTx } from '@/infra/database/pg/drizzle.types';
+import { pgErrorCode } from '@/infra/database/pg/pg-error';
 import {
     classScheduleEventsInApp,
     classSeriesInApp,
@@ -11,10 +15,6 @@ import {
     classSessionsInApp,
     type ClassSeries,
 } from '@/infra/database/pg/schemas/schema';
-import { TypedConfigService } from '@/config/typed-config.service';
-import { pgErrorCode } from '@/infra/database/pg/pg-error';
-import type { DbTx } from '@/infra/database/pg/drizzle.types';
-import { ClockService } from '@/common/clock/clock.service';
 
 export type MaterializeCause = 'cron' | 'create' | 'update' | 'activate';
 

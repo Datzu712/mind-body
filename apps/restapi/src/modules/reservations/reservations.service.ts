@@ -2,7 +2,12 @@ import { BadRequestException, Injectable } from '@nestjs/common';
 import { and, asc, desc, eq, gt, inArray, ne } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/pg-core';
 
+import { isManagement, isTrainerScoped, requireTrainerId, type Actor } from '@/common/auth/actor';
+import { ClockService } from '@/common/clock/clock.service';
+import { DomainHttpException } from '@/common/domain/domain-http.exception';
 import { DrizzleService } from '@/infra/database/pg/drizzle.service';
+import type { DbTx } from '@/infra/database/pg/drizzle.types';
+import { pgErrorCode } from '@/infra/database/pg/pg-error';
 import {
     classSessionsInApp,
     membersInApp,
@@ -13,12 +18,8 @@ import {
     type ClassSessionRow,
     type ReservationRow,
 } from '@/infra/database/pg/schemas/schema';
-import { pgErrorCode } from '@/infra/database/pg/pg-error';
-import type { DbTx } from '@/infra/database/pg/drizzle.types';
-import { ClockService } from '@/common/clock/clock.service';
-import { DomainHttpException } from '@/common/domain/domain-http.exception';
-import { isManagement, isTrainerScoped, requireTrainerId, type Actor } from '@/common/auth/actor';
 import type { SessionDto } from '@/modules/class-sessions/session.types';
+
 import type {
     AdminCancelReservationDto,
     ListMyReservationsQueryDto,

@@ -1,10 +1,12 @@
 import { useState } from 'react';
+
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 import { Skeleton } from '@/components/ui/skeleton';
-import { useExercise } from '../hooks';
+
 import { bodyPartLabel, equipmentLabel, targetLabel } from '../exercise-labels';
+import { useExercise } from '../hooks';
 
 interface ExerciseDetailSheetProps {
     exerciseId: string | null;

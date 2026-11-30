@@ -1,9 +1,9 @@
+import { Plus, Search, MoreHorizontal, Edit, Power, Trash2 } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { sileo } from 'sileo';
+
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
 import { Card, CardContent } from '@/components/ui/card';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -11,16 +11,17 @@ import {
     DropdownMenuSeparator,
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { Plus, Search, MoreHorizontal, Edit, Power, Trash2 } from 'lucide-react';
-import { sileo } from 'sileo';
-
+import { Input } from '@/components/ui/input';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { useAuth, isManagementRole } from '@/hooks/use-auth';
 import { ConfirmDialog } from '@/src/shared/components/confirm-dialog';
+
 import { useCreateClass, useDeleteClass, useGymClasses, useSetClassStatus, useUpdateClass } from '../hooks';
 import type { ClassFormData, ClassStatus, GymClass } from '../types';
 import { formatScheduleLabel } from '../utils';
-import { ClassStatusBadge } from './ClassStatusBadge';
 import { ClassFormDialog } from './ClassFormDialog';
+import { ClassStatusBadge } from './ClassStatusBadge';
 
 export function ClassManagementTab() {
     // Crear, editar, cambiar estado y eliminar clases es ADMIN/STAFF en la API;

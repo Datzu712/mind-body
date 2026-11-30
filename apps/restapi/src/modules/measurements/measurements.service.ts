@@ -5,6 +5,7 @@ import { ClockService } from '@/common/clock/clock.service';
 import { DomainHttpException } from '@/common/domain/domain-http.exception';
 import { DrizzleService } from '@/infra/database/pg/drizzle.service';
 import { memberMeasurementsInApp as Measurements, membersInApp as Members } from '@/infra/database/pg/schemas/schema';
+
 import type { CreateMeasurementDto } from './dto/create-measurement.dto';
 import type { MeasurementValuesDto } from './dto/measurement-values.dto';
 import { assertEditable } from './measurement-edit-policy';

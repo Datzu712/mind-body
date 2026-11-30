@@ -1,4 +1,5 @@
 import { Module } from '@nestjs/common';
+
 import { KeycloakAdminService } from './keycloak-admin.service';
 
 @Module({

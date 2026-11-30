@@ -1,15 +1,15 @@
+import { Ionicons } from '@expo/vector-icons';
+import { router } from 'expo-router';
 import React, { useState } from 'react';
 import { View, Text, ScrollView, StyleSheet, TouchableOpacity, ActivityIndicator } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Ionicons } from '@expo/vector-icons';
-import { router } from 'expo-router';
 
-import { FitColors as T } from '@/constants/theme';
-import { ScreenHeader } from '@/components/reservations/ScreenHeader';
-import { ReservationStatusBadge } from '@/components/reservations/ReservationStatusBadge';
 import { ReservationActionButton } from '@/components/reservations/ReservationActionButton';
-import { ReservationStateCard } from '@/components/reservations/ReservationStateCard';
 import { ReservationEmptyState } from '@/components/reservations/ReservationEmptyState';
+import { ReservationStateCard } from '@/components/reservations/ReservationStateCard';
+import { ReservationStatusBadge } from '@/components/reservations/ReservationStatusBadge';
+import { ScreenHeader } from '@/components/reservations/ScreenHeader';
+import { FitColors as T } from '@/constants/theme';
 import { useCancelReservation, useMyReservations, type ReservationView } from '@/lib/api/reservations';
 
 type TabKey = 'proximas' | 'historial';

@@ -8,17 +8,18 @@ import {
     Logger,
     UnauthorizedException,
 } from '@nestjs/common';
+import { Reflector } from '@nestjs/core';
 import type { FastifyReply, FastifyRequest } from 'fastify';
 import { errors } from 'jose';
-import { Reflector } from '@nestjs/core';
 
-import { AuthService } from './auth.service';
 import { IS_PUBLIC_RESOURCE_KEY } from '@/common/constant/public.decorator';
 import { extractRealmRoles } from '@/common/constant/roles.constant';
-import { UsersService } from '@/modules/users/users.service';
-import { OidcService } from '@/modules/auth/oidc.service';
-import { TypedConfigService } from '@/config/typed-config.service';
 import { NodeEnv } from '@/config/env';
+import { TypedConfigService } from '@/config/typed-config.service';
+import { OidcService } from '@/modules/auth/oidc.service';
+import { UsersService } from '@/modules/users/users.service';
+
+import { AuthService } from './auth.service';
 
 @Injectable()
 export class HybridAuthGuard implements CanActivate {

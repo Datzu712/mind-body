@@ -1,11 +1,12 @@
-import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { writeFileSync, rmSync } from 'node:fs';
-import { join } from 'node:path';
 import { tmpdir } from 'node:os';
-import type Redis from 'ioredis';
+import { join } from 'node:path';
 
-import { PadronService } from '../src/modules/padron/padron.service';
+import type Redis from 'ioredis';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
+
 import type { TypedConfigService } from '../src/config/typed-config.service';
+import { PadronService } from '../src/modules/padron/padron.service';
 
 const FIXTURE_PATH = join(tmpdir(), `padron-fixture-${process.pid}.txt`);
 

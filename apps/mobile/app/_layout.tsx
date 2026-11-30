@@ -1,16 +1,15 @@
 import 'react-native-reanimated';
-
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { onlineManager } from '@tanstack/react-query';
-import { DarkTheme, ThemeProvider } from 'expo-router/react-navigation';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
 import * as Network from 'expo-network';
+import { Stack } from 'expo-router';
+import { DarkTheme, ThemeProvider } from 'expo-router/react-navigation';
+import { StatusBar } from 'expo-status-bar';
 import * as WebBrowser from 'expo-web-browser';
+import { useEffect } from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 
 import { AuthProvider, useAuth } from '@/context/auth-context';
-import { useEffect } from 'react';
 
 const queryClient = new QueryClient();
 

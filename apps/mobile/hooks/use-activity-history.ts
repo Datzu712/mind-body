@@ -1,5 +1,6 @@
 import type { DailyActivity } from '@/lib/api/activity';
 import { dayKey, startOfWeek, startOfMonth, ACTIVE_STEPS_THRESHOLD } from '@/lib/date-utils';
+
 import { useActivityRecords } from './use-health-data';
 
 export { useActivityRecords as useActivityHistory };

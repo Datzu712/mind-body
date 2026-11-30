@@ -1,4 +1,5 @@
 import * as SecureStore from 'expo-secure-store';
+
 import { logger } from '../utils/log';
 
 export type PendingAuthAction = 'login' | 'UPDATE_PASSWORD' | 'UPDATE_EMAIL' | 'CONFIGURE_TOTP';

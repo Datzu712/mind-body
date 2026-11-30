@@ -1,17 +1,18 @@
-import { Inject, Injectable, Logger } from '@nestjs/common';
 import { openai, type OpenAIResponsesProviderOptions } from '@ai-sdk/openai';
+import { Inject, Injectable, Logger } from '@nestjs/common';
 import { type ModelMessage, isStepCount, streamText } from 'ai';
-import { turnResponseMessages } from '@/utils/turn-messages';
 import type Redis from 'ioredis';
 
 import { TypedConfigService } from '@/config/typed-config.service';
 import { REDIS_KEY } from '@/infra/database/redis/redis-provider';
-import { ExercisesService } from '@/modules/exercises/exercises.service';
 import { buildExerciseCatalogTools } from '@/modules/exercises/exercise-agent-tools';
-import { RoutinesService } from './routines.service';
+import { ExercisesService } from '@/modules/exercises/exercises.service';
+import { turnResponseMessages } from '@/utils/turn-messages';
+
 import { createActivityTracker, type ForgeActivityKind } from './routines-forge.activity';
 import { buildForgeSystemPrompt, getForgeMutationPermissions } from './routines-forge.prompt';
 import { buildRoutineTools } from './routines-forge.tools';
+import { RoutinesService } from './routines.service';
 
 const HISTORY_TTL_SECONDS = 86_400; // 24 h — expira solo; no se limpia al publicar
 const MAX_HISTORY_MESSAGES = 50;

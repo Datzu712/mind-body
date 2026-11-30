@@ -1,18 +1,19 @@
+import { ArrowLeft, ArrowRight, Cake, Check, IdCard, Loader2, ShieldCheck, Search } from 'lucide-react';
 import { Fragment, cloneElement, useId, useRef, useState, type ReactElement, type ReactNode } from 'react';
 import { sileo } from 'sileo';
-import { ArrowLeft, ArrowRight, Cake, Check, IdCard, Loader2, ShieldCheck, Search } from 'lucide-react';
 
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
+import { DateField } from '@/components/ui/date-field';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Separator } from '@/components/ui/separator';
-import { DateField } from '@/components/ui/date-field';
+import { Textarea } from '@/components/ui/textarea';
 import { cn, formatDate } from '@/lib/utils';
-import type { DniType, ProfileType } from '../types';
+
 import { useCreateUser, useTseLookup, type TsePersonData } from '../hooks';
+import type { DniType, ProfileType } from '../types';
 
 interface CreateUserModalProps {
     open: boolean;

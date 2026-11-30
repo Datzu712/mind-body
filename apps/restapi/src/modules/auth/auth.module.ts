@@ -1,11 +1,13 @@
-import { HybridAuthGuard } from '@/modules/auth/guards/hybrid-auth.guard';
-import { RolesGuard } from '@/modules/auth/guards/roles.guard';
 import { Module } from '@nestjs/common';
 import { APP_GUARD } from '@nestjs/core';
-import { AuthService } from '@/modules/auth/guards/auth.service';
-import { AuthController } from './auth.controller';
-import { UsersModule } from '@/modules/users/users.module';
+
 import { KeycloakModule } from '@/infra/keycloak/keycloak.module';
+import { AuthService } from '@/modules/auth/guards/auth.service';
+import { HybridAuthGuard } from '@/modules/auth/guards/hybrid-auth.guard';
+import { RolesGuard } from '@/modules/auth/guards/roles.guard';
+import { UsersModule } from '@/modules/users/users.module';
+
+import { AuthController } from './auth.controller';
 import { OidcService } from './oidc.service';
 
 @Module({

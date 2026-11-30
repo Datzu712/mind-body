@@ -1,19 +1,8 @@
-import { useEffect, useState } from 'react';
 import { Link } from '@tanstack/react-router';
 import { Bell, Search } from 'lucide-react';
-import { SidebarTrigger } from '@/components/ui/sidebar';
-import { Button } from '@/components/ui/button';
-import { CommandPalette } from '@/src/features/dashboard/components/command-palette';
-import {
-    DropdownMenu,
-    DropdownMenuContent,
-    DropdownMenuItem,
-    DropdownMenuLabel,
-    DropdownMenuSeparator,
-    DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
+import { useEffect, useState } from 'react';
+
 import { Badge } from '@/components/ui/badge';
-import { Separator } from '@/components/ui/separator';
 import {
     Breadcrumb,
     BreadcrumbItem,
@@ -22,6 +11,18 @@ import {
     BreadcrumbPage,
     BreadcrumbSeparator,
 } from '@/components/ui/breadcrumb';
+import { Button } from '@/components/ui/button';
+import {
+    DropdownMenu,
+    DropdownMenuContent,
+    DropdownMenuItem,
+    DropdownMenuLabel,
+    DropdownMenuSeparator,
+    DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import { Separator } from '@/components/ui/separator';
+import { SidebarTrigger } from '@/components/ui/sidebar';
+import { CommandPalette } from '@/src/features/dashboard/components/command-palette';
 
 interface DashboardHeaderProps {
     breadcrumbs?: { label: string; href?: string }[];

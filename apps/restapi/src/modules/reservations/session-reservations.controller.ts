@@ -1,11 +1,13 @@
 import { Controller, Get, Param, ParseUUIDPipe, Post, Res } from '@nestjs/common';
 import type { FastifyReply } from 'fastify';
-import type { User } from '@/infra/database/pg/schemas/schema';
-import { CurrentUser } from '@/common/decorators/current-user.decorator';
-import { CurrentActor } from '@/common/decorators/current-actor.decorator';
-import { Roles } from '@/common/decorators/roles.decorator';
-import { DASHBOARD_ROLES, MANAGEMENT_ROLES, Role } from '@/common/constant/roles.constant';
+
 import type { Actor } from '@/common/auth/actor';
+import { DASHBOARD_ROLES, MANAGEMENT_ROLES, Role } from '@/common/constant/roles.constant';
+import { CurrentActor } from '@/common/decorators/current-actor.decorator';
+import { CurrentUser } from '@/common/decorators/current-user.decorator';
+import { Roles } from '@/common/decorators/roles.decorator';
+import type { User } from '@/infra/database/pg/schemas/schema';
+
 import { ReservationsService } from './reservations.service';
 
 /**

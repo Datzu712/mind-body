@@ -1,7 +1,9 @@
 import { flexRender, type RowData, type Table as TTable } from '@tanstack/react-table';
-import type { UsersTableFeatures } from './users-table-features';
-import { TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { ArrowUp, ArrowDown, ChevronsUpDown } from 'lucide-react';
+
+import { TableHead, TableHeader, TableRow } from '@/components/ui/table';
+
+import type { UsersTableFeatures } from './users-table-features';
 
 /**
  * Table header whose sortable columns render a keyboard-focusable sort toggle

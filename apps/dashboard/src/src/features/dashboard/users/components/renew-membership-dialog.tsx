@@ -1,5 +1,8 @@
-import { useEffect, useId, useState } from 'react';
 import { addDays, format } from 'date-fns';
+import { useEffect, useId, useState } from 'react';
+import { sileo } from 'sileo';
+
+import { Button } from '@/components/ui/button';
 import {
     Dialog,
     DialogContent,
@@ -10,12 +13,11 @@ import {
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { formatDate } from '@/lib/utils';
-import { sileo } from 'sileo';
-import type { Membership } from '../types';
+
 import { useCreateMembership } from '../hooks';
+import type { Membership } from '../types';
 
 const DURATIONS = [
     { value: '30', label: '1 mes (30 dias)' },

@@ -2,9 +2,10 @@ import { Body, Controller, Get, Param, ParseUUIDPipe, Post, Put, Query } from '@
 
 import { CurrentUser } from '@/common/decorators/current-user.decorator';
 import type { User } from '@/infra/database/pg/schemas/schema';
-import { MeasurementsService } from './measurements.service';
+
 import { CreateMeasurementDto } from './dto/create-measurement.dto';
 import { MeasurementValuesDto } from './dto/measurement-values.dto';
+import { MeasurementsService } from './measurements.service';
 
 @Controller({ version: '1', path: 'measurements' })
 export class MeasurementsController {

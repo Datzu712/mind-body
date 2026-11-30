@@ -1,6 +1,7 @@
-import { TableCell, TableRow } from '@/components/ui/table';
-import { Button } from '@/components/ui/button';
 import { AlertTriangle, Loader2, Users as UsersIcon, X } from 'lucide-react';
+
+import { Button } from '@/components/ui/button';
+import { TableCell, TableRow } from '@/components/ui/table';
 
 /** Error row spanning the whole users table body. */
 export function UsersTableErrorRow({ colSpan }: { colSpan: number }) {

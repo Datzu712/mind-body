@@ -1,8 +1,10 @@
 import { type RowData, type Table as TTable } from '@tanstack/react-table';
-import type { UsersTableFeatures } from './users-table-features';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
+
 import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+
+import type { UsersTableFeatures } from './users-table-features';
 
 /** Page-size selector plus previous / next controls for a TanStack table. */
 export function TablePaginationControls<TData extends RowData>({

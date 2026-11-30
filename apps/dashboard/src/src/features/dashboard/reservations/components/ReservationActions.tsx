@@ -1,4 +1,7 @@
+import { CalendarClock, MoreHorizontal, UserCheck, UserX, XCircle } from 'lucide-react';
 import { useState } from 'react';
+import { sileo } from 'sileo';
+
 import { Button } from '@/components/ui/button';
 import {
     DropdownMenu,
@@ -7,11 +10,9 @@ import {
     DropdownMenuSeparator,
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { CalendarClock, MoreHorizontal, UserCheck, UserX, XCircle } from 'lucide-react';
-import { sileo } from 'sileo';
-
 import { useAuth, isManagementRole } from '@/hooks/use-auth';
 import { ConfirmDialog } from '@/src/shared/components/confirm-dialog';
+
 import { useCancelReservation, useMarkAttendance } from '../hooks';
 import type { ClassSession, Reservation } from '../types';
 import { isLateCancellation, isPastSession } from '../utils';

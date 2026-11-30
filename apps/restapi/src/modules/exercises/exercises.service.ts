@@ -1,11 +1,13 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { and, asc, count, eq, ilike, isNull, or, type SQL } from 'drizzle-orm';
+
 import { DrizzleService } from '@/infra/database/pg/drizzle.service';
 import { exercisesInApp } from '@/infra/database/pg/schemas/schema';
-import type { AgentExerciseCandidate, AgentExerciseSearchFilters } from './exercise-agent-search';
-import { toDetailDto, toSlimDto } from './exercises.mapper';
-import type { ExerciseDetailDto, ExerciseFacetsDto, PaginatedExercisesDto } from './exercise.types';
+
 import type { ListExercisesQueryDto } from './dto/exercise.dtos';
+import type { AgentExerciseCandidate, AgentExerciseSearchFilters } from './exercise-agent-search';
+import type { ExerciseDetailDto, ExerciseFacetsDto, PaginatedExercisesDto } from './exercise.types';
+import { toDetailDto, toSlimDto } from './exercises.mapper';
 
 @Injectable()
 export class ExercisesService {

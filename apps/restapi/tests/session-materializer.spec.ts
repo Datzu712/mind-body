@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { occurrenceLocalDates } from '@/modules/classes/session-materializer.service';
+
 import { pgErrorCode } from '@/infra/database/pg/pg-error';
+import { occurrenceLocalDates } from '@/modules/classes/session-materializer.service';
 
 // 2026-07-13 es lunes (ISO weekday 1).
 

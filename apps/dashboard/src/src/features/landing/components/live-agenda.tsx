@@ -1,5 +1,5 @@
-import { motion, useReducedMotion } from 'motion/react';
 import { Smartphone } from 'lucide-react';
+import { motion, useReducedMotion } from 'motion/react';
 
 interface AgendaSession {
     time: string;

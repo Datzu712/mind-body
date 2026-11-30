@@ -1,15 +1,14 @@
 import 'reflect-metadata';
 import 'dotenv/config';
-
+import fastifyCookie from '@fastify/cookie';
+import { ValidationPipe } from '@nestjs/common';
+import { VersioningType } from '@nestjs/common/enums/version-type.enum';
 import { NestFactory } from '@nestjs/core';
 import { FastifyAdapter, type NestFastifyApplication } from '@nestjs/platform-fastify';
-import fastifyCookie from '@fastify/cookie';
 import { Logger } from 'nestjs-pino';
 
 import { AppModule } from './app.module';
 import { TypedConfigService } from './config/typed-config.service';
-import { ValidationPipe } from '@nestjs/common';
-import { VersioningType } from '@nestjs/common/enums/version-type.enum';
 //import { DelayedResponseInterceptor } from './utils/delayed-response.interceptor';
 
 async function bootstrap(): Promise<void> {

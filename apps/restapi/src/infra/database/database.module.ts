@@ -1,6 +1,7 @@
 import { Global, Module } from '@nestjs/common';
-import { redisProvider } from './redis/redis-provider';
+
 import { DrizzleService } from './pg/drizzle.service';
+import { redisProvider } from './redis/redis-provider';
 
 @Global()
 @Module({

@@ -1,13 +1,13 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import * as SecureStore from 'expo-secure-store';
-import { initialize, readRecords, aggregateRecord, getGrantedPermissions } from 'react-native-health-connect';
 import { useQueryClient } from '@tanstack/react-query';
 import { formatDistanceToNow } from 'date-fns';
 import { es } from 'date-fns/locale';
+import * as SecureStore from 'expo-secure-store';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { initialize, readRecords, aggregateRecord, getGrantedPermissions } from 'react-native-health-connect';
 
-import { useApiClient } from '@/lib/api/client';
-import { upsertDailyActivity } from '@/lib/api/activity';
 import { ACTIVITY_QUERY_KEY } from '@/hooks/use-health-data';
+import { upsertDailyActivity } from '@/lib/api/activity';
+import { useApiClient } from '@/lib/api/client';
 import { dayKey, startOfDay, endOfDay } from '@/lib/date-utils';
 
 const SYNC_KEY = 'last_hc_sync';

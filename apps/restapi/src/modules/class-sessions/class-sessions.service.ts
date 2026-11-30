@@ -1,7 +1,13 @@
 import { Injectable } from '@nestjs/common';
 import { and, asc, count, eq, gt, gte, inArray, lt } from 'drizzle-orm';
 
+import { requireTrainerId, type Actor } from '@/common/auth/actor';
+import { ClockService } from '@/common/clock/clock.service';
+import { assertVersion } from '@/common/domain/assert-version';
+import { DomainHttpException } from '@/common/domain/domain-http.exception';
 import { DrizzleService } from '@/infra/database/pg/drizzle.service';
+import type { DbTx } from '@/infra/database/pg/drizzle.types';
+import { pgErrorCode } from '@/infra/database/pg/pg-error';
 import {
     classScheduleEventsInApp,
     classSessionsInApp,
@@ -12,12 +18,7 @@ import {
     usersInApp,
     type ClassSessionRow,
 } from '@/infra/database/pg/schemas/schema';
-import { pgErrorCode } from '@/infra/database/pg/pg-error';
-import type { DbTx } from '@/infra/database/pg/drizzle.types';
-import { ClockService } from '@/common/clock/clock.service';
-import { DomainHttpException } from '@/common/domain/domain-http.exception';
-import { assertVersion } from '@/common/domain/assert-version';
-import { requireTrainerId, type Actor } from '@/common/auth/actor';
+
 import type { ListSessionsQueryDto, MoveSessionDto } from './dto/session.dtos';
 import type { SessionDto, SessionMutationResult, SessionViewer } from './session.types';
 

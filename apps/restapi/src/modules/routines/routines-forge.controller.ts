@@ -1,11 +1,12 @@
 import { Body, Controller, Delete, Get, HttpCode, Logger, Param, ParseUUIDPipe, Post, Res } from '@nestjs/common';
 import type { FastifyReply } from 'fastify';
 
-import { RoutinesForgeService } from './routines-forge.service';
-import { ForgeChatDto } from './dto/forge-chat.dto';
-import { Roles } from '@/common/decorators/roles.decorator';
 import { DASHBOARD_ROLES } from '@/common/constant/roles.constant';
+import { Roles } from '@/common/decorators/roles.decorator';
 import { openSseStream } from '@/utils/sse';
+
+import { ForgeChatDto } from './dto/forge-chat.dto';
+import { RoutinesForgeService } from './routines-forge.service';
 
 /**
  * Forge writes to the routine through its tools, so it is gated exactly like

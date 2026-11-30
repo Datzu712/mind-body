@@ -1,13 +1,13 @@
+import { Ionicons } from '@expo/vector-icons';
+import { router } from 'expo-router';
 import React, { useMemo, useState } from 'react';
 import { View, Text, ScrollView, StyleSheet, TextInput, TouchableOpacity, ActivityIndicator } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Ionicons } from '@expo/vector-icons';
-import { router } from 'expo-router';
 
-import { FitColors as T } from '@/constants/theme';
-import { ReservationFilterChips } from '@/components/reservations/ReservationFilterChips';
 import { ReservationClassCard } from '@/components/reservations/ReservationClassCard';
 import { ReservationEmptyState } from '@/components/reservations/ReservationEmptyState';
+import { ReservationFilterChips } from '@/components/reservations/ReservationFilterChips';
+import { FitColors as T } from '@/constants/theme';
 import { useUpcomingSessions } from '@/lib/api/reservations';
 
 export default function ReservationsScreen() {

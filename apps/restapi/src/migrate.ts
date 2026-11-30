@@ -10,9 +10,9 @@
  * producción) sobre la carpeta ./drizzle copiada a la imagen.
  */
 import 'dotenv/config';
-import postgres from 'postgres';
 import { drizzle } from 'drizzle-orm/postgres-js';
 import { migrate } from 'drizzle-orm/postgres-js/migrator';
+import postgres from 'postgres';
 
 async function main(): Promise<void> {
     const url = process.env['DATABASE_URL'];

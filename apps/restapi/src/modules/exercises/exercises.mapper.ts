@@ -1,4 +1,5 @@
 import type { exercisesInApp } from '@/infra/database/pg/schemas/schema';
+
 import type { ExerciseDetailDto, ExerciseSlimDto } from './exercise.types';
 
 export type ExerciseRow = typeof exercisesInApp.$inferSelect;
