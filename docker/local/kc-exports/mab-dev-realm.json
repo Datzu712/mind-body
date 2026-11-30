@@ -263,7 +263,22 @@
                 "service_account",
                 "kc-admin-api"
             ],
-            "optionalClientScopes": ["address", "phone", "organization", "offline_access", "microprofile-jwt"]
+            "optionalClientScopes": ["address", "phone", "organization", "offline_access", "microprofile-jwt"],
+            "protocolMappers": [
+                {
+                    "name": "audience admin-dashboard",
+                    "protocol": "openid-connect",
+                    "protocolMapper": "oidc-audience-mapper",
+                    "consentRequired": false,
+                    "config": {
+                        "included.client.audience": "admin-dashboard",
+                        "id.token.claim": "false",
+                        "access.token.claim": "true",
+                        "introspection.token.claim": "true",
+                        "lightweight.claim": "false"
+                    }
+                }
+            ]
         },
         {
             "id": "4cc66be8-4359-4a77-8504-cf453242f801",
@@ -339,7 +354,22 @@
             "fullScopeAllowed": true,
             "nodeReRegistrationTimeout": -1,
             "defaultClientScopes": ["web-origins", "acr", "profile", "roles", "basic", "email"],
-            "optionalClientScopes": ["address", "phone", "organization", "offline_access", "microprofile-jwt"]
+            "optionalClientScopes": ["address", "phone", "organization", "offline_access", "microprofile-jwt"],
+            "protocolMappers": [
+                {
+                    "name": "audience restapi",
+                    "protocol": "openid-connect",
+                    "protocolMapper": "oidc-audience-mapper",
+                    "consentRequired": false,
+                    "config": {
+                        "included.custom.audience": "restapi",
+                        "id.token.claim": "false",
+                        "access.token.claim": "true",
+                        "introspection.token.claim": "true",
+                        "lightweight.claim": "false"
+                    }
+                }
+            ]
         },
         {
             "id": "824f355b-4f50-4842-8dd1-cf8f65aaf272",
