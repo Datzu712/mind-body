@@ -1,5 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
+
 import { apiFetch } from '@/lib/api';
+
 import type { PopularClassPoint, RecentReservation, StatsOverview, WeeklyReservationPoint } from './types';
 
 export const statsKeys = {

@@ -1,10 +1,12 @@
 import { Body, Controller, Get, Headers, HttpCode, Param, ParseUUIDPipe, Post, Put, Query } from '@nestjs/common';
-import type { User } from '@/infra/database/pg/schemas/schema';
-import { CurrentUser } from '@/common/decorators/current-user.decorator';
-import { CurrentActor } from '@/common/decorators/current-actor.decorator';
-import { Roles } from '@/common/decorators/roles.decorator';
-import { APP_ROLES, MANAGEMENT_ROLES } from '@/common/constant/roles.constant';
+
 import type { Actor } from '@/common/auth/actor';
+import { APP_ROLES, MANAGEMENT_ROLES } from '@/common/constant/roles.constant';
+import { CurrentActor } from '@/common/decorators/current-actor.decorator';
+import { CurrentUser } from '@/common/decorators/current-user.decorator';
+import { Roles } from '@/common/decorators/roles.decorator';
+import type { User } from '@/infra/database/pg/schemas/schema';
+
 import { ClassSessionsService } from './class-sessions.service';
 import { ListSessionsQueryDto, MoveSessionDto } from './dto/session.dtos';
 

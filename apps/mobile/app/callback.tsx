@@ -1,15 +1,15 @@
+import { Ionicons } from '@expo/vector-icons';
+import { useQueryClient } from '@tanstack/react-query';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
-import { useQueryClient } from '@tanstack/react-query';
 
 import { FitColors as T } from '@/constants/theme';
 import { useAuth } from '@/context/auth-context';
+import { PROFILE_QUERY_KEY } from '@/hooks/use-profile';
 import { keycloakConfig } from '@/lib/auth/config';
 import { clearPendingAuthRequest, loadPendingAuthRequest } from '@/lib/auth/pending-auth';
 import { type AuthSession, saveSession } from '@/lib/auth/session';
-import { PROFILE_QUERY_KEY } from '@/hooks/use-profile';
 
 function getParam(value: string | string[] | undefined): string | null {
     if (Array.isArray(value)) return value[0] ?? null;

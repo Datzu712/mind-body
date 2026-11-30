@@ -1,6 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Stack } from 'expo-router';
-import { useInitiateAction } from '@/lib/auth/aia';
 import { useEffect, useState } from 'react';
 import {
     ActivityIndicator,
@@ -17,8 +16,9 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { FitColors as T } from '@/constants/theme';
 import { useAuth } from '@/context/auth-context';
-import { useApiClient } from '@/lib/api/client';
 import { PROFILE_QUERY_KEY, useProfile } from '@/hooks/use-profile';
+import { useApiClient } from '@/lib/api/client';
+import { useInitiateAction } from '@/lib/auth/aia';
 
 export default function PersonalInfoScreen() {
     const { user } = useAuth();

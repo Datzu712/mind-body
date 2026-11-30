@@ -1,3 +1,4 @@
+import { Type } from 'class-transformer';
 import {
     IsDateString,
     IsEmail,
@@ -9,7 +10,6 @@ import {
     MaxLength,
     ValidateNested,
 } from 'class-validator';
-import { Type } from 'class-transformer';
 
 class CreateMemberFields {
     @IsOptional()

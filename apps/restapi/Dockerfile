@@ -9,23 +9,25 @@
 # Puppeteer manage its own Chrome build (guaranteed version match with the
 # library) and only install the runtime shared libs via apt in the final stage.
 
-ARG NODE_VERSION=22
-ARG PNPM_VERSION=11.1.3
+# Pinned by digest (multi-arch index); the tag is only for readability.
+ARG NODE_IMAGE=node:26.13.1-trixie-slim@sha256:abe7e5a82b61a8ef67b315b85497c9e65173387ccf2f4a029248184b8e020be5
+ARG PNPM_VERSION=12.23.0
 
 # Stable, known location for the Chrome that Puppeteer downloads. It must match
 # between the build stage (download) and the runner (lookup at runtime).
 ARG PUPPETEER_CACHE_DIR=/home/node/.cache/puppeteer
 
 # =============================================================================
-# base — Node + pnpm (corepack), shared by build stages
+# base — Node + pnpm, shared by build stages
 # =============================================================================
-FROM node:${NODE_VERSION}-bookworm-slim AS base
+FROM ${NODE_IMAGE} AS base
 ARG PNPM_VERSION
 ARG PUPPETEER_CACHE_DIR
 ENV PNPM_HOME="/pnpm" \
     PATH="/pnpm:$PATH" \
     PUPPETEER_CACHE_DIR=${PUPPETEER_CACHE_DIR}
-RUN corepack enable && corepack prepare pnpm@${PNPM_VERSION} --activate
+# Node 25+ no longer bundles corepack.
+RUN npm install -g pnpm@${PNPM_VERSION}
 WORKDIR /app
 
 # =============================================================================
@@ -64,7 +66,7 @@ RUN cd /app/out && node node_modules/puppeteer/install.mjs
 # =============================================================================
 # runner — minimal runtime: Chrome system libs + the bundled app
 # =============================================================================
-FROM node:${NODE_VERSION}-bookworm-slim AS runner
+FROM ${NODE_IMAGE} AS runner
 ARG PUPPETEER_CACHE_DIR
 
 ENV NODE_ENV=production \
@@ -74,24 +76,24 @@ ENV NODE_ENV=production \
 
 WORKDIR /app
 
-# Runtime shared libraries required by headless Chrome on Debian bookworm.
+# Runtime shared libraries required by headless Chrome on Debian trixie.
 # tini gives us proper PID 1 signal handling / zombie reaping for Chrome procs.
 RUN apt-get update && apt-get install -y --no-install-recommends \
         tini \
         ca-certificates \
         fonts-liberation \
         fonts-noto-color-emoji \
-        libasound2 \
-        libatk-bridge2.0-0 \
-        libatk1.0-0 \
+        libasound2t64 \
+        libatk-bridge2.0-0t64 \
+        libatk1.0-0t64 \
         libcairo2 \
-        libcups2 \
+        libcups2t64 \
         libdbus-1-3 \
         libdrm2 \
         libexpat1 \
         libgbm1 \
-        libglib2.0-0 \
-        libgtk-3-0 \
+        libglib2.0-0t64 \
+        libgtk-3-0t64 \
         libnspr4 \
         libnss3 \
         libpango-1.0-0 \

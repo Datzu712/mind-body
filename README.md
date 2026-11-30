@@ -84,14 +84,16 @@ Copy `docker/local/.env.example` to `docker/local/.env` to override default port
 
 ### Keycloak setup
 
-Ir a `http://localhost:8080` y loguearse con el usuario admin y pass admin (se pueden configurar en un docker/local/.env tambien pero es opcional).
-Luego ir a "Manage Realms" -> "Add realm".
+El compose local importa solo la realm `mab` desde `docker/local/kc-exports/mab-dev-realm.json` la primera vez que arranca Keycloak (si la realm ya existe, el import se salta). Queda configurado el SMTP de prueba, los clientes, y `admin-dashboard` (el `KC_ADMIN_CLIENT_ID` de la restapi: login del dashboard + service account) con sus roles de `realm-management` y el client scope `kc-admin-api` que Keycloak 26.8.2+ exige para la Admin API.
 
-![alt text](docs/assets/keycloak-add-realm.png)
+Después de levantarlo, entrar a `http://localhost:8080` con admin / admin (configurable en `docker/local/.env`) y:
 
-Luego simplemente hay que importar el JSON de la realm que se encuentra en `docker/local/kc-exports/mab-dev-realm.json` y listo, ya estaría configurado keycloak contra el SMTP de prueba, clientes, etc...
+1. En la realm `mab`: Clients → `admin-dashboard` → Credentials → **Regenerate**, y copiar el secret a `KC_ADMIN_CLIENT_SECRET` del `.env` de la restapi.
+2. Crear los usuarios a mano: el export no trae usuarios (salvo el service account) ni secrets reales.
 
-Nota: Los export de keycloak NO incluyen usuarios y client-credentials, por lo que se deben volver a crear los usuarios mano y verificar los secrets de los clientes antes de correr cualquier aplicación.
+Si se cambia la configuración de la realm y se quiere compartir, hay que volver a exportarla a ese mismo archivo (sin secrets ni llaves).
+
+Nota (Postgres 19): la imagen de Postgres 19 no arranca sobre un volumen que todavía tiene el cluster de la 18. Recreá el volumen con `docker compose -f docker/local/docker-compose.yml down -v` (si necesitás los datos, sacá antes un `pg_dump` con un contenedor 18).
 
 #### Flujos de autenticación
 
@@ -120,10 +122,10 @@ La restapi dentro de su flujo principal SOLO valida tokens que lleguen en las co
 ## Common tasks
 
 ```sh
-pnpm lint          # ESLint across all apps
+pnpm lint          # oxlint across all apps
 pnpm typecheck   # TypeScript check across all apps
-pnpm format        # Prettier format
-pnpm format:check  # Prettier check
+pnpm format        # oxfmt format (also sorts imports)
+pnpm format:check  # oxfmt check
 pnpm build         # Build all apps
 ```
 

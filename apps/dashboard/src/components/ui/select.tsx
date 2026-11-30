@@ -1,8 +1,8 @@
-import * as React from 'react';
+import { IconSelector, IconCheck, IconChevronUp, IconChevronDown } from '@tabler/icons-react';
 import { Select as SelectPrimitive } from 'radix-ui';
+import * as React from 'react';
 
 import { cn } from '@/lib/utils';
-import { IconSelector, IconCheck, IconChevronUp, IconChevronDown } from '@tabler/icons-react';
 
 function Select({ ...props }: React.ComponentProps<typeof SelectPrimitive.Root>) {
     return <SelectPrimitive.Root data-slot="select" {...props} />;

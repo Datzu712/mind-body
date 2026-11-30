@@ -11,12 +11,14 @@ import {
     Put,
     Query,
 } from '@nestjs/common';
-import type { User } from '@/infra/database/pg/schemas/schema';
-import { CurrentUser } from '@/common/decorators/current-user.decorator';
-import { CurrentActor } from '@/common/decorators/current-actor.decorator';
-import { Roles } from '@/common/decorators/roles.decorator';
-import { DASHBOARD_ROLES, MANAGEMENT_ROLES } from '@/common/constant/roles.constant';
+
 import type { Actor } from '@/common/auth/actor';
+import { DASHBOARD_ROLES, MANAGEMENT_ROLES } from '@/common/constant/roles.constant';
+import { CurrentActor } from '@/common/decorators/current-actor.decorator';
+import { CurrentUser } from '@/common/decorators/current-user.decorator';
+import { Roles } from '@/common/decorators/roles.decorator';
+import type { User } from '@/infra/database/pg/schemas/schema';
+
 import { ClassesService } from './classes.service';
 import { CreateClassDto, ListClassesQueryDto, SetClassStatusDto, UpdateClassDto } from './dto/class.dtos';
 

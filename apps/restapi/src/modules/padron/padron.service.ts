@@ -1,12 +1,13 @@
-import { access, constants as fsConstants } from 'node:fs/promises';
 import { execFile } from 'node:child_process';
+import { access, constants as fsConstants } from 'node:fs/promises';
 import { promisify } from 'node:util';
 
 import { Inject, Injectable, Logger, OnModuleInit } from '@nestjs/common';
 import type Redis from 'ioredis';
 
-import { REDIS_KEY } from '@/infra/database/redis/redis-provider';
 import { TypedConfigService } from '@/config/typed-config.service';
+import { REDIS_KEY } from '@/infra/database/redis/redis-provider';
+
 import type { TsePersonData } from '../tse/tse.service';
 
 const execFileAsync = promisify(execFile);

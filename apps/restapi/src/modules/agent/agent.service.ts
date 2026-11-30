@@ -1,22 +1,23 @@
-import { Inject, Injectable, Logger } from '@nestjs/common';
 import { openai, type OpenAIResponsesProviderOptions } from '@ai-sdk/openai';
-import { type ModelMessage, stepCountIs, streamText, tool } from 'ai';
-import { z } from 'zod';
+import { Inject, Injectable, Logger } from '@nestjs/common';
+import { type ModelMessage, isStepCount, streamText, tool } from 'ai';
 import type Redis from 'ioredis';
 import { DateTime } from 'luxon';
+import { z } from 'zod';
 
 import type { Actor } from '@/common/auth/actor';
-import { TypedConfigService } from '@/config/typed-config.service';
-import { REDIS_KEY } from '@/infra/database/redis/redis-provider';
-import { type User } from '@/infra/database/pg/schemas/schema';
 import { ClockService } from '@/common/clock/clock.service';
-import { MeasurementsService } from '@/modules/measurements/measurements.service';
+import { TypedConfigService } from '@/config/typed-config.service';
+import type { User } from '@/infra/database/pg/schemas/schema';
+import { REDIS_KEY } from '@/infra/database/redis/redis-provider';
 import { ActivityService } from '@/modules/activity/activity.service';
-import { ReservationsService } from '@/modules/reservations/reservations.service';
 import { ClassSessionsService } from '@/modules/class-sessions/class-sessions.service';
-import { ExercisesService } from '@/modules/exercises/exercises.service';
-import { RoutinesService } from '@/modules/routines/routines.service';
 import { buildExerciseCatalogTools } from '@/modules/exercises/exercise-agent-tools';
+import { ExercisesService } from '@/modules/exercises/exercises.service';
+import { MeasurementsService } from '@/modules/measurements/measurements.service';
+import { ReservationsService } from '@/modules/reservations/reservations.service';
+import { RoutinesService } from '@/modules/routines/routines.service';
+import { turnResponseMessages } from '@/utils/turn-messages';
 
 const HISTORY_TTL_SECONDS = 86_400; // 24 h
 const MAX_HISTORY_MESSAGES = 50;
@@ -81,7 +82,7 @@ export class AgentService {
                 ...buildExerciseCatalogTools(this.exercises, (t, e) => this.toolError(t, e)),
                 ...this.buildUserTools(currentUser, actor),
             },
-            stopWhen: stepCountIs(5),
+            stopWhen: isStepCount(5),
             onStepFinish: ({ toolCalls, toolResults }) => {
                 if (toolCalls?.length) {
                     this.logger.debug(`tools called: ${toolCalls.map((c) => c.toolName).join(', ')}`);
@@ -94,7 +95,7 @@ export class AgentService {
             yield token;
         }
 
-        const { messages: responseMessages } = await result.response;
+        const responseMessages = await turnResponseMessages(result);
         await this.saveHistory(currentUser.keycloakSubject, [...inputMessages, ...responseMessages]);
     }
 

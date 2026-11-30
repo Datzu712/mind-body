@@ -1,6 +1,7 @@
-import { FitColors as T } from '@/constants/theme';
 import { Ionicons } from '@expo/vector-icons';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+
+import { FitColors as T } from '@/constants/theme';
 
 interface Props {
     icon: React.ComponentProps<typeof Ionicons>['name'];

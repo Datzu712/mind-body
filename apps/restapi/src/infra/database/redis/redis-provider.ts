@@ -1,7 +1,8 @@
-import { TypedConfigService } from '@/config/typed-config.service';
 import { Logger, Provider, Scope } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import Redis from 'ioredis';
+
+import { TypedConfigService } from '@/config/typed-config.service';
 
 export const REDIS_KEY = Symbol('REDIS_KEY');
 
@@ -32,7 +33,7 @@ export const redisProvider: Provider = {
         client = new Redis(configModule.getOrThrow('REDIS_URL'), {
             reconnectOnError: (error) => {
                 const targetError = 'READONLY';
-                if (error.message.slice(0, targetError.length) === targetError) {
+                if (error.message.startsWith(targetError)) {
                     return true;
                 }
                 return false;

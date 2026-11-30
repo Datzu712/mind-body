@@ -4,9 +4,10 @@
 export const API_BASE = import.meta.env.PROD ? (import.meta.env.VITE_API_BASE_URL ?? '') : '';
 
 export async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
-    const headers: HeadersInit = { ...init?.headers };
+    // Spreading a Headers instance drops its entries; normalise every HeadersInit form.
+    const headers = new Headers(init?.headers);
     if (init?.body) {
-        (headers as Record<string, string>)['Content-Type'] = 'application/json';
+        headers.set('Content-Type', 'application/json');
     }
 
     const res = await fetch(`${API_BASE}${path}`, {

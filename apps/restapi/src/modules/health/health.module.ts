@@ -1,8 +1,10 @@
 import { Module } from '@nestjs/common';
+
+import { KeycloakModule } from '@/infra/keycloak/keycloak.module';
+
+import { AuthModule } from '../auth/auth.module';
 import { HealthController } from './health.controller';
 import { HealthService } from './health.service';
-import { AuthModule } from '../auth/auth.module';
-import { KeycloakModule } from '@/infra/keycloak/keycloak.module';
 
 @Module({
     imports: [AuthModule, KeycloakModule],

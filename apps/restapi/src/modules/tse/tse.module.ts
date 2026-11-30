@@ -1,7 +1,8 @@
 import { Module } from '@nestjs/common';
-import { TseService } from './tse.service';
-import { TseController } from './tse.controller';
+
 import { PadronModule } from '../padron/padron.module';
+import { TseController } from './tse.controller';
+import { TseService } from './tse.service';
 
 @Module({
     imports: [PadronModule],

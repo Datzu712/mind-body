@@ -1,12 +1,14 @@
+import { Ionicons } from '@expo/vector-icons';
 import { useCallback, useState } from 'react';
 import { View, Text, StyleSheet, Pressable, FlatList, Modal } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Ionicons } from '@expo/vector-icons';
+
 import { FitColors as T } from '@/constants/theme';
 import { useMeasurements } from '@/hooks/use-measurements';
 import type { Measurement } from '@/lib/api/types/measurement';
-import { EditMeasurementForm } from './EditMeasurementForm';
+
 import { MEASUREMENT_EDIT_WINDOW_DAYS, METRICS, formatDate, isEditable, wasEdited } from './constants';
+import { EditMeasurementForm } from './EditMeasurementForm';
 
 function MeasurementRow({
     item,

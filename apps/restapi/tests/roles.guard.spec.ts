@@ -1,19 +1,19 @@
-import { describe, expect, it } from 'vitest';
 import { ForbiddenException } from '@nestjs/common';
 import type { ExecutionContext } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import type { FastifyRequest } from 'fastify';
+import { describe, expect, it } from 'vitest';
 
-import { RolesGuard } from '../src/modules/auth/guards/roles.guard';
-import { UsersController } from '../src/modules/users/users.controller';
-import { MemberMeasurementsController } from '../src/modules/measurements/member-measurements.controller';
+import type { AppRole } from '../src/common/constant/roles.constant';
 import { MemberActivityController } from '../src/modules/activity/member-activity.controller';
 import { AuthController } from '../src/modules/auth/auth.controller';
-import { ClassesController } from '../src/modules/classes/classes.controller';
+import { RolesGuard } from '../src/modules/auth/guards/roles.guard';
 import { ClassSessionsController } from '../src/modules/class-sessions/class-sessions.controller';
+import { ClassesController } from '../src/modules/classes/classes.controller';
+import { MemberMeasurementsController } from '../src/modules/measurements/member-measurements.controller';
 import { ReservationsController } from '../src/modules/reservations/reservations.controller';
 import { SessionReservationsController } from '../src/modules/reservations/session-reservations.controller';
-import type { AppRole } from '../src/common/constant/roles.constant';
+import { UsersController } from '../src/modules/users/users.controller';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Handler = (...args: any[]) => unknown;
@@ -21,7 +21,11 @@ type Handler = (...args: any[]) => unknown;
 // Real Reflector reading real @Roles()/@Public() metadata off the actual controller
 // classes — this is a regression guard: if `@Roles(...)` is ever removed from one of
 // these production handlers, the corresponding case below fails immediately.
-function makeContext(handler: Handler, cls: Function, roles: AppRole[] | undefined): ExecutionContext {
+function makeContext(
+    handler: Handler,
+    cls: abstract new (...args: never[]) => unknown,
+    roles: AppRole[] | undefined,
+): ExecutionContext {
     const request = { roles } as unknown as FastifyRequest;
     return {
         getHandler: () => handler,
@@ -39,7 +43,7 @@ const guard = new RolesGuard(new Reflector());
 interface Case {
     label: string;
     handler: Handler;
-    cls: Function;
+    cls: abstract new (...args: never[]) => unknown;
     roles: AppRole[] | undefined;
     allowed: boolean;
 }

@@ -1,7 +1,3 @@
-import { FitColors as T } from '@/constants/theme';
-import { useHealthData } from '@/hooks/use-health-data';
-import { useProfile } from '@/hooks/use-profile';
-import { useMyRoutines } from '@/lib/api/routines';
 import { Ionicons } from '@expo/vector-icons';
 import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
@@ -9,6 +5,11 @@ import { router } from 'expo-router';
 import React from 'react';
 import { ActivityIndicator, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+
+import { FitColors as T } from '@/constants/theme';
+import { useHealthData } from '@/hooks/use-health-data';
+import { useProfile } from '@/hooks/use-profile';
+import { useMyRoutines } from '@/lib/api/routines';
 
 const Pill = ({ label, bg = T.yellow, fg = T.bg, sm }: { label: string; bg?: string; fg?: string; sm?: boolean }) => (
     <View

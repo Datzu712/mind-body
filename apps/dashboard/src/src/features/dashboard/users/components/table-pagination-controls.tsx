@@ -1,16 +1,23 @@
-import { type Table as TTable } from '@tanstack/react-table';
-import { Button } from '@/components/ui/button';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import type { RowData, Table as TTable } from '@tanstack/react-table';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
+import { Button } from '@/components/ui/button';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+
+import type { UsersTableFeatures } from './users-table-features';
+
 /** Page-size selector plus previous / next controls for a TanStack table. */
-export function TablePaginationControls<TData>({ table }: { table: TTable<TData> }) {
+export function TablePaginationControls<TData extends RowData>({
+    table,
+}: {
+    table: TTable<UsersTableFeatures, TData>;
+}) {
     return (
         <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
                 <span className="text-sm text-muted-foreground">Filas por pagina</span>
                 <Select
-                    value={String(table.getState().pagination.pageSize)}
+                    value={String(table.store.state.pagination.pageSize)}
                     onValueChange={(value) => table.setPageSize(Number(value))}
                 >
                     <SelectTrigger className="w-[70px] h-8 bg-secondary/50 border-border">
@@ -26,7 +33,7 @@ export function TablePaginationControls<TData>({ table }: { table: TTable<TData>
 
             <div className="flex items-center gap-2">
                 <span className="text-sm text-muted-foreground">
-                    Pagina {table.getState().pagination.pageIndex + 1} de {table.getPageCount()}
+                    Pagina {table.store.state.pagination.pageIndex + 1} de {table.getPageCount()}
                 </span>
                 <Button
                     variant="outline"

@@ -2,8 +2,8 @@ import { Injectable, type OnModuleDestroy, type OnModuleInit } from '@nestjs/com
 import { drizzle, PostgresJsDatabase } from 'drizzle-orm/postgres-js';
 import postgres from 'postgres';
 
-import * as schema from './schemas/schema';
 import * as relations from './schemas/relations';
+import * as schema from './schemas/schema';
 
 const fullSchema = { ...schema, ...relations };
 
@@ -13,7 +13,7 @@ export class DrizzleService implements OnModuleDestroy, OnModuleInit {
     readonly db: PostgresJsDatabase<typeof fullSchema>;
 
     constructor() {
-        this.client = postgres(process.env['DATABASE_URL'] ?? '');
+        this.client = postgres(process.env.DATABASE_URL ?? '');
         this.db = drizzle(this.client, { schema: fullSchema, casing: 'snake_case' });
     }
 

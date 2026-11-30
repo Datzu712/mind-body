@@ -1,19 +1,21 @@
+import { Mail, Calendar, Cake, Pencil, X } from 'lucide-react';
 import { useState } from 'react';
+import { sileo } from 'sileo';
+
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Mail, Calendar, Cake, Pencil, X } from 'lucide-react';
-import { sileo } from 'sileo';
-import { hasChanges, formatDate, getInitials } from '@/lib/utils';
 import { useAuth, isManagementRole } from '@/hooks/use-auth';
-import type { UserDetail, ProfileType, DniType } from '../types';
-import { ProfileGeneralTab, type GeneralFormValues } from './profile-general-tab';
-import { MembershipCard } from './membership-card';
-import { MemberProgressTab } from './progress/member-progress-tab';
+import { hasChanges, formatDate, getInitials } from '@/lib/utils';
+
 import { useUpdateUser, useUpdateMemberProfile, useUpdateTrainerProfile } from '../hooks';
+import type { UserDetail, ProfileType, DniType } from '../types';
+import { MembershipCard } from './membership-card';
+import { ProfileGeneralTab, type GeneralFormValues } from './profile-general-tab';
+import { MemberProgressTab } from './progress/member-progress-tab';
 
 interface UserProfileDetailProps {
     user: UserDetail;
@@ -67,10 +69,10 @@ export function UserProfileDetail({ user, profileType, isOwnProfile = false }: U
                 emergencyContactPhone: v.emergencyContactPhone,
                 notes: v.notes,
             };
-            if (hasChanges(data, user.memberProfile)) profileMutate = () => updateMember.mutateAsync(data);
+            if (hasChanges(data, user.memberProfile)) profileMutate = async () => updateMember.mutateAsync(data);
         } else if (profileType === 'TRAINER' && user.trainerProfile) {
             const data = { specialty: v.specialty, biography: v.biography };
-            if (hasChanges(data, user.trainerProfile)) profileMutate = () => updateTrainer.mutateAsync(data);
+            if (hasChanges(data, user.trainerProfile)) profileMutate = async () => updateTrainer.mutateAsync(data);
         }
 
         const userChanged = Object.keys(userPayload).length > 0;

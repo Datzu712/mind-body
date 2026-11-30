@@ -67,9 +67,9 @@ export interface AgentExerciseSearchResult {
 }
 
 export interface AgentExerciseCatalogReader {
-    facets(): Promise<ExerciseFacetsDto>;
-    list(query: ListExercisesQueryDto): Promise<PaginatedExercisesDto>;
-    agentCandidates(filters: AgentExerciseSearchFilters): Promise<AgentExerciseCandidate[]>;
+    facets: () => Promise<ExerciseFacetsDto>;
+    list: (query: ListExercisesQueryDto) => Promise<PaginatedExercisesDto>;
+    agentCandidates: (filters: AgentExerciseSearchFilters) => Promise<AgentExerciseCandidate[]>;
 }
 
 interface PreparedAgentExerciseSearch {

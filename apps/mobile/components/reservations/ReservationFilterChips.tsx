@@ -1,12 +1,13 @@
 import React from 'react';
 import { Text, StyleSheet, TouchableOpacity, ScrollView } from 'react-native';
+
 import { FitColors as T } from '@/constants/theme';
 
-type Props = {
+interface Props {
     categories: string[];
     active: string;
     onChange: (category: string) => void;
-};
+}
 
 /** Horizontal, single-select filter chips. Selection stays quieter than the booking CTA. */
 export function ReservationFilterChips({ categories, active, onChange }: Props) {

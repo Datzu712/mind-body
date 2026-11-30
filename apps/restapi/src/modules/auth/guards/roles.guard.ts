@@ -2,9 +2,9 @@ import { CanActivate, ExecutionContext, ForbiddenException, Injectable } from '@
 import { Reflector } from '@nestjs/core';
 import type { FastifyRequest } from 'fastify';
 
-import { ROLES_KEY } from '@/common/decorators/roles.decorator';
 import { IS_PUBLIC_RESOURCE_KEY } from '@/common/constant/public.decorator';
 import type { AppRole } from '@/common/constant/roles.constant';
+import { ROLES_KEY } from '@/common/decorators/roles.decorator';
 
 /**
  * Authorization guard. Two rules, in order:

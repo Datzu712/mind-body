@@ -1,17 +1,19 @@
 import { Body, Controller, Get, HttpCode, Param, ParseUUIDPipe, Post, Put, Query } from '@nestjs/common';
-import type { User } from '@/infra/database/pg/schemas/schema';
-import { CurrentUser } from '@/common/decorators/current-user.decorator';
-import { CurrentActor } from '@/common/decorators/current-actor.decorator';
-import { Roles } from '@/common/decorators/roles.decorator';
-import { MANAGEMENT_ROLES, OWNER_OR_MANAGEMENT_ROLES, Role } from '@/common/constant/roles.constant';
+
 import type { Actor } from '@/common/auth/actor';
-import { ReservationsService } from './reservations.service';
+import { MANAGEMENT_ROLES, OWNER_OR_MANAGEMENT_ROLES, Role } from '@/common/constant/roles.constant';
+import { CurrentActor } from '@/common/decorators/current-actor.decorator';
+import { CurrentUser } from '@/common/decorators/current-user.decorator';
+import { Roles } from '@/common/decorators/roles.decorator';
+import type { User } from '@/infra/database/pg/schemas/schema';
+
 import {
     AdminCancelReservationDto,
     ListMyReservationsQueryDto,
     MarkAttendanceDto,
     RescheduleReservationDto,
 } from './dto/reservation.dtos';
+import { ReservationsService } from './reservations.service';
 
 // Asistencia → ADMIN/STAFF (default de clase, así un endpoint nuevo sin
 // decorador queda cerrado). El TRAINER no toca reservas.

@@ -1,6 +1,7 @@
-import { View, Text, StyleSheet, Pressable, ActivityIndicator } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
+import { View, Text, StyleSheet, Pressable, ActivityIndicator } from 'react-native';
+
 import { FitColors as T } from '@/constants/theme';
 import { useMeasurementSummary } from '@/hooks/use-measurements';
 

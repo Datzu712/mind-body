@@ -1,9 +1,11 @@
+import { Ionicons } from '@expo/vector-icons';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { View, Text, ScrollView, StyleSheet, Pressable, TextInput, KeyboardAvoidingView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Ionicons } from '@expo/vector-icons';
+
 import { FitColors as T } from '@/constants/theme';
 import type { MeasurementValuesPayload } from '@/lib/api/measurements';
+
 import { METRICS, type MetricKey } from './constants';
 
 // ── Stepper con repetición al mantener presionado ────────────────────────────

@@ -3,6 +3,7 @@ import Markdown from 'react-native-markdown-display';
 
 import { FitColors as T } from '@/constants/theme';
 import type { ChatMessage } from '@/lib/api/chat';
+
 import { TypingIndicator } from './typing-indicator';
 
 interface Props {

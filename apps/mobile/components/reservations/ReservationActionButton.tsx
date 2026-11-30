@@ -1,3 +1,4 @@
+import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
 import {
     Text,
@@ -8,14 +9,14 @@ import {
     type StyleProp,
     type ViewStyle,
 } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+
 import { FitColors as T } from '@/constants/theme';
 
 type IoniconName = React.ComponentProps<typeof Ionicons>['name'];
 
 export type ButtonVariant = 'primary' | 'secondary' | 'success' | 'danger' | 'warning' | 'info';
 
-type Props = {
+interface Props {
     label: string;
     onPress?: () => void;
     variant?: ButtonVariant;
@@ -25,7 +26,7 @@ type Props = {
     /** Shrink to content instead of filling the row. */
     compact?: boolean;
     style?: StyleProp<ViewStyle>;
-};
+}
 
 function resolve(variant: ButtonVariant): { bg: string; fg: string; border: string } {
     switch (variant) {

@@ -1,3 +1,4 @@
+import { sql } from 'drizzle-orm';
 import {
     pgSchema,
     index,
@@ -18,7 +19,6 @@ import {
     jsonb,
     numeric,
 } from 'drizzle-orm/pg-core';
-import { sql } from 'drizzle-orm';
 
 export const app = pgSchema('app');
 export const membershipStatusInApp = app.enum('membership_status', ['ACTIVE', 'SUSPENDED', 'EXPIRED', 'CANCELLED']);

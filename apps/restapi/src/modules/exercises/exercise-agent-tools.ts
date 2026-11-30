@@ -1,5 +1,6 @@
 import { tool } from 'ai';
 import { z } from 'zod';
+
 import { searchExerciseCatalogForAgent } from './exercise-agent-search';
 import type { ExercisesService } from './exercises.service';
 

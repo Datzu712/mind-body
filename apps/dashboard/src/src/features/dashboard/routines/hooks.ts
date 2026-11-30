@@ -1,5 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+
 import { apiFetch } from '@/lib/api';
+
 import type { RoutineDetail, RoutineSummary, RoutinesFilters } from './types';
 
 export const routineKeys = {
@@ -64,7 +66,8 @@ export function useUpdateRoutine(routineId: string) {
 export function useDeleteRoutine() {
     const queryClient = useQueryClient();
     return useMutation({
-        mutationFn: async (routineId: string) => apiFetch<void>(`/api/v1/routines/${routineId}`, { method: 'DELETE' }),
+        mutationFn: async (routineId: string) =>
+            apiFetch<undefined>(`/api/v1/routines/${routineId}`, { method: 'DELETE' }),
         onSuccess: () => {
             void queryClient.invalidateQueries({ queryKey: routineKeys.all });
         },
@@ -136,7 +139,7 @@ export function useAssignRoutine(routineId: string) {
 
     return useMutation({
         mutationFn: async (memberId: string) =>
-            apiFetch<void>(`/api/v1/routines/${routineId}/assign`, {
+            apiFetch<undefined>(`/api/v1/routines/${routineId}/assign`, {
                 method: 'POST',
                 body: JSON.stringify({ memberId }),
             }),

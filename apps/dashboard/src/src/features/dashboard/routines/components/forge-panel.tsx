@@ -1,8 +1,3 @@
-import { Fragment, useEffect, useRef, useState } from 'react';
-import { ForgeOrb } from './forge-orb';
-
-import { Button } from '@/components/ui/button';
-import { Textarea } from '@/components/ui/textarea';
 import {
     ArrowDownToLine,
     ArrowUpFromLine,
@@ -14,10 +9,16 @@ import {
     Wrench,
     type LucideIcon,
 } from 'lucide-react';
+import { Fragment, useEffect, useRef, useState } from 'react';
+
+import { Button } from '@/components/ui/button';
+import { Textarea } from '@/components/ui/textarea';
 import { cn } from '@/lib/utils';
-import type { ForgeChat } from '../use-forge-chat';
+
 import { useForgeActivity } from '../use-forge-activity';
+import type { ForgeChat } from '../use-forge-chat';
 import { ForgeMarkdown } from './forge-markdown';
+import { ForgeOrb } from './forge-orb';
 
 const SUGGESTIONS = [
     'Rutina de espalda y bíceps · hipertrofia · intermedio',

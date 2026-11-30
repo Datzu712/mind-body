@@ -1,5 +1,5 @@
-import { slimRoutineDraft } from './routines-forge.tools';
 import type { RoutineDetailDto } from './routine.types';
+import { slimRoutineDraft } from './routines-forge.tools';
 
 export interface ForgeMutationPermissions {
     allowPlanReplacement: boolean;

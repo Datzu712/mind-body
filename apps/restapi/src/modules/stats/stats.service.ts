@@ -67,7 +67,7 @@ export class StatsService {
         };
     }
 
-    private async scalar(query: Promise<{ value: number }[]>): Promise<number> {
+    private async scalar(query: Promise<Array<{ value: number }>>): Promise<number> {
         const [row] = await query;
         return Number(row?.value ?? 0);
     }

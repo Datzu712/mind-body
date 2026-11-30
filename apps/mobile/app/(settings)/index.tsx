@@ -1,14 +1,14 @@
+import { Ionicons } from '@expo/vector-icons';
 import { router, Stack } from 'expo-router';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Ionicons } from '@expo/vector-icons';
 
+import { SettingsRow } from '@/components/ui/settings-row';
 import { FitColors as T } from '@/constants/theme';
 import { useAuth } from '@/context/auth-context';
-import { useInitiateAction } from '@/lib/auth/aia';
-import { SettingsRow } from '@/components/ui/settings-row';
-import { useHealthConnect } from '@/hooks/use-health-connect';
 import { useManualSync } from '@/hooks/use-activity-sync';
+import { useHealthConnect } from '@/hooks/use-health-connect';
+import { useInitiateAction } from '@/lib/auth/aia';
 
 export default function SettingsScreen() {
     const { signOut } = useAuth();

@@ -1,12 +1,13 @@
-import { Fragment, useEffect, useState } from 'react';
 import { addDays, format } from 'date-fns';
 import { es } from 'date-fns/locale';
+import { CalendarX2, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Fragment, useEffect, useState } from 'react';
+
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { CalendarX2, ChevronLeft, ChevronRight } from 'lucide-react';
-import { cn } from '@/lib/utils';
 import { useAuth, isManagementRole } from '@/hooks/use-auth';
+import { cn } from '@/lib/utils';
 
 import { useGymClasses, useTrainers, useWeekSessions } from '../hooks';
 import { formatTime12h, formatWeekLabel, weekStartForOffset } from '../utils';

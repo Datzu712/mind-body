@@ -1,7 +1,8 @@
 import { Controller, Get, Logger, NotFoundException, Param } from '@nestjs/common';
-import { TseService, type TsePersonData } from './tse.service';
-import { PadronService } from '../padron/padron.service';
+
 import { Public } from '../auth/decorators/public-endpoint.decorator';
+import { PadronService } from '../padron/padron.service';
+import { TseService, type TsePersonData } from './tse.service';
 
 @Controller({ version: '1', path: 'tse' })
 export class TseController {

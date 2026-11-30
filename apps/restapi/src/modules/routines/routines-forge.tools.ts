@@ -2,8 +2,8 @@ import { BadRequestException } from '@nestjs/common';
 import { tool } from 'ai';
 import { z } from 'zod';
 
-import type { RoutinesService } from './routines.service';
 import type { RoutineDetailDto } from './routine.types';
+import type { RoutinesService } from './routines.service';
 
 /** Versión compacta del borrador para prompt y tool results (sin URLs ni timestamps). */
 export function slimRoutineDraft(d: RoutineDetailDto) {

@@ -1,7 +1,3 @@
-import { FitColors as T } from '@/constants/theme';
-import { useAuth } from '@/context/auth-context';
-import { useProfile } from '@/hooks/use-profile';
-import { currentMembership, daysUntil, useMyMemberships, type Membership } from '@/lib/api/memberships';
 import { Ionicons } from '@expo/vector-icons';
 import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
@@ -10,6 +6,11 @@ import { router } from 'expo-router';
 import React, { useState } from 'react';
 import { ScrollView, StyleSheet, Switch, Text, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+
+import { FitColors as T } from '@/constants/theme';
+import { useAuth } from '@/context/auth-context';
+import { useProfile } from '@/hooks/use-profile';
+import { currentMembership, daysUntil, useMyMemberships, type Membership } from '@/lib/api/memberships';
 
 type SettingItem =
     | { kind: 'link'; ic: string; lbl: string; ac: string }

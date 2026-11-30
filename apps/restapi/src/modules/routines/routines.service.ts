@@ -1,5 +1,6 @@
 import { BadRequestException, ConflictException, Injectable, NotFoundException } from '@nestjs/common';
 import { and, asc, count, desc, eq, ilike, inArray, isNull, sql } from 'drizzle-orm';
+
 import { ClockService } from '@/common/clock/clock.service';
 import { DrizzleService } from '@/infra/database/pg/drizzle.service';
 import {
@@ -10,7 +11,7 @@ import {
     routinesInApp,
     usersInApp,
 } from '@/infra/database/pg/schemas/schema';
-import type { RoutineDetailDto, RoutineSummaryDto } from './routine.types';
+
 import type {
     AddRoutineExerciseDto,
     CreateRoutineDto,
@@ -18,6 +19,7 @@ import type {
     UpdateRoutineDto,
     UpdateRoutineExerciseDto,
 } from './dto/routine.dtos';
+import type { RoutineDetailDto, RoutineSummaryDto } from './routine.types';
 
 type RoutineRow = typeof routinesInApp.$inferSelect;
 type ItemRow = typeof routineExercisesInApp.$inferSelect;
@@ -483,7 +485,7 @@ export class RoutinesService {
      */
     async listAssignedMembers(
         routineId: string,
-    ): Promise<{ memberId: string; fullName: string; assignedAt: string }[]> {
+    ): Promise<Array<{ memberId: string; fullName: string; assignedAt: string }>> {
         await this.ensureExists(routineId);
 
         return this.drizzle.db
@@ -647,7 +649,7 @@ export class RoutinesService {
     private toDetail(
         routine: RoutineRow,
         createdByName: string | null,
-        rows: { item: ItemRow; exercise: ExerciseRow }[],
+        rows: Array<{ item: ItemRow; exercise: ExerciseRow }>,
     ): RoutineDetailDto {
         return {
             id: routine.id,

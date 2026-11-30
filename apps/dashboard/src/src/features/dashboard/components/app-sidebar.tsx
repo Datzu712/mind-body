@@ -13,6 +13,15 @@ import {
     type LucideIcon,
 } from 'lucide-react';
 
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import {
+    DropdownMenu,
+    DropdownMenuContent,
+    DropdownMenuItem,
+    DropdownMenuLabel,
+    DropdownMenuSeparator,
+    DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 import {
     Sidebar,
     SidebarContent,
@@ -26,27 +35,18 @@ import {
     SidebarMenuItem,
     SidebarSeparator,
 } from '@/components/ui/sidebar';
-import { Avatar, AvatarFallback } from '@/components/ui/avatar';
-import {
-    DropdownMenu,
-    DropdownMenuContent,
-    DropdownMenuItem,
-    DropdownMenuLabel,
-    DropdownMenuSeparator,
-    DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
 import { useAuth, isManagementRole } from '@/hooks/use-auth';
 import { getAccountUrl } from '@/lib/api';
 
 // `management`: toda acción de la pantalla es ADMIN/STAFF en la API, así que al
 // TRAINER no se le ofrece la entrada (cada request respondería 403).
-const mainNavItems: {
+const mainNavItems: Array<{
     title: string;
     href: string;
     icon: LucideIcon;
     exact?: boolean;
     management?: boolean;
-}[] = [
+}> = [
     {
         title: 'Dashboard',
         href: '/dashboard',
@@ -71,7 +71,7 @@ const mainNavItems: {
     },
 ];
 
-const trainingNavItems: { title: string; href: string; icon: LucideIcon; exact?: boolean }[] = [
+const trainingNavItems: Array<{ title: string; href: string; icon: LucideIcon; exact?: boolean }> = [
     {
         title: 'Ejercicios',
         href: '/dashboard/exercises',

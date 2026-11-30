@@ -1,4 +1,5 @@
 import { Stack } from 'expo-router';
+
 import { FitColors as T } from '@/constants/theme';
 
 export default function SettingsLayout() {

@@ -1,8 +1,9 @@
 import { useCallback } from 'react';
 
 import { useAuth } from '@/context/auth-context';
-import { type AuthSession } from '@/lib/auth/session';
+import type { AuthSession } from '@/lib/auth/session';
 import { refreshSession } from '@/lib/auth/token-refresh';
+
 import { logger } from '../utils/log';
 
 export interface ApiFetchOptions {
@@ -40,11 +41,9 @@ function fetchWithToken({
 let pendingRefresh: Promise<AuthSession> | null = null;
 
 async function tryRefreshToken(session: AuthSession): Promise<AuthSession> {
-    if (!pendingRefresh) {
-        pendingRefresh = refreshSession(session).finally(() => {
-            pendingRefresh = null;
-        });
-    }
+    pendingRefresh ??= refreshSession(session).finally(() => {
+        pendingRefresh = null;
+    });
     return pendingRefresh;
 }
 

@@ -1,13 +1,16 @@
-import { flexRender, type Table as TTable } from '@tanstack/react-table';
-import { TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { flexRender, type RowData, type Table as TTable } from '@tanstack/react-table';
 import { ArrowUp, ArrowDown, ChevronsUpDown } from 'lucide-react';
+
+import { TableHead, TableHeader, TableRow } from '@/components/ui/table';
+
+import type { UsersTableFeatures } from './users-table-features';
 
 /**
  * Table header whose sortable columns render a keyboard-focusable sort toggle
  * with an ascending / descending / unsorted indicator and the matching
  * `aria-sort`. Data-agnostic — works for any TanStack table.
  */
-export function SortableTableHeader<TData>({ table }: { table: TTable<TData> }) {
+export function SortableTableHeader<TData extends RowData>({ table }: { table: TTable<UsersTableFeatures, TData> }) {
     return (
         <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (

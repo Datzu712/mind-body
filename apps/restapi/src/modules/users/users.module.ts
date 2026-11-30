@@ -1,8 +1,9 @@
 import { Module } from '@nestjs/common';
 
+import { KeycloakModule } from '@/infra/keycloak/keycloak.module';
+
 import { UsersController } from './users.controller';
 import { UsersService } from './users.service';
-import { KeycloakModule } from '@/infra/keycloak/keycloak.module';
 
 @Module({
     imports: [KeycloakModule],

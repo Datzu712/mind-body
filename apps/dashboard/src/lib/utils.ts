@@ -25,7 +25,7 @@ export function getInitials(name: string): string {
 }
 
 export function hasChanges<T extends object>(current: Partial<T>, original: T): boolean {
-    const keys = Object.keys(current) as (keyof T)[];
+    const keys = Object.keys(current) as Array<keyof T>;
     for (const key of keys) {
         if ((current[key] ?? '') !== (original[key] ?? '')) return true;
     }

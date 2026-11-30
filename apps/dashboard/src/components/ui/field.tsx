@@ -1,9 +1,9 @@
-import { useMemo } from 'react';
 import { cva, type VariantProps } from 'class-variance-authority';
+import { useMemo } from 'react';
 
-import { cn } from '@/lib/utils';
 import { Label } from '@/components/ui/label';
 import { Separator } from '@/components/ui/separator';
+import { cn } from '@/lib/utils';
 
 function FieldSet({ className, ...props }: React.ComponentProps<'fieldset'>) {
     return (
@@ -164,6 +164,8 @@ function FieldError({
 }: React.ComponentProps<'div'> & {
     errors?: Array<{ message?: string } | undefined>;
 }) {
+    // React 19's ReactNode includes Promise, which this rule reads as an async callback.
+    // oxlint-disable-next-line typescript/promise-function-async
     const content = useMemo(() => {
         if (children) {
             return children;
@@ -175,7 +177,7 @@ function FieldError({
 
         const uniqueErrors = [...new Map(errors.map((error) => [error?.message, error])).values()];
 
-        if (uniqueErrors?.length == 1) {
+        if (uniqueErrors?.length === 1) {
             return uniqueErrors[0]?.message;
         }
 

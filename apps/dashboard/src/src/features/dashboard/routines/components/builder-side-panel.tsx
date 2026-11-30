@@ -1,9 +1,10 @@
-import { type ReactNode } from 'react';
 import { BookOpen, ChevronsRight, Sparkles } from 'lucide-react';
+import type { ReactNode } from 'react';
 
 import { Button } from '@/components/ui/button';
-import { ForgePanel } from './forge-panel';
+
 import type { ForgeChat } from '../use-forge-chat';
+import { ForgePanel } from './forge-panel';
 
 export type BuilderPanelTab = 'forge' | 'library';
 

@@ -1,6 +1,8 @@
 import { useState } from 'react';
+
 import { DashboardHeader } from '@/src/features/dashboard/components/dashboard-header';
 import { PageHeader } from '@/src/shared/components/page-header';
+
 import { ExerciseDetailSheet } from './exercise-detail-sheet';
 import { ExerciseLibrary } from './exercise-library';
 

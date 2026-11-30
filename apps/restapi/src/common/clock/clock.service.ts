@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { DateTime } from 'luxon';
+
 import { TypedConfigService } from '@/config/typed-config.service';
 
 /**

@@ -1,4 +1,5 @@
 import { useCallback, useRef } from 'react';
+
 import { useApiClient } from './client';
 
 export type ChatRole = 'user' | 'assistant';

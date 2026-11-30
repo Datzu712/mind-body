@@ -3,6 +3,7 @@
 
 import { addDays, addWeeks, format, startOfWeek } from 'date-fns';
 import { es } from 'date-fns/locale';
+
 import type { ClassSession, GymClass, WeekDay } from './types';
 
 export const WEEK_DAYS: WeekDay[] = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];

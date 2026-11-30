@@ -1,9 +1,11 @@
+import { Ionicons } from '@expo/vector-icons';
 import { useCallback, useMemo, useState } from 'react';
 import { View, Text, ScrollView, StyleSheet, Pressable, ActivityIndicator, type LayoutChangeEvent } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
 import { LineChart } from 'react-native-gifted-charts';
+
 import { FitColors as T } from '@/constants/theme';
 import { useMeasurements } from '@/hooks/use-measurements';
+
 import { METRICS, PERIODS, getDateRange, monthLabel, type MetricKey, type PeriodKey } from './constants';
 
 export function ChartSection() {
@@ -127,7 +129,7 @@ export function ChartSection() {
                                 pointerLabelHeight: 30,
                                 activatePointersOnLongPress: false,
                                 autoAdjustPointerLabelPosition: true,
-                                pointerLabelComponent: (items: { value: number }[]) => {
+                                pointerLabelComponent: (items: Array<{ value: number }>) => {
                                     if (!items[0]) return null;
                                     return (
                                         <View style={s.tooltip}>

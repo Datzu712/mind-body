@@ -1,3 +1,4 @@
+import KcAdminClient from '@keycloak/keycloak-admin-client';
 import {
     Injectable,
     InternalServerErrorException,
@@ -6,9 +7,9 @@ import {
     OnModuleDestroy,
     OnModuleInit,
 } from '@nestjs/common';
-import KcAdminClient from '@keycloak/keycloak-admin-client';
-import { TypedConfigService } from '@/config/typed-config.service';
+
 import { APP_ROLES, type AppRole } from '@/common/constant/roles.constant';
+import { TypedConfigService } from '@/config/typed-config.service';
 
 @Injectable()
 export class KeycloakAdminService implements OnModuleInit, OnModuleDestroy {
@@ -16,7 +17,7 @@ export class KeycloakAdminService implements OnModuleInit, OnModuleDestroy {
 
     private refreshIntervalId: NodeJS.Timeout | null = null;
 
-    private logger = new Logger('KeycloakAdminService');
+    private readonly logger = new Logger('KeycloakAdminService');
     private kcClient!: KcAdminClient;
     private readonly refreshInterval = 58 * 1000; // Refresh token every 58 seconds
 
@@ -159,7 +160,7 @@ export class KeycloakAdminService implements OnModuleInit, OnModuleDestroy {
         this.assertAuthenticated();
 
         const role = await this.kcClient.roles.findOneByName({ name: roleName });
-        if (!role || !role.id || !role.name) {
+        if (!role?.id || !role.name) {
             throw new InternalServerErrorException(`Role ${roleName} not found in Keycloak`);
         }
 

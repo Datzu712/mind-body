@@ -1,11 +1,11 @@
+import { Ionicons } from '@expo/vector-icons';
 import React, { useState } from 'react';
 import { View, Text, ScrollView, StyleSheet, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Ionicons } from '@expo/vector-icons';
 
-import { FitColors as T } from '@/constants/theme';
-import { ScreenHeader } from '@/components/reservations/ScreenHeader';
 import { ReminderToggleRow } from '@/components/reservations/ReminderToggleRow';
+import { ScreenHeader } from '@/components/reservations/ScreenHeader';
+import { FitColors as T } from '@/constants/theme';
 
 // Preferencias locales de recordatorio (la entrega de notificaciones aún no
 // tiene backend; estas opciones se persistirán cuando exista ese servicio).
@@ -13,7 +13,7 @@ type ReminderAnticipation = '15min' | '1h' | '24h';
 
 const DEFAULT_REMINDER_PREFS = { push: true, email: true, anticipation: '1h' as ReminderAnticipation };
 
-const ANTICIPATION_OPTIONS: { value: ReminderAnticipation; label: string }[] = [
+const ANTICIPATION_OPTIONS: Array<{ value: ReminderAnticipation; label: string }> = [
     { value: '15min', label: '15 min' },
     { value: '1h', label: '1 hora' },
     { value: '24h', label: '24 horas' },

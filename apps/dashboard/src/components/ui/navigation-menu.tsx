@@ -1,9 +1,9 @@
-import * as React from 'react';
+import { IconChevronDown } from '@tabler/icons-react';
 import { cva } from 'class-variance-authority';
 import { NavigationMenu as NavigationMenuPrimitive } from 'radix-ui';
+import * as React from 'react';
 
 import { cn } from '@/lib/utils';
-import { IconChevronDown } from '@tabler/icons-react';
 
 function NavigationMenu({
     className,

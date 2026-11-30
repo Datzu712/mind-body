@@ -1,10 +1,11 @@
-import { createRootRouteWithContext, Outlet } from '@tanstack/react-router';
 import { QueryClient, QueryClientProvider, QueryCache, MutationCache } from '@tanstack/react-query';
-import { Toaster } from 'sileo';
-import { TooltipProvider } from '@/components/ui/tooltip';
-import { SessionExpiredDialog } from '@/components/session-expired-dialog';
-import { ApiError } from '@/lib/api';
+import { createRootRouteWithContext, Outlet } from '@tanstack/react-router';
 import { useState, useCallback } from 'react';
+import { Toaster } from 'sileo';
+
+import { SessionExpiredDialog } from '@/components/session-expired-dialog';
+import { TooltipProvider } from '@/components/ui/tooltip';
+import { ApiError } from '@/lib/api';
 
 interface RouterContext {
     queryClient: QueryClient;

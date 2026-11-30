@@ -1,8 +1,8 @@
-import * as React from 'react';
+import { IconChevronRight, IconCheck } from '@tabler/icons-react';
 import { ContextMenu as ContextMenuPrimitive } from 'radix-ui';
+import * as React from 'react';
 
 import { cn } from '@/lib/utils';
-import { IconChevronRight, IconCheck } from '@tabler/icons-react';
 
 function ContextMenu({ ...props }: React.ComponentProps<typeof ContextMenuPrimitive.Root>) {
     return <ContextMenuPrimitive.Root data-slot="context-menu" {...props} />;

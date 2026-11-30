@@ -1,14 +1,16 @@
+import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+
 import { FitColors as T } from '@/constants/theme';
-import { ReservationStatusBadge } from './ReservationStatusBadge';
 import { hasLowSpots, hasNoSpots, type GymSession } from '@/lib/api/reservations';
 
-type Props = {
+import { ReservationStatusBadge } from './ReservationStatusBadge';
+
+interface Props {
     data: GymSession;
     onPress?: () => void;
-};
+}
 
 const MetaRow = ({ icon, text }: { icon: React.ComponentProps<typeof Ionicons>['name']; text: string }) => (
     <View style={s.metaRow}>

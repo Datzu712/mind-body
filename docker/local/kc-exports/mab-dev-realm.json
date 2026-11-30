@@ -230,7 +230,7 @@
             "standardFlowEnabled": true,
             "implicitFlowEnabled": false,
             "directAccessGrantsEnabled": false,
-            "serviceAccountsEnabled": false,
+            "serviceAccountsEnabled": true,
             "publicClient": false,
             "frontchannelLogout": true,
             "protocol": "openid-connect",
@@ -253,8 +253,32 @@
             "authenticationFlowBindingOverrides": {},
             "fullScopeAllowed": true,
             "nodeReRegistrationTimeout": -1,
-            "defaultClientScopes": ["web-origins", "acr", "profile", "roles", "basic", "email"],
-            "optionalClientScopes": ["address", "phone", "organization", "offline_access", "microprofile-jwt"]
+            "defaultClientScopes": [
+                "web-origins",
+                "acr",
+                "profile",
+                "roles",
+                "basic",
+                "email",
+                "service_account",
+                "kc-admin-api"
+            ],
+            "optionalClientScopes": ["address", "phone", "organization", "offline_access", "microprofile-jwt"],
+            "protocolMappers": [
+                {
+                    "name": "audience admin-dashboard",
+                    "protocol": "openid-connect",
+                    "protocolMapper": "oidc-audience-mapper",
+                    "consentRequired": false,
+                    "config": {
+                        "included.client.audience": "admin-dashboard",
+                        "id.token.claim": "false",
+                        "access.token.claim": "true",
+                        "introspection.token.claim": "true",
+                        "lightweight.claim": "false"
+                    }
+                }
+            ]
         },
         {
             "id": "4cc66be8-4359-4a77-8504-cf453242f801",
@@ -330,7 +354,22 @@
             "fullScopeAllowed": true,
             "nodeReRegistrationTimeout": -1,
             "defaultClientScopes": ["web-origins", "acr", "profile", "roles", "basic", "email"],
-            "optionalClientScopes": ["address", "phone", "organization", "offline_access", "microprofile-jwt"]
+            "optionalClientScopes": ["address", "phone", "organization", "offline_access", "microprofile-jwt"],
+            "protocolMappers": [
+                {
+                    "name": "audience restapi",
+                    "protocol": "openid-connect",
+                    "protocolMapper": "oidc-audience-mapper",
+                    "consentRequired": false,
+                    "config": {
+                        "included.custom.audience": "restapi",
+                        "id.token.claim": "false",
+                        "access.token.claim": "true",
+                        "introspection.token.claim": "true",
+                        "lightweight.claim": "false"
+                    }
+                }
+            ]
         },
         {
             "id": "824f355b-4f50-4842-8dd1-cf8f65aaf272",
@@ -1100,6 +1139,30 @@
                 "consent.screen.text": "${offlineAccessScopeConsentText}",
                 "display.on.consent.screen": "true"
             }
+        },
+        {
+            "id": "0a4938a9-ef49-4c66-a130-21fa5485ae8d",
+            "name": "kc-admin-api",
+            "description": "Grants access to the Keycloak Admin REST API by adding its required audience to the token",
+            "protocol": "openid-connect",
+            "attributes": {
+                "include.in.token.scope": "true",
+                "display.on.consent.screen": "false"
+            },
+            "protocolMappers": [
+                {
+                    "id": "8350cfe0-9d44-408d-8aef-edf9de63443b",
+                    "name": "admin-api-audience",
+                    "protocol": "openid-connect",
+                    "protocolMapper": "oidc-admin-api-audience-mapper",
+                    "consentRequired": false,
+                    "config": {
+                        "lightweight.claim": "true",
+                        "introspection.token.claim": "true",
+                        "access.token.claim": "true"
+                    }
+                }
+            ]
         }
     ],
     "defaultDefaultClientScopes": [
@@ -2167,5 +2230,24 @@
     },
     "clientPolicies": {
         "policies": []
-    }
+    },
+    "users": [
+        {
+            "username": "service-account-admin-dashboard",
+            "emailVerified": false,
+            "enabled": true,
+            "createdTimestamp": 1796065203681,
+            "totp": false,
+            "serviceAccountClientId": "admin-dashboard",
+            "credentials": [],
+            "disableableCredentialTypes": [],
+            "requiredActions": [],
+            "realmRoles": ["default-roles-mab"],
+            "clientRoles": {
+                "realm-management": ["manage-users", "view-users", "view-realm", "manage-realm", "query-users"]
+            },
+            "notBefore": 0,
+            "groups": []
+        }
+    ]
 }

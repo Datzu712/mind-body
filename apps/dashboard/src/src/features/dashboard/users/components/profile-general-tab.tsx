@@ -1,17 +1,19 @@
+import { Dumbbell, IdCard, Loader2, Save, ShieldAlert, ShieldCheck, type LucideIcon } from 'lucide-react';
 import { useEffect, useId, useRef, useState } from 'react';
 import { sileo } from 'sileo';
-import { Dumbbell, IdCard, Loader2, Save, ShieldAlert, ShieldCheck, type LucideIcon } from 'lucide-react';
+
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardAction, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { DateField } from '@/components/ui/date-field';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { DateField } from '@/components/ui/date-field';
 import { ApiError } from '@/lib/api';
 import { formatDate } from '@/lib/utils';
-import type { DniType, ProfileType, UserDetail } from '../types';
+
 import { useTseLookup } from '../hooks';
+import type { DniType, ProfileType, UserDetail } from '../types';
 import { useDebouncedValue } from '../use-debounced-value';
 import { ProfileField } from './profile-field';
 

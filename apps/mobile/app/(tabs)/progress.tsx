@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { View, Text, ScrollView, StyleSheet, Pressable } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { FitColors as T } from '@/constants/theme';
-import { ResumenTab } from '@/components/progress/ResumenTab';
-import { CuerpoTab } from '@/components/progress/CuerpoTab';
+
 import { ActividadTab } from '@/components/progress/ActividadTab';
+import { CuerpoTab } from '@/components/progress/CuerpoTab';
+import { ResumenTab } from '@/components/progress/ResumenTab';
+import { FitColors as T } from '@/constants/theme';
 
 const TABS = ['Resumen', 'Cuerpo', 'Actividad'] as const;
 type TabKey = (typeof TABS)[number];

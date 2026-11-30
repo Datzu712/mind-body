@@ -1,6 +1,8 @@
-import { useEffect, useState } from 'react';
 import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
+import { useEffect, useState } from 'react';
+import { sileo } from 'sileo';
+
 import { Button } from '@/components/ui/button';
 import {
     Dialog,
@@ -12,7 +14,6 @@ import {
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { sileo } from 'sileo';
 
 import { useMoveSession } from '../hooks';
 import type { SessionOccupancy } from '../types';

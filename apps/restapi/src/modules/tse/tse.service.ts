@@ -8,9 +8,9 @@ import type { Browser, Page } from 'puppeteer';
 import puppeteer from 'puppeteer-extra';
 import StealthPlugin from 'puppeteer-extra-plugin-stealth';
 
-puppeteer.use(StealthPlugin());
-
 import { REDIS_KEY } from '@/infra/database/redis/redis-provider';
+
+puppeteer.use(StealthPlugin());
 
 const TSE_URL = 'https://servicioselectorales.tse.go.cr/chc/consulta_cedula.aspx';
 const CACHE_TTL = 60 * 60 * 24; // 24 hours
@@ -29,9 +29,9 @@ export interface TsePersonData {
 export class TseService implements OnModuleInit, OnModuleDestroy {
     private readonly logger = new Logger(TseService.name);
     private browser!: Browser;
-    private pagePool: Page[] = [];
+    private readonly pagePool: Page[] = [];
     private readonly poolSize = 3;
-    private waitingQueue: ((page: Page) => void)[] = [];
+    private readonly waitingQueue: Array<(page: Page) => void> = [];
 
     constructor(@Inject(REDIS_KEY) private readonly redis: Redis) {}
 

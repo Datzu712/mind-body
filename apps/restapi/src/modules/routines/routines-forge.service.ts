@@ -1,16 +1,18 @@
-import { Inject, Injectable, Logger } from '@nestjs/common';
 import { openai, type OpenAIResponsesProviderOptions } from '@ai-sdk/openai';
-import { type ModelMessage, stepCountIs, streamText } from 'ai';
+import { Inject, Injectable, Logger } from '@nestjs/common';
+import { type ModelMessage, isStepCount, streamText } from 'ai';
 import type Redis from 'ioredis';
 
 import { TypedConfigService } from '@/config/typed-config.service';
 import { REDIS_KEY } from '@/infra/database/redis/redis-provider';
-import { ExercisesService } from '@/modules/exercises/exercises.service';
 import { buildExerciseCatalogTools } from '@/modules/exercises/exercise-agent-tools';
-import { RoutinesService } from './routines.service';
+import { ExercisesService } from '@/modules/exercises/exercises.service';
+import { turnResponseMessages } from '@/utils/turn-messages';
+
 import { createActivityTracker, type ForgeActivityKind } from './routines-forge.activity';
 import { buildForgeSystemPrompt, getForgeMutationPermissions } from './routines-forge.prompt';
 import { buildRoutineTools } from './routines-forge.tools';
+import { RoutinesService } from './routines.service';
 
 const HISTORY_TTL_SECONDS = 86_400; // 24 h — expira solo; no se limpia al publicar
 const MAX_HISTORY_MESSAGES = 50;
@@ -63,10 +65,10 @@ export class RoutinesForgeService {
 
     /** Conversación visible para hidratar el panel: solo texto user/assistant,
      *  sin tool calls ni resultados (esos son internos del modelo). */
-    async getChatHistory(routineId: string): Promise<{ role: 'user' | 'assistant'; content: string }[]> {
+    async getChatHistory(routineId: string): Promise<Array<{ role: 'user' | 'assistant'; content: string }>> {
         await this.routines.detail(routineId); // 404 si la rutina no existe
         const { messages } = await this.loadHistory(routineId);
-        const out: { role: 'user' | 'assistant'; content: string }[] = [];
+        const out: Array<{ role: 'user' | 'assistant'; content: string }> = [];
         for (const m of messages) {
             if (m.role !== 'user' && m.role !== 'assistant') continue;
             const content =
@@ -125,7 +127,7 @@ export class RoutinesForgeService {
         } satisfies OpenAIResponsesProviderOptions;
 
         const result = streamText({
-            // AI SDK 6 usa Responses API por defecto; se deja explícito porque
+            // El AI SDK usa Responses API por defecto; se deja explícito porque
             // Forge combina razonamiento con varias tools en el mismo turno.
             model: openai.responses(modelId),
             system: buildForgeSystemPrompt(draft, readOnly, editedOutsideChat),
@@ -141,7 +143,7 @@ export class RoutinesForgeService {
                     ...mutationPermissions,
                 }),
             },
-            stopWhen: stepCountIs(FORGE_MAX_STEPS),
+            stopWhen: isStepCount(FORGE_MAX_STEPS),
             onStepFinish: ({ toolCalls }) => {
                 if (toolCalls?.length) {
                     this.logger.debug(`forge tools: ${toolCalls.map((c) => c.toolName).join(', ')}`);
@@ -214,7 +216,7 @@ export class RoutinesForgeService {
             };
         }
 
-        const { messages: responseMessages } = await result.response;
+        const responseMessages = await turnResponseMessages(result);
         try {
             // Se guarda el updatedAt POST-turno (incluye las escrituras de este
             // turno) para poder detectar ediciones manuales antes del próximo.

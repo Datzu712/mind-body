@@ -2,8 +2,8 @@ import { eq } from 'drizzle-orm';
 
 import { Role, type AppRole } from '@/common/constant/roles.constant';
 import { DomainHttpException } from '@/common/domain/domain-http.exception';
-import { trainersInApp } from '@/infra/database/pg/schemas/schema';
 import type { Db, DbTx } from '@/infra/database/pg/drizzle.types';
+import { trainersInApp } from '@/infra/database/pg/schemas/schema';
 
 /**
  * Quién hace la petición: id del usuario del dominio + roles verificados del

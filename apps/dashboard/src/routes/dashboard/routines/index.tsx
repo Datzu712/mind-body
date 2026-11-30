@@ -1,12 +1,16 @@
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
+import { ClipboardList, Loader2, Plus, Search } from 'lucide-react';
 import { useState } from 'react';
 import { sileo } from 'sileo';
 
+import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
+import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty';
+import { Input } from '@/components/ui/input';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { DashboardHeader } from '@/src/features/dashboard/components/dashboard-header';
-import { PageHeader } from '@/src/shared/components/page-header';
-import { ConfirmDialog } from '@/src/shared/components/confirm-dialog';
-import { RoutinesTable } from '@/src/features/dashboard/routines/components/routines-table';
 import { AssignRoutineDialog } from '@/src/features/dashboard/routines/components/assign-routine-dialog';
+import { RoutinesTable } from '@/src/features/dashboard/routines/components/routines-table';
 import {
     useCreateRoutine,
     useDeleteRoutine,
@@ -14,12 +18,8 @@ import {
     useUpdateRoutine,
 } from '@/src/features/dashboard/routines/hooks';
 import type { RoutineSummary, RoutinesFilters } from '@/src/features/dashboard/routines/types';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Card, CardContent } from '@/components/ui/card';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty';
-import { ClipboardList, Loader2, Plus, Search } from 'lucide-react';
+import { ConfirmDialog } from '@/src/shared/components/confirm-dialog';
+import { PageHeader } from '@/src/shared/components/page-header';
 
 export const Route = createFileRoute('/dashboard/routines/')({
     component: RoutinesPage,
@@ -40,7 +40,12 @@ function ArchiveRunner({ routine, onDone }: { routine: RoutineSummary; onDone: (
                 update
                     .mutateAsync({ status: 'ARCHIVED' })
                     .then(() => sileo.success({ title: 'Rutina archivada' }))
-                    .catch((e: Error) => sileo.error({ title: 'No se pudo archivar', description: e.message }))
+                    .catch((e: unknown) =>
+                        sileo.error({
+                            title: 'No se pudo archivar',
+                            description: e instanceof Error ? e.message : String(e),
+                        }),
+                    )
                     .finally(onDone);
             }}
         />
@@ -71,7 +76,12 @@ function RoutinesPage() {
         createRoutine
             .mutateAsync({})
             .then((created) => openBuilder(created.id))
-            .catch((e: Error) => sileo.error({ title: 'No se pudo crear la rutina', description: e.message }));
+            .catch((e: unknown) =>
+                sileo.error({
+                    title: 'No se pudo crear la rutina',
+                    description: e instanceof Error ? e.message : String(e),
+                }),
+            );
     };
 
     return (
@@ -169,7 +179,12 @@ function RoutinesPage() {
                         deleteRoutine
                             .mutateAsync(toDelete.id)
                             .then(() => sileo.success({ title: 'Rutina eliminada' }))
-                            .catch((e: Error) => sileo.error({ title: 'No se pudo eliminar', description: e.message }))
+                            .catch((e: unknown) =>
+                                sileo.error({
+                                    title: 'No se pudo eliminar',
+                                    description: e instanceof Error ? e.message : String(e),
+                                }),
+                            )
                             .finally(() => setToDelete(null));
                     }}
                 />

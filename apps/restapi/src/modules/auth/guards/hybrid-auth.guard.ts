@@ -8,17 +8,18 @@ import {
     Logger,
     UnauthorizedException,
 } from '@nestjs/common';
+import { Reflector } from '@nestjs/core';
 import type { FastifyReply, FastifyRequest } from 'fastify';
 import { errors } from 'jose';
-import { Reflector } from '@nestjs/core';
 
-import { AuthService } from './auth.service';
 import { IS_PUBLIC_RESOURCE_KEY } from '@/common/constant/public.decorator';
 import { extractRealmRoles } from '@/common/constant/roles.constant';
-import { UsersService } from '@/modules/users/users.service';
-import { OidcService } from '@/modules/auth/oidc.service';
-import { TypedConfigService } from '@/config/typed-config.service';
 import { NodeEnv } from '@/config/env';
+import { TypedConfigService } from '@/config/typed-config.service';
+import { OidcService } from '@/modules/auth/oidc.service';
+import { UsersService } from '@/modules/users/users.service';
+
+import { AuthService } from './auth.service';
 
 @Injectable()
 export class HybridAuthGuard implements CanActivate {
@@ -26,7 +27,7 @@ export class HybridAuthGuard implements CanActivate {
     private readonly isProduction: boolean;
 
     constructor(
-        private authGuard: AuthService,
+        private readonly authGuard: AuthService,
         private readonly reflector: Reflector,
         private readonly usersService: UsersService,
         private readonly oidcService: OidcService,
@@ -61,7 +62,7 @@ export class HybridAuthGuard implements CanActivate {
         }
 
         const sessionInCookie = request.cookies?.access_token;
-        const sessionInHeader = request.headers['authorization']?.startsWith('Bearer ');
+        const sessionInHeader = request.headers.authorization?.startsWith('Bearer ');
 
         if (!sessionInCookie && !sessionInHeader) {
             throw new UnauthorizedException('No authentication credentials provided.');
@@ -76,7 +77,7 @@ export class HybridAuthGuard implements CanActivate {
         if (sessionInCookie) {
             accessToken = sessionInCookie;
         } else {
-            accessToken = request.headers['authorization']?.substring(7);
+            accessToken = request.headers.authorization?.substring(7);
         }
 
         if (!accessToken?.trim()) {
@@ -88,9 +89,9 @@ export class HybridAuthGuard implements CanActivate {
         try {
             const payload = await this.authGuard.verify(accessToken, tokenStrategy);
 
-            const givenName = typeof payload['given_name'] === 'string' ? payload['given_name'] : '';
-            const familyName = typeof payload['family_name'] === 'string' ? payload['family_name'] : '';
-            const email = typeof payload['email'] === 'string' ? payload['email'] : undefined;
+            const givenName = typeof payload.given_name === 'string' ? payload.given_name : '';
+            const familyName = typeof payload.family_name === 'string' ? payload.family_name : '';
+            const email = typeof payload.email === 'string' ? payload.email : undefined;
 
             request.user = await this.usersService.syncFromToken({
                 keycloakId: payload.sub!,
@@ -152,9 +153,9 @@ export class HybridAuthGuard implements CanActivate {
             // Verify the new access token and sync user
             const payload = await this.authGuard.verify(newAccessToken, 'cookie');
 
-            const givenName = typeof payload['given_name'] === 'string' ? payload['given_name'] : '';
-            const familyName = typeof payload['family_name'] === 'string' ? payload['family_name'] : '';
-            const email = typeof payload['email'] === 'string' ? payload['email'] : undefined;
+            const givenName = typeof payload.given_name === 'string' ? payload.given_name : '';
+            const familyName = typeof payload.family_name === 'string' ? payload.family_name : '';
+            const email = typeof payload.email === 'string' ? payload.email : undefined;
 
             request.user = await this.usersService.syncFromToken({
                 keycloakId: payload.sub!,

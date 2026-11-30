@@ -1,5 +1,13 @@
 import { useAuthRequest } from 'expo-auth-session';
+import * as WebBrowser from 'expo-web-browser';
 import { useMemo, useState } from 'react';
+import { Platform, ActivityIndicator, Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
+import { FitColors as T } from '@/constants/theme';
+import { keycloakConfig } from '@/lib/auth/config';
+import { keycloakAccountUrls } from '@/lib/auth/keycloak-account';
+import { clearPendingAuthRequest, savePendingAuthRequest } from '@/lib/auth/pending-auth';
 
 const QUOTES = [
     'Ir al gym es mi manera favorita de ganar fuerza y perder excusas.',
@@ -13,16 +21,6 @@ const QUOTES = [
     'El gym no es un castigo. Es un privilegio.',
     'Empezar es la parte más difícil. Ya empezaste.',
 ];
-
-import { Platform } from 'react-native';
-import { ActivityIndicator, Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import * as WebBrowser from 'expo-web-browser';
-import { SafeAreaView } from 'react-native-safe-area-context';
-
-import { FitColors as T } from '@/constants/theme';
-import { keycloakConfig } from '@/lib/auth/config';
-import { keycloakAccountUrls } from '@/lib/auth/keycloak-account';
-import { clearPendingAuthRequest, savePendingAuthRequest } from '@/lib/auth/pending-auth';
 
 export default function LoginScreen() {
     const [isStartingAuth, setIsStartingAuth] = useState(false);

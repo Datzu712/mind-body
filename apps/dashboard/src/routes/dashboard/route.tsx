@@ -1,9 +1,10 @@
 import { createFileRoute, Outlet, redirect, useRouterState } from '@tanstack/react-router';
+
 import { SidebarProvider, SidebarInset } from '@/components/ui/sidebar';
-import { AppSidebar } from '@/src/features/dashboard/components/app-sidebar';
-import { apiFetch, ApiError, getLoginUrl } from '@/lib/api';
 import type { AuthUser } from '@/hooks/use-auth';
 import { AUTH_QUERY_KEY } from '@/hooks/use-auth';
+import { apiFetch, ApiError, getLoginUrl } from '@/lib/api';
+import { AppSidebar } from '@/src/features/dashboard/components/app-sidebar';
 
 export const Route = createFileRoute('/dashboard')({
     beforeLoad: async ({ context, location }) => {
@@ -11,7 +12,7 @@ export const Route = createFileRoute('/dashboard')({
         try {
             const user = await context.queryClient.ensureQueryData({
                 queryKey: AUTH_QUERY_KEY,
-                queryFn: () => apiFetch<AuthUser>('/api/v1/auth/me'),
+                queryFn: async () => apiFetch<AuthUser>('/api/v1/auth/me'),
                 staleTime: 1000 * 60 * 5,
             });
             return { user };

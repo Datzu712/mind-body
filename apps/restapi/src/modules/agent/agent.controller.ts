@@ -1,14 +1,15 @@
 import { Body, Controller, Get, Post, Res } from '@nestjs/common';
 import type { FastifyReply } from 'fastify';
 
+import type { Actor } from '@/common/auth/actor';
 import { CurrentActor } from '@/common/decorators/current-actor.decorator';
 import { CurrentUser } from '@/common/decorators/current-user.decorator';
-import type { Actor } from '@/common/auth/actor';
-import { type User } from '@/infra/database/pg/schemas/schema';
+import type { User } from '@/infra/database/pg/schemas/schema';
+import { openSseStream } from '@/utils/sse';
+
+import { Public } from '../auth/decorators/public-endpoint.decorator';
 import { AgentService } from './agent.service';
 import { ChatDto } from './dto/chat.dto';
-import { Public } from '../auth/decorators/public-endpoint.decorator';
-import { openSseStream } from '@/utils/sse';
 
 async function* fakeStream(): AsyncGenerator<string> {
     const words = [

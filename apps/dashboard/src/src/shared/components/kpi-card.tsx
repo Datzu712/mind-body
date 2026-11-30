@@ -1,5 +1,3 @@
-import { Card, CardContent } from '@/components/ui/card';
-import { cn } from '@/lib/utils';
 import {
     Users,
     Calendar,
@@ -11,6 +9,9 @@ import {
     TrendingDown,
     LucideIcon,
 } from 'lucide-react';
+
+import { Card, CardContent } from '@/components/ui/card';
+import { cn } from '@/lib/utils';
 
 interface KPICardProps {
     label: string;

@@ -1,5 +1,5 @@
 import { keycloakConfig } from './config';
-import { type AuthSession } from './session';
+import type { AuthSession } from './session';
 
 interface TokenResponse {
     access_token: string;

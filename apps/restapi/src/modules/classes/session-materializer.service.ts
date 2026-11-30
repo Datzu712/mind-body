@@ -3,7 +3,11 @@ import { Cron } from '@nestjs/schedule';
 import { eq, sql } from 'drizzle-orm';
 import { DateTime } from 'luxon';
 
+import { ClockService } from '@/common/clock/clock.service';
+import { TypedConfigService } from '@/config/typed-config.service';
 import { DrizzleService } from '@/infra/database/pg/drizzle.service';
+import type { DbTx } from '@/infra/database/pg/drizzle.types';
+import { pgErrorCode } from '@/infra/database/pg/pg-error';
 import {
     classScheduleEventsInApp,
     classSeriesInApp,
@@ -11,10 +15,6 @@ import {
     classSessionsInApp,
     type ClassSeries,
 } from '@/infra/database/pg/schemas/schema';
-import { TypedConfigService } from '@/config/typed-config.service';
-import { pgErrorCode } from '@/infra/database/pg/pg-error';
-import type { DbTx } from '@/infra/database/pg/drizzle.types';
-import { ClockService } from '@/common/clock/clock.service';
 
 export type MaterializeCause = 'cron' | 'create' | 'update' | 'activate';
 
@@ -84,7 +84,7 @@ export class SessionMaterializerService {
         actorUserId: string | null,
     ): Promise<number> {
         const [series] = await tx.select().from(classSeriesInApp).where(eq(classSeriesInApp.id, seriesId));
-        if (!series || series.status !== 'ACTIVE') return 0;
+        if (series?.status !== 'ACTIVE') return 0;
 
         const rows = await this.buildMissingRows(tx, series);
         if (rows.length === 0) return 0;
@@ -152,7 +152,7 @@ export class SessionMaterializerService {
                     .from(classSeriesInApp)
                     .where(eq(classSeriesInApp.id, candidate.id))
                     .for('update');
-                if (!series || series.status !== 'ACTIVE') continue;
+                if (series?.status !== 'ACTIVE') continue;
                 metrics.seriesScanned++;
 
                 const rows = await this.buildMissingRows(tx, series);

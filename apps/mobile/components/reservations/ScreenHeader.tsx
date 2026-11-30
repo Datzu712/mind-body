@@ -1,16 +1,17 @@
-import React from 'react';
-import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
+import React from 'react';
+import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+
 import { FitColors as T } from '@/constants/theme';
 
-type Props = {
+interface Props {
     title: string;
     /** Optional right-side action (e.g. an icon button). */
     right?: React.ReactNode;
     /** Fallback route when there is no back stack (deep-link safety). */
     fallback?: string;
-};
+}
 
 /** Dark header with a back button, shared across the (reservations) stack screens. */
 export function ScreenHeader({ title, right, fallback = '/(tabs)/reservations' }: Props) {

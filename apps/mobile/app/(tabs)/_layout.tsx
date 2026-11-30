@@ -1,12 +1,12 @@
+import { Ionicons } from '@expo/vector-icons';
 import { Tabs } from 'expo-router';
 import { ColorValue, Platform } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Ionicons } from '@expo/vector-icons';
 
 import { HapticTab } from '@/components/haptic-tab';
 import { FitColors as T } from '@/constants/theme';
-import { useProfile } from '@/hooks/use-profile';
 import { useActivitySync } from '@/hooks/use-activity-sync';
+import { useProfile } from '@/hooks/use-profile';
 
 type IoniconsName = React.ComponentProps<typeof Ionicons>['name'];
 

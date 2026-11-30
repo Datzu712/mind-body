@@ -1,9 +1,10 @@
 import { Controller, Get, Query } from '@nestjs/common';
 
-import { Roles } from '@/common/decorators/roles.decorator';
 import { DASHBOARD_ROLES } from '@/common/constant/roles.constant';
-import { StatsService } from './stats.service';
+import { Roles } from '@/common/decorators/roles.decorator';
+
 import { PopularClassesQueryDto, RecentReservationsQueryDto, ReservationsTrendQueryDto } from './dto/stats-query.dto';
+import { StatsService } from './stats.service';
 
 /** Aggregates for the dashboard home. Read-only, dashboard roles only. */
 @Roles(...DASHBOARD_ROLES)

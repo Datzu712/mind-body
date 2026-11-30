@@ -1,24 +1,24 @@
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
+import { Loader2, Plus } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import { sileo } from 'sileo';
 import type { PanelImperativeHandle } from 'react-resizable-panels';
+import { sileo } from 'sileo';
 
+import { Button } from '@/components/ui/button';
+import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from '@/components/ui/resizable';
+import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 import { DashboardHeader } from '@/src/features/dashboard/components/dashboard-header';
 import { ExerciseDetailSheet } from '@/src/features/dashboard/exercises/components/exercise-detail-sheet';
 import { ExerciseLibrary } from '@/src/features/dashboard/exercises/components/exercise-library';
-import { RoutineEditor } from '@/src/features/dashboard/routines/components/routine-editor';
 import {
     BuilderPanelRail,
     BuilderSidePanel,
     type BuilderPanelTab,
 } from '@/src/features/dashboard/routines/components/builder-side-panel';
+import { ForgeOrb } from '@/src/features/dashboard/routines/components/forge-orb';
+import { RoutineEditor } from '@/src/features/dashboard/routines/components/routine-editor';
 import { useAddExercise, useRoutine } from '@/src/features/dashboard/routines/hooks';
 import { useForgeChat } from '@/src/features/dashboard/routines/use-forge-chat';
-import { ForgeOrb } from '@/src/features/dashboard/routines/components/forge-orb';
-import { Button } from '@/components/ui/button';
-import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from '@/components/ui/resizable';
-import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet';
-import { Loader2, Plus } from 'lucide-react';
 
 export const Route = createFileRoute('/dashboard/routines/$routineId')({
     component: RoutineBuilderPage,
@@ -85,9 +85,12 @@ function RoutineBuilderPage() {
                     aria-label={`Agregar ${exercise.name}`}
                     disabled={chat.isStreaming || addExercise.isPending}
                     onClick={() => {
-                        addExercise
-                            .mutateAsync({ exerciseId: exercise.id })
-                            .catch((e: Error) => sileo.error({ title: 'No se pudo agregar', description: e.message }));
+                        addExercise.mutateAsync({ exerciseId: exercise.id }).catch((e: unknown) =>
+                            sileo.error({
+                                title: 'No se pudo agregar',
+                                description: e instanceof Error ? e.message : String(e),
+                            }),
+                        );
                     }}
                 >
                     <Plus className="h-4 w-4" />

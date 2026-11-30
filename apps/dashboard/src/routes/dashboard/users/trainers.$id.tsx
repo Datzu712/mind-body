@@ -1,14 +1,15 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { UserX, AlertTriangle } from 'lucide-react';
+
+import { ApiError } from '@/lib/api';
 import { DashboardHeader } from '@/src/features/dashboard/components/dashboard-header';
-import { PageHeader } from '@/src/shared/components/page-header';
 import { UserProfileDetail } from '@/src/features/dashboard/users/components/user-profile-detail';
 import {
     UserProfileDetailSkeleton,
     UserProfileMessage,
 } from '@/src/features/dashboard/users/components/user-profile-states';
 import { useUser } from '@/src/features/dashboard/users/hooks';
-import { ApiError } from '@/lib/api';
+import { PageHeader } from '@/src/shared/components/page-header';
 
 export const Route = createFileRoute('/dashboard/users/trainers/$id')({
     component: TrainerDetailPage,
@@ -24,12 +25,12 @@ function crumbs(last: string) {
 
 function TrainerDetailPage() {
     const { id = '' }: { id: string } = Route.useParams();
+    // `useUser` is disabled for an empty id, so it can run before the early return.
+    const { data: user, isLoading, error } = useUser(id);
 
     if (!id) {
         return <></>;
     }
-
-    const { data: user, isLoading, error } = useUser(id);
 
     if (isLoading) {
         return (

@@ -1,14 +1,14 @@
-import { useEffect, useRef, useState } from 'react';
+import { ClipboardList, Loader2, Rocket, UserPlus } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
+import { useEffect, useRef, useState } from 'react';
 import { sileo } from 'sileo';
 
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty';
-import { ClipboardList, Loader2, Rocket, UserPlus } from 'lucide-react';
-import type { RoutineDetail, RoutineStatus } from '../types';
+
 import {
     useAssignedMembers,
     useRemoveExerciseItem,
@@ -16,8 +16,9 @@ import {
     useUpdateExerciseItem,
     useUpdateRoutine,
 } from '../hooks';
-import { RoutineExerciseRow } from './routine-exercise-row';
+import type { RoutineDetail, RoutineStatus } from '../types';
 import { AssignRoutineDialog } from './assign-routine-dialog';
+import { RoutineExerciseRow } from './routine-exercise-row';
 
 const statusLabels: Record<RoutineStatus, string> = {
     DRAFT: 'Borrador',

@@ -1,6 +1,7 @@
+import { Ionicons } from '@expo/vector-icons';
 import { addDays, format, isAfter, subMonths, startOfMonth } from 'date-fns';
 import { es } from 'date-fns/locale';
-import { Ionicons } from '@expo/vector-icons';
+
 import { FitColors as T } from '@/constants/theme';
 import type { Measurement } from '@/lib/api/types/measurement';
 

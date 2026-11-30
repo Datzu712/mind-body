@@ -3,8 +3,9 @@
 // español que consumen los componentes. Reemplaza al viejo mock-api.ts.
 
 import { format } from 'date-fns';
+
 import { apiFetch } from '@/lib/api';
-import { WEEK_DAYS } from './utils';
+
 import type {
     ClassFormData,
     ClassStatus,
@@ -15,6 +16,7 @@ import type {
     TrainerSummary,
     WeekDay,
 } from './types';
+import { WEEK_DAYS } from './utils';
 
 // ── Tipos wire (subconjunto que consume el dashboard) ───────────────────────
 

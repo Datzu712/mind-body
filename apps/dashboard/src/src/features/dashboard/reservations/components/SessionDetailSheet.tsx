@@ -1,14 +1,15 @@
-import { useEffect, useState } from 'react';
 import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
+import { CalendarClock, CircleSlash, Search, Users, XCircle } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { sileo } from 'sileo';
+
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet';
-import { CalendarClock, CircleSlash, Search, Users, XCircle } from 'lucide-react';
-import { sileo } from 'sileo';
-
 import { useAuth, isManagementRole } from '@/hooks/use-auth';
 import { ConfirmDialog } from '@/src/shared/components/confirm-dialog';
+
 import { useCancelSession, useSession, useSessionReservations } from '../hooks';
 import { formatTime12h, isPastSession, sessionStartDate } from '../utils';
 import { ClassStatusBadge } from './ClassStatusBadge';

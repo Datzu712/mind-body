@@ -1,3 +1,5 @@
+import { Ionicons } from '@expo/vector-icons';
+import { router } from 'expo-router';
 import React, { useCallback, useRef, useState } from 'react';
 import {
     KeyboardAvoidingView,
@@ -10,11 +12,9 @@ import {
     View,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Ionicons } from '@expo/vector-icons';
-import { router } from 'expo-router';
 
-import { FitColors as T } from '@/constants/theme';
 import { MessageBubble } from '@/components/chat/message-bubble';
+import { FitColors as T } from '@/constants/theme';
 import { useChatStream, type ChatMessage } from '@/lib/api/chat';
 
 // ── Constants ─────────────────────────────────────────────────────────────────

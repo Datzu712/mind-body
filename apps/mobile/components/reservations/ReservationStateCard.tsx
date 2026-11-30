@@ -1,7 +1,9 @@
+import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+
 import { FitColors as T } from '@/constants/theme';
+
 import { ReservationActionButton, type ButtonVariant } from './ReservationActionButton';
 
 type IoniconName = React.ComponentProps<typeof Ionicons>['name'];
@@ -27,7 +29,7 @@ const CONFIG: Record<StateVariant, { color: string; icon: IoniconName; btn: Butt
     info: { color: T.blue, icon: 'information-circle', btn: 'info' },
 };
 
-type Props = {
+interface Props {
     variant: StateVariant;
     title: string;
     message?: string;
@@ -35,7 +37,7 @@ type Props = {
     detail?: string;
     actionLabel?: string;
     onAction?: () => void;
-};
+}
 
 /**
  * Large semantic state card matching the wireframe "Estados principales".

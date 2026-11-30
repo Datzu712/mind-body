@@ -1,7 +1,8 @@
 import { Controller, Get, Param, Query } from '@nestjs/common';
 
-import { Roles } from '@/common/decorators/roles.decorator';
 import { DASHBOARD_ROLES } from '@/common/constant/roles.constant';
+import { Roles } from '@/common/decorators/roles.decorator';
+
 import { MeasurementsService } from './measurements.service';
 
 /**
