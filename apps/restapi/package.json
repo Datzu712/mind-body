@@ -16,7 +16,7 @@
         "db:migrate:deploy": "node dist/src/migrate.js"
     },
     "dependencies": {
-        "@ai-sdk/openai": "^3.0.67",
+        "@ai-sdk/openai": "^4.0.125",
         "@fastify/cookie": "^11.1.5",
         "@keycloak/keycloak-admin-client": "^26.6.2",
         "@nestjs/common": "^12.6.3",
@@ -24,7 +24,7 @@
         "@nestjs/core": "^12.6.3",
         "@nestjs/platform-fastify": "^12.6.3",
         "@nestjs/schedule": "^12.0.4",
-        "ai": "^6.0.193",
+        "ai": "^7.0.184",
         "class-transformer": "^0.5.1",
         "class-validator": "^0.15.1",
         "dotenv": "^17.4.2",
