@@ -1,4 +1,6 @@
 minimumReleaseAge: 2880
+overrides:
+    'get-uri@8.0.1': 8.0.2
 packages:
     - 'apps/*'
     - 'packages/*'
