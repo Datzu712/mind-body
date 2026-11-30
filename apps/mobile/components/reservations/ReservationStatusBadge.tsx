@@ -30,12 +30,12 @@ const CONFIG: Record<BadgeVariant, { label: string; color: string; icon: Ionicon
     disponible: { label: 'Disponible', color: T.green, icon: 'ellipse' },
 };
 
-type Props = {
+interface Props {
     variant: BadgeVariant;
     /** Override the default label (e.g. "8 cupos"). */
     label?: string;
     sm?: boolean;
-};
+}
 
 /**
  * Status pill that always pairs icon + text + color, so state is never

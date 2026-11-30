@@ -4,13 +4,13 @@ import { View, Text, StyleSheet, Switch } from 'react-native';
 
 import { FitColors as T } from '@/constants/theme';
 
-type Props = {
+interface Props {
     icon: React.ComponentProps<typeof Ionicons>['name'];
     label: string;
     sub?: string;
     value: boolean;
     onValueChange: (value: boolean) => void;
-};
+}
 
 /** Notification-channel row with an accessible native Switch. */
 export function ReminderToggleRow({ icon, label, sub, value, onValueChange }: Props) {

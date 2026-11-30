@@ -13,7 +13,7 @@ type ReminderAnticipation = '15min' | '1h' | '24h';
 
 const DEFAULT_REMINDER_PREFS = { push: true, email: true, anticipation: '1h' as ReminderAnticipation };
 
-const ANTICIPATION_OPTIONS: { value: ReminderAnticipation; label: string }[] = [
+const ANTICIPATION_OPTIONS: Array<{ value: ReminderAnticipation; label: string }> = [
     { value: '15min', label: '15 min' },
     { value: '1h', label: '1 hora' },
     { value: '24h', label: '24 horas' },

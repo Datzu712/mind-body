@@ -61,7 +61,7 @@ export async function getMeasurements(apiFetch: ApiFetch, from?: string, to?: st
     if (to) params.set('to', to);
     const qs = params.toString();
     const res = await apiFetch(`/measurements${qs ? `?${qs}` : ''}`);
-    const raw = await okJson<Record<string, unknown>[]>(res);
+    const raw = await okJson<Array<Record<string, unknown>>>(res);
     return raw.map(parseMeasurement);
 }
 

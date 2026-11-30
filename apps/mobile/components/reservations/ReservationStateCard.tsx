@@ -29,7 +29,7 @@ const CONFIG: Record<StateVariant, { color: string; icon: IoniconName; btn: Butt
     info: { color: T.blue, icon: 'information-circle', btn: 'info' },
 };
 
-type Props = {
+interface Props {
     variant: StateVariant;
     title: string;
     message?: string;
@@ -37,7 +37,7 @@ type Props = {
     detail?: string;
     actionLabel?: string;
     onAction?: () => void;
-};
+}
 
 /**
  * Large semantic state card matching the wireframe "Estados principales".

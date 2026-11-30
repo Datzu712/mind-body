@@ -129,7 +129,7 @@ export function ChartSection() {
                                 pointerLabelHeight: 30,
                                 activatePointersOnLongPress: false,
                                 autoAdjustPointerLabelPosition: true,
-                                pointerLabelComponent: (items: { value: number }[]) => {
+                                pointerLabelComponent: (items: Array<{ value: number }>) => {
                                     if (!items[0]) return null;
                                     return (
                                         <View style={s.tooltip}>

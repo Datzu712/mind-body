@@ -7,10 +7,10 @@ import { hasLowSpots, hasNoSpots, type GymSession } from '@/lib/api/reservations
 
 import { ReservationStatusBadge } from './ReservationStatusBadge';
 
-type Props = {
+interface Props {
     data: GymSession;
     onPress?: () => void;
-};
+}
 
 const MetaRow = ({ icon, text }: { icon: React.ComponentProps<typeof Ionicons>['name']; text: string }) => (
     <View style={s.metaRow}>

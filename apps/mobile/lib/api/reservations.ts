@@ -16,7 +16,7 @@ import { okJson } from './http';
 
 export type ClassLevel = 'Bajo' | 'Medio' | 'Alto';
 
-export type GymSession = {
+export interface GymSession {
     /** id de la SESIÓN (UUID). */
     id: string;
     name: string;
@@ -40,9 +40,9 @@ export type GymSession = {
     accent: string;
     /** Proyección del propio miembro calculada por el server. */
     viewer: { reservationId: string | null; hasConflict: boolean } | null;
-};
+}
 
-export type ReservationView = {
+export interface ReservationView {
     id: string;
     sessionId: string;
     className: string;
@@ -51,7 +51,7 @@ export type ReservationView = {
     dateLabel: string;
     time: string;
     status: 'confirmada' | 'reprogramada' | 'asistida' | 'no-asistio' | 'cancelacion-tardia' | 'cancelada';
-};
+}
 
 export const LOW_SPOTS_THRESHOLD = 2;
 export const hasNoSpots = (c: Pick<GymSession, 'spotsLeft'>) => c.spotsLeft <= 0;
@@ -154,9 +154,9 @@ function toReservationView(api: ApiReservation): ReservationView {
     let status: ReservationView['status'];
     if (api.status === 'CONFIRMED') status = api.rescheduledFromReservationId ? 'reprogramada' : 'confirmada';
     else if (api.status === 'ATTENDED') status = 'asistida';
-    else if (api.status === 'NO_SHOW')
+    else if (api.status === 'NO_SHOW') {
         status = api.statusReason === 'LATE_CANCELLATION' ? 'cancelacion-tardia' : 'no-asistio';
-    else status = 'cancelada';
+    } else status = 'cancelada';
 
     return {
         id: api.id,

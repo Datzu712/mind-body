@@ -15,7 +15,12 @@ import { useCancelReservation, useMyReservations, type ReservationView } from '@
 type TabKey = 'proximas' | 'historial';
 
 /** Feedback local de cancelación (se captura antes de que el refetch mueva la fila). */
-type CancelBanner = { result: 'plazo' | 'tardia' | 'error'; className: string; dateLabel: string; message?: string };
+interface CancelBanner {
+    result: 'plazo' | 'tardia' | 'error';
+    className: string;
+    dateLabel: string;
+    message?: string;
+}
 
 export default function MyReservationsScreen() {
     const [tab, setTab] = useState<TabKey>('proximas');

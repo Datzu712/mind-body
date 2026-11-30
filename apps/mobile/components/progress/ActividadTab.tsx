@@ -23,13 +23,13 @@ import { progressStyles as ps } from './shared-styles';
 
 type Metric = 'steps' | 'calories';
 
-const PERIODS: { key: Period; label: string }[] = [
+const PERIODS: Array<{ key: Period; label: string }> = [
     { key: 'week', label: 'Semana' },
     { key: 'month', label: 'Mes' },
     { key: '3months', label: '3 Meses' },
 ];
 
-const METRICS: { key: Metric; label: string }[] = [
+const METRICS: Array<{ key: Metric; label: string }> = [
     { key: 'steps', label: 'Pasos' },
     { key: 'calories', label: 'Calorías' },
 ];
