@@ -1,9 +1,10 @@
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { useMemo, useState, useCallback } from 'react';
-import { useReactTable, getCoreRowModel, type SortingState, type PaginationState } from '@tanstack/react-table';
+import { useTable, type SortingState, type PaginationState } from '@tanstack/react-table';
 import { DashboardHeader } from '@/src/features/dashboard/components/dashboard-header';
 import { PageHeader } from '@/src/shared/components/page-header';
 import { UsersDataTable, createUsersColumns } from '@/src/features/dashboard/users/components/users-table';
+import { usersTableFeatures } from '@/src/features/dashboard/users/components/users-table-features';
 import { UsersFilterSheet, defaultFilters } from '@/src/features/dashboard/users/components/users-filter-sheet';
 import { UsersActiveFilters } from '@/src/features/dashboard/users/components/users-active-filters';
 import { CreateUserModal } from '@/src/features/dashboard/users/components/create-user-modal';
@@ -93,10 +94,10 @@ function UsersPage() {
         [handleNavigate, handleCreateProfile, canManage],
     );
 
-    const table = useReactTable({
+    const table = useTable({
+        features: usersTableFeatures,
         data: users,
         columns,
-        getCoreRowModel: getCoreRowModel(),
         manualSorting: true,
         manualPagination: true,
         rowCount: response?.total ?? 0,

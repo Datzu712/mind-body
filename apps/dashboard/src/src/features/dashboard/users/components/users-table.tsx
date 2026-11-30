@@ -4,11 +4,12 @@ import { SortableTableHeader } from './sortable-table-header';
 import { TablePaginationControls } from './table-pagination-controls';
 import { UsersTableEmptyRow, UsersTableErrorRow, UsersTableLoadingRow } from './users-table-states';
 import type { UserBase } from '../types';
+import type { UsersTableFeatures } from './users-table-features';
 
 export { createUsersColumns } from './users-table-columns';
 
 interface UsersDataTableProps {
-    table: TTable<UserBase>;
+    table: TTable<UsersTableFeatures, UserBase>;
     isLoading?: boolean;
     isError?: boolean;
     hasActiveFilters?: boolean;

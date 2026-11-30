@@ -1,4 +1,5 @@
 import type { ColumnDef } from '@tanstack/react-table';
+import type { UsersTableFeatures } from './users-table-features';
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -141,7 +142,7 @@ export function createUsersColumns(
     onNavigate: (path: string) => void,
     onCreateProfile: (user: UserBase, type: ProfileType) => void,
     canCreateProfile: boolean,
-): ColumnDef<UserBase>[] {
+): ColumnDef<UsersTableFeatures, UserBase>[] {
     return [
         {
             accessorKey: 'fullName',
@@ -169,7 +170,6 @@ export function createUsersColumns(
             accessorKey: 'roles',
             header: 'Roles (KC)',
             enableSorting: false,
-            enableGlobalFilter: false,
             cell: ({ row }) => (
                 <div className="flex flex-wrap gap-1">
                     {row.original.roles.map((role) => (
@@ -184,13 +184,11 @@ export function createUsersColumns(
             accessorKey: 'profiles',
             header: 'Perfiles (DB)',
             enableSorting: false,
-            enableGlobalFilter: false,
             cell: ({ row }) => <ProfilesCell user={row.original} />,
         },
         {
             accessorKey: 'status',
             header: 'Estado',
-            enableGlobalFilter: false,
             cell: ({ row }) => (
                 <Badge variant="outline" className={`text-xs ${statusColors[row.original.status]}`}>
                     {statusLabels[row.original.status]}
@@ -200,7 +198,6 @@ export function createUsersColumns(
         {
             accessorKey: 'createdAt',
             header: 'Creado',
-            enableGlobalFilter: false,
             cell: ({ row }) => (
                 <span className="text-muted-foreground text-sm">{formatDate(row.original.createdAt)}</span>
             ),
@@ -209,7 +206,6 @@ export function createUsersColumns(
             id: 'actions',
             header: '',
             enableSorting: false,
-            enableGlobalFilter: false,
             cell: ({ row }) => (
                 <UserRowActions
                     user={row.original}
