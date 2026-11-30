@@ -2,8 +2,6 @@ minimumReleaseAge: 2880
 packages:
     - 'apps/*'
     - 'packages/*'
-overrides:
-    '@typescript-eslint/utils': '^8.59.4'
 allowBuilds:
     '@nestjs/core': true
     '@swc/core': true
