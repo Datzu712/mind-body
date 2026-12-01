@@ -9,9 +9,8 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Separator } from '@/components/ui/separator';
 import { Textarea } from '@/components/ui/textarea';
-
-import { useCreateProfile } from '../hooks';
-import type { ProfileType } from '../types';
+import { useCreateProfile } from '@/src/features/dashboard/users/hooks';
+import type { ProfileType } from '@/src/features/dashboard/users/types';
 
 interface CreateProfileModalProps {
     open: boolean;

@@ -2,8 +2,7 @@ import type { ReactNode } from 'react';
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, BarChart, Bar } from 'recharts';
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-
-import { usePopularClasses, useReservationsTrend } from '../stats/hooks';
+import { usePopularClasses, useReservationsTrend } from '@/src/features/dashboard/stats/hooks';
 
 const GRID = 'oklch(0.28 0.005 260)';
 const AXIS_TEXT = 'oklch(0.65 0 0)';

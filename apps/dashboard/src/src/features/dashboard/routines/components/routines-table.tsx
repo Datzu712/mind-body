@@ -10,8 +10,7 @@ import {
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-
-import type { RoutineStatus, RoutineSummary } from '../types';
+import type { RoutineStatus, RoutineSummary } from '@/src/features/dashboard/routines/types';
 
 const statusLabels: Record<RoutineStatus, string> = {
     DRAFT: 'Borrador',

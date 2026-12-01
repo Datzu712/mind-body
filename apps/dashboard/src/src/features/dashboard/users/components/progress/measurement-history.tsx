@@ -7,8 +7,6 @@ import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { cn } from '@/lib/utils';
-
-import type { Measurement } from '../../types';
 import {
     METRICS,
     MEASUREMENT_PERIODS,
@@ -18,7 +16,8 @@ import {
     fmtWeekday,
     type MeasurementPeriodKey,
     type MetricKey,
-} from './constants';
+} from '@/src/features/dashboard/users/components/progress/constants';
+import type { Measurement } from '@/src/features/dashboard/users/types';
 
 type Tone = 'good' | 'bad' | 'neutral';
 const toneClass: Record<Tone, string> = {

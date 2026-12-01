@@ -3,9 +3,8 @@ import { Activity, CalendarCheck, CalendarX, Clock, UserCheck, UserX } from 'luc
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { cn } from '@/lib/utils';
-
-import { useRecentReservations } from '../stats/hooks';
-import type { ReservationStatus } from '../stats/types';
+import { useRecentReservations } from '@/src/features/dashboard/stats/hooks';
+import type { ReservationStatus } from '@/src/features/dashboard/stats/types';
 
 interface StatusMeta {
     icon: typeof Activity;

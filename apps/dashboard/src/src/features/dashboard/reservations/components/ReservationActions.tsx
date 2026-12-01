@@ -11,12 +11,11 @@ import {
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { useAuth, isManagementRole } from '@/hooks/use-auth';
+import { RescheduleDialog } from '@/src/features/dashboard/reservations/components/RescheduleDialog';
+import { useCancelReservation, useMarkAttendance } from '@/src/features/dashboard/reservations/hooks';
+import type { ClassSession, Reservation } from '@/src/features/dashboard/reservations/types';
+import { isLateCancellation, isPastSession } from '@/src/features/dashboard/reservations/utils';
 import { ConfirmDialog } from '@/src/shared/components/confirm-dialog';
-
-import { useCancelReservation, useMarkAttendance } from '../hooks';
-import type { ClassSession, Reservation } from '../types';
-import { isLateCancellation, isPastSession } from '../utils';
-import { RescheduleDialog } from './RescheduleDialog';
 
 interface ReservationActionsProps {
     reservation: Reservation;

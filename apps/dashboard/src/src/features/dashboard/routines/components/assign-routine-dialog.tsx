@@ -14,9 +14,8 @@ import {
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
+import { useAssignRoutine } from '@/src/features/dashboard/routines/hooks';
 import { useUser, useUsers } from '@/src/features/dashboard/users/hooks';
-
-import { useAssignRoutine } from '../hooks';
 
 function initials(name: string): string {
     return name

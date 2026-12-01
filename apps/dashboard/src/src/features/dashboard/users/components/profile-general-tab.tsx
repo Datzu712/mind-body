@@ -11,11 +11,10 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { ApiError } from '@/lib/api';
 import { formatDate } from '@/lib/utils';
-
-import { useTseLookup } from '../hooks';
-import type { DniType, ProfileType, UserDetail } from '../types';
-import { useDebouncedValue } from '../use-debounced-value';
-import { ProfileField } from './profile-field';
+import { ProfileField } from '@/src/features/dashboard/users/components/profile-field';
+import { useTseLookup } from '@/src/features/dashboard/users/hooks';
+import type { DniType, ProfileType, UserDetail } from '@/src/features/dashboard/users/types';
+import { useDebouncedValue } from '@/src/features/dashboard/users/use-debounced-value';
 
 const DNI_TYPE_LABELS: Record<DniType, string> = {
     CEDULA_NACIONAL: 'Cédula Nacional',

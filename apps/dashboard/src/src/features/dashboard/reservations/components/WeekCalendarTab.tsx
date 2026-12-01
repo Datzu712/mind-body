@@ -8,11 +8,10 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useAuth, isManagementRole } from '@/hooks/use-auth';
 import { cn } from '@/lib/utils';
-
-import { useGymClasses, useTrainers, useWeekSessions } from '../hooks';
-import { formatTime12h, formatWeekLabel, weekStartForOffset } from '../utils';
-import { SessionCard } from './SessionCard';
-import { SessionDetailSheet } from './SessionDetailSheet';
+import { SessionCard } from '@/src/features/dashboard/reservations/components/SessionCard';
+import { SessionDetailSheet } from '@/src/features/dashboard/reservations/components/SessionDetailSheet';
+import { useGymClasses, useTrainers, useWeekSessions } from '@/src/features/dashboard/reservations/hooks';
+import { formatTime12h, formatWeekLabel, weekStartForOffset } from '@/src/features/dashboard/reservations/utils';
 
 export function WeekCalendarTab() {
     // Sin rol de gestión el calendario pide `mine=true` (agenda propia), y el

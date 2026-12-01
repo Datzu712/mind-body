@@ -6,8 +6,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetFooter } from '@/components/ui/sheet';
-
-import type { ProfileType, RecordStatus } from '../types';
+import type { ProfileType, RecordStatus } from '@/src/features/dashboard/users/types';
 
 export interface UsersFilters {
     profile: ProfileType | 'ALL';

@@ -1,4 +1,4 @@
-import type { UserBase, KCRole, ProfileType } from './types';
+import type { UserBase, KCRole, ProfileType } from '@/src/features/dashboard/users/types';
 
 /**
  * A user "mismatches" when they hold a Keycloak role with no matching domain

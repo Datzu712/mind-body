@@ -5,7 +5,6 @@
 import { format } from 'date-fns';
 
 import { apiFetch } from '@/lib/api';
-
 import type {
     ClassFormData,
     ClassStatus,
@@ -15,8 +14,8 @@ import type {
     SessionOccupancy,
     TrainerSummary,
     WeekDay,
-} from './types';
-import { WEEK_DAYS } from './utils';
+} from '@/src/features/dashboard/reservations/types';
+import { WEEK_DAYS } from '@/src/features/dashboard/reservations/utils';
 
 // ── Tipos wire (subconjunto que consume el dashboard) ───────────────────────
 

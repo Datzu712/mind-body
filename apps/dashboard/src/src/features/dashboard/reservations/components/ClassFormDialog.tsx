@@ -17,10 +17,9 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Switch } from '@/components/ui/switch';
 import { Textarea } from '@/components/ui/textarea';
 import { cn } from '@/lib/utils';
-
-import { useTrainers } from '../hooks';
-import type { ClassFormData, ClassStatus, GymClass, WeekDay } from '../types';
-import { WEEK_DAYS } from '../utils';
+import { useTrainers } from '@/src/features/dashboard/reservations/hooks';
+import type { ClassFormData, ClassStatus, GymClass, WeekDay } from '@/src/features/dashboard/reservations/types';
+import { WEEK_DAYS } from '@/src/features/dashboard/reservations/utils';
 
 interface ClassFormDialogProps {
     open: boolean;

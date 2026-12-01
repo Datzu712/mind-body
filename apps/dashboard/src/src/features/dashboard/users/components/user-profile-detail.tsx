@@ -10,12 +10,14 @@ import { Separator } from '@/components/ui/separator';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useAuth, isManagementRole } from '@/hooks/use-auth';
 import { hasChanges, formatDate, getInitials } from '@/lib/utils';
-
-import { useUpdateUser, useUpdateMemberProfile, useUpdateTrainerProfile } from '../hooks';
-import type { UserDetail, ProfileType, DniType } from '../types';
-import { MembershipCard } from './membership-card';
-import { ProfileGeneralTab, type GeneralFormValues } from './profile-general-tab';
-import { MemberProgressTab } from './progress/member-progress-tab';
+import { MembershipCard } from '@/src/features/dashboard/users/components/membership-card';
+import {
+    ProfileGeneralTab,
+    type GeneralFormValues,
+} from '@/src/features/dashboard/users/components/profile-general-tab';
+import { MemberProgressTab } from '@/src/features/dashboard/users/components/progress/member-progress-tab';
+import { useUpdateUser, useUpdateMemberProfile, useUpdateTrainerProfile } from '@/src/features/dashboard/users/hooks';
+import type { UserDetail, ProfileType, DniType } from '@/src/features/dashboard/users/types';
 
 interface UserProfileDetailProps {
     user: UserDetail;

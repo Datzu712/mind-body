@@ -3,9 +3,8 @@ import { useState, type ReactNode } from 'react';
 
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
-
-import { bodyPartLabel, equipmentLabel } from '../exercise-labels';
-import type { ExerciseSlim } from '../types';
+import { bodyPartLabel, equipmentLabel } from '@/src/features/dashboard/exercises/exercise-labels';
+import type { ExerciseSlim } from '@/src/features/dashboard/exercises/types';
 
 interface ExerciseCardProps {
     exercise: ExerciseSlim;

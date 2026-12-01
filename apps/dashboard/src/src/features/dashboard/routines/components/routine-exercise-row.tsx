@@ -6,8 +6,7 @@ import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
 import { ExerciseCard } from '@/src/features/dashboard/exercises/components/exercise-card';
 import type { ExerciseSlim } from '@/src/features/dashboard/exercises/types';
-
-import type { RoutineExerciseItem } from '../types';
+import type { RoutineExerciseItem } from '@/src/features/dashboard/routines/types';
 
 interface RoutineExerciseRowProps {
     item: RoutineExerciseItem;

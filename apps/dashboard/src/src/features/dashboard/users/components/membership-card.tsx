@@ -8,11 +8,10 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { Skeleton } from '@/components/ui/skeleton';
 import { formatDate } from '@/lib/utils';
+import { RenewMembershipDialog } from '@/src/features/dashboard/users/components/renew-membership-dialog';
+import { useCancelMembership, useMemberships } from '@/src/features/dashboard/users/hooks';
+import type { Membership, MembershipStatus } from '@/src/features/dashboard/users/types';
 import { ConfirmDialog } from '@/src/shared/components/confirm-dialog';
-
-import { useCancelMembership, useMemberships } from '../hooks';
-import type { Membership, MembershipStatus } from '../types';
-import { RenewMembershipDialog } from './renew-membership-dialog';
 
 const membershipStatusLabels: Record<MembershipStatus, string> = {
     ACTIVE: 'Activa',

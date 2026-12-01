@@ -14,9 +14,8 @@ import {
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-
-import { useMoveSession } from '../hooks';
-import type { SessionOccupancy } from '../types';
+import { useMoveSession } from '@/src/features/dashboard/reservations/hooks';
+import type { SessionOccupancy } from '@/src/features/dashboard/reservations/types';
 
 interface MoveSessionDialogProps {
     open: boolean;

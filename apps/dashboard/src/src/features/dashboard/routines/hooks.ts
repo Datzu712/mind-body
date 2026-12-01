@@ -1,8 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { apiFetch } from '@/lib/api';
-
-import type { RoutineDetail, RoutineSummary, RoutinesFilters } from './types';
+import type { RoutineDetail, RoutineSummary, RoutinesFilters } from '@/src/features/dashboard/routines/types';
 
 export const routineKeys = {
     all: ['routines'] as const,

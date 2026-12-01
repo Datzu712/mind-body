@@ -1,6 +1,5 @@
 import { cn } from '@/lib/utils';
-
-import type { SessionOccupancy } from '../types';
+import type { SessionOccupancy } from '@/src/features/dashboard/reservations/types';
 
 function occupancyTone(session: SessionOccupancy): string {
     if (session.booked >= session.capacity) return 'text-destructive';

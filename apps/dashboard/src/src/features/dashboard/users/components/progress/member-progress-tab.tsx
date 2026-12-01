@@ -1,5 +1,5 @@
-import { ActivitySection } from './activity-section';
-import { MeasurementsSection } from './measurements-section';
+import { ActivitySection } from '@/src/features/dashboard/users/components/progress/activity-section';
+import { MeasurementsSection } from '@/src/features/dashboard/users/components/progress/measurements-section';
 
 /**
  * Read-only "Progreso" tab for a member's profile: body measurements followed by

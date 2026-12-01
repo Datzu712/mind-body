@@ -2,9 +2,8 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { API_BASE, apiFetch } from '@/lib/api';
-
-import { isForgeActivityKind, type ForgeActivityKind } from './forge-activity';
-import { routineKeys } from './hooks';
+import { isForgeActivityKind, type ForgeActivityKind } from '@/src/features/dashboard/routines/forge-activity';
+import { routineKeys } from '@/src/features/dashboard/routines/hooks';
 
 /** TEMPORAL (métricas de prueba): detalle del turno que reporta el backend. */
 export interface ForgeTurnMeta {

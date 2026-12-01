@@ -2,10 +2,15 @@ import { ArrowDown, ArrowUp, Minus } from 'lucide-react';
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
-
-import type { MeasurementSummary } from '../../types';
-import { METRICS, deltaTone, fmtMetric, fmtSignedDelta, fmtLongDate } from './constants';
-import { MeasurementHistoryDialog } from './measurement-history-dialog';
+import {
+    METRICS,
+    deltaTone,
+    fmtMetric,
+    fmtSignedDelta,
+    fmtLongDate,
+} from '@/src/features/dashboard/users/components/progress/constants';
+import { MeasurementHistoryDialog } from '@/src/features/dashboard/users/components/progress/measurement-history-dialog';
+import type { MeasurementSummary } from '@/src/features/dashboard/users/types';
 
 const toneClass: Record<'good' | 'bad' | 'neutral', string> = {
     good: 'text-success',

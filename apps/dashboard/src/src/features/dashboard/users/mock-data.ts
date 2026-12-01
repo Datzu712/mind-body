@@ -1,4 +1,4 @@
-import type { UserBase, MemberProfile, TrainerProfile, StaffProfile } from './types';
+import type { UserBase, MemberProfile, TrainerProfile, StaffProfile } from '@/src/features/dashboard/users/types';
 
 export const mockUsersUnified: UserBase[] = [
     {

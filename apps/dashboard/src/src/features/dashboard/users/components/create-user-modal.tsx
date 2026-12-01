@@ -11,9 +11,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Separator } from '@/components/ui/separator';
 import { Textarea } from '@/components/ui/textarea';
 import { cn, formatDate } from '@/lib/utils';
-
-import { useCreateUser, useTseLookup, type TsePersonData } from '../hooks';
-import type { DniType, ProfileType } from '../types';
+import { useCreateUser, useTseLookup, type TsePersonData } from '@/src/features/dashboard/users/hooks';
+import type { DniType, ProfileType } from '@/src/features/dashboard/users/types';
 
 interface CreateUserModalProps {
     open: boolean;

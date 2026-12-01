@@ -3,8 +3,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-
-import type { UsersTableFeatures } from './users-table-features';
+import type { UsersTableFeatures } from '@/src/features/dashboard/users/components/users-table-features';
 
 /** Page-size selector plus previous / next controls for a TanStack table. */
 export function TablePaginationControls<TData extends RowData>({

@@ -13,10 +13,9 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { formatDate, getInitials } from '@/lib/utils';
-
-import type { UserBase, ProfileType, KCRole } from '../types';
-import { hasMismatch } from '../utils';
-import type { UsersTableFeatures } from './users-table-features';
+import type { UsersTableFeatures } from '@/src/features/dashboard/users/components/users-table-features';
+import type { UserBase, ProfileType, KCRole } from '@/src/features/dashboard/users/types';
+import { hasMismatch } from '@/src/features/dashboard/users/utils';
 
 const roleLabels: Record<KCRole, string> = {
     ADMIN: 'Admin',

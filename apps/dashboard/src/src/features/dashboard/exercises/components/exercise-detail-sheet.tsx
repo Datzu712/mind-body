@@ -4,9 +4,8 @@ import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 import { Skeleton } from '@/components/ui/skeleton';
-
-import { bodyPartLabel, equipmentLabel, targetLabel } from '../exercise-labels';
-import { useExercise } from '../hooks';
+import { bodyPartLabel, equipmentLabel, targetLabel } from '@/src/features/dashboard/exercises/exercise-labels';
+import { useExercise } from '@/src/features/dashboard/exercises/hooks';
 
 interface ExerciseDetailSheetProps {
     exerciseId: string | null;

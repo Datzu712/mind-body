@@ -11,7 +11,7 @@ import {
     tick,
     viewMessage,
     viewOrbState,
-} from './forge-activity';
+} from '@/src/features/dashboard/routines/forge-activity';
 
 const HEARTBEAT_MS = 250;
 

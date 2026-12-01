@@ -9,9 +9,8 @@ import {
     DialogTrigger,
 } from '@/components/ui/dialog';
 import { Skeleton } from '@/components/ui/skeleton';
-
-import { useMemberMeasurements } from '../../hooks';
-import { MeasurementHistoryTable } from './measurement-history';
+import { MeasurementHistoryTable } from '@/src/features/dashboard/users/components/progress/measurement-history';
+import { useMemberMeasurements } from '@/src/features/dashboard/users/hooks';
 
 /**
  * "Mostrar más" trigger that opens the member's full measurement history in a modal.

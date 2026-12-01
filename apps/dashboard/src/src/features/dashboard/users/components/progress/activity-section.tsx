@@ -6,9 +6,6 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from '@/components/ui/chart';
 import { Skeleton } from '@/components/ui/skeleton';
 import { cn } from '@/lib/utils';
-
-import { useMemberActivity } from '../../hooks';
-import type { DailyActivity } from '../../types';
 import {
     ACTIVITY_METRICS,
     ACTIVITY_PERIODS,
@@ -18,7 +15,9 @@ import {
     fmtMonth,
     type ActivityMetricKey,
     type ActivityPeriodKey,
-} from './constants';
+} from '@/src/features/dashboard/users/components/progress/constants';
+import { useMemberActivity } from '@/src/features/dashboard/users/hooks';
+import type { DailyActivity } from '@/src/features/dashboard/users/types';
 
 const chartConfig = {
     value: { label: 'Valor', color: 'var(--chart-2)' },

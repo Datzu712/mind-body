@@ -8,17 +8,16 @@ import { Button } from '@/components/ui/button';
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-
+import { AssignRoutineDialog } from '@/src/features/dashboard/routines/components/assign-routine-dialog';
+import { RoutineExerciseRow } from '@/src/features/dashboard/routines/components/routine-exercise-row';
 import {
     useAssignedMembers,
     useRemoveExerciseItem,
     useReorderExercises,
     useUpdateExerciseItem,
     useUpdateRoutine,
-} from '../hooks';
-import type { RoutineDetail, RoutineStatus } from '../types';
-import { AssignRoutineDialog } from './assign-routine-dialog';
-import { RoutineExerciseRow } from './routine-exercise-row';
+} from '@/src/features/dashboard/routines/hooks';
+import type { RoutineDetail, RoutineStatus } from '@/src/features/dashboard/routines/types';
 
 const statusLabels: Record<RoutineStatus, string> = {
     DRAFT: 'Borrador',

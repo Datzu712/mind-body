@@ -4,9 +4,9 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { addDays, format } from 'date-fns';
 
-import * as api from './api';
-import type { ClassFormData, ClassStatus } from './types';
-import { weekStartForOffset } from './utils';
+import * as api from '@/src/features/dashboard/reservations/api';
+import type { ClassFormData, ClassStatus } from '@/src/features/dashboard/reservations/types';
+import { weekStartForOffset } from '@/src/features/dashboard/reservations/utils';
 
 export const reservationKeys = {
     classes: ['gym-classes'] as const,

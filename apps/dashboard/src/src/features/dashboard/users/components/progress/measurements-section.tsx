@@ -6,9 +6,6 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from '@/components/ui/chart';
 import { Skeleton } from '@/components/ui/skeleton';
 import { cn } from '@/lib/utils';
-
-import { useMemberMeasurements, useMemberMeasurementSummary } from '../../hooks';
-import type { Measurement } from '../../types';
 import {
     METRICS,
     MEASUREMENT_PERIODS,
@@ -16,8 +13,10 @@ import {
     fmtMonth,
     type MetricKey,
     type MeasurementPeriodKey,
-} from './constants';
-import { MeasurementComparisonCard } from './measurement-comparison-card';
+} from '@/src/features/dashboard/users/components/progress/constants';
+import { MeasurementComparisonCard } from '@/src/features/dashboard/users/components/progress/measurement-comparison-card';
+import { useMemberMeasurements, useMemberMeasurementSummary } from '@/src/features/dashboard/users/hooks';
+import type { Measurement } from '@/src/features/dashboard/users/types';
 
 const chartConfig = {
     value: { label: 'Valor', color: 'var(--chart-1)' },

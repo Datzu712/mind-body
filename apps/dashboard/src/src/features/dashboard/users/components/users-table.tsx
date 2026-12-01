@@ -1,14 +1,17 @@
 import { flexRender, type Table as TTable } from '@tanstack/react-table';
 
 import { Table, TableBody, TableCell, TableRow } from '@/components/ui/table';
+import { SortableTableHeader } from '@/src/features/dashboard/users/components/sortable-table-header';
+import { TablePaginationControls } from '@/src/features/dashboard/users/components/table-pagination-controls';
+import type { UsersTableFeatures } from '@/src/features/dashboard/users/components/users-table-features';
+import {
+    UsersTableEmptyRow,
+    UsersTableErrorRow,
+    UsersTableLoadingRow,
+} from '@/src/features/dashboard/users/components/users-table-states';
+import type { UserBase } from '@/src/features/dashboard/users/types';
 
-import type { UserBase } from '../types';
-import { SortableTableHeader } from './sortable-table-header';
-import { TablePaginationControls } from './table-pagination-controls';
-import type { UsersTableFeatures } from './users-table-features';
-import { UsersTableEmptyRow, UsersTableErrorRow, UsersTableLoadingRow } from './users-table-states';
-
-export { createUsersColumns } from './users-table-columns';
+export { createUsersColumns } from '@/src/features/dashboard/users/components/users-table-columns';
 
 interface UsersDataTableProps {
     table: TTable<UsersTableFeatures, UserBase>;

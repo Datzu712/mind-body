@@ -15,13 +15,18 @@ import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { useAuth, isManagementRole } from '@/hooks/use-auth';
+import { ClassFormDialog } from '@/src/features/dashboard/reservations/components/ClassFormDialog';
+import { ClassStatusBadge } from '@/src/features/dashboard/reservations/components/ClassStatusBadge';
+import {
+    useCreateClass,
+    useDeleteClass,
+    useGymClasses,
+    useSetClassStatus,
+    useUpdateClass,
+} from '@/src/features/dashboard/reservations/hooks';
+import type { ClassFormData, ClassStatus, GymClass } from '@/src/features/dashboard/reservations/types';
+import { formatScheduleLabel } from '@/src/features/dashboard/reservations/utils';
 import { ConfirmDialog } from '@/src/shared/components/confirm-dialog';
-
-import { useCreateClass, useDeleteClass, useGymClasses, useSetClassStatus, useUpdateClass } from '../hooks';
-import type { ClassFormData, ClassStatus, GymClass } from '../types';
-import { formatScheduleLabel } from '../utils';
-import { ClassFormDialog } from './ClassFormDialog';
-import { ClassStatusBadge } from './ClassStatusBadge';
 
 export function ClassManagementTab() {
     // Crear, editar, cambiar estado y eliminar clases es ADMIN/STAFF en la API;

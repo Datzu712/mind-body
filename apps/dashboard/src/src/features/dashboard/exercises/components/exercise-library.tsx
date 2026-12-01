@@ -6,12 +6,11 @@ import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Skeleton } from '@/components/ui/skeleton';
 import { cn } from '@/lib/utils';
+import { ExerciseCard } from '@/src/features/dashboard/exercises/components/exercise-card';
+import { bodyPartLabel, equipmentLabel } from '@/src/features/dashboard/exercises/exercise-labels';
+import { useExerciseFacets, useExercises } from '@/src/features/dashboard/exercises/hooks';
+import type { ExerciseSlim } from '@/src/features/dashboard/exercises/types';
 import { useDebouncedValue } from '@/src/features/dashboard/users/use-debounced-value';
-
-import { bodyPartLabel, equipmentLabel } from '../exercise-labels';
-import { useExerciseFacets, useExercises } from '../hooks';
-import type { ExerciseSlim } from '../types';
-import { ExerciseCard } from './exercise-card';
 
 const PAGE_SIZE = 24;
 /** Sentinel para los Select: Radix no permite SelectItem con value "". */

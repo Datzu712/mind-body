@@ -1,4 +1,4 @@
-import { ImagePlaceholder } from './image-placeholder';
+import { ImagePlaceholder } from '@/src/features/landing/components/image-placeholder';
 
 /**
  * The member app, as a device outline with the screen left blank. The chassis

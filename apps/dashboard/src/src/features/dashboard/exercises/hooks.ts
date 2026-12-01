@@ -1,8 +1,12 @@
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 
 import { apiFetch } from '@/lib/api';
-
-import type { ExerciseDetail, ExerciseFacets, ExercisesFilters, PaginatedExercises } from './types';
+import type {
+    ExerciseDetail,
+    ExerciseFacets,
+    ExercisesFilters,
+    PaginatedExercises,
+} from '@/src/features/dashboard/exercises/types';
 
 export const exerciseKeys = {
     all: ['exercises'] as const,

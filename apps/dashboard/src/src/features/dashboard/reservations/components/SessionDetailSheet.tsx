@@ -8,13 +8,12 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 import { useAuth, isManagementRole } from '@/hooks/use-auth';
+import { ClassStatusBadge } from '@/src/features/dashboard/reservations/components/ClassStatusBadge';
+import { MoveSessionDialog } from '@/src/features/dashboard/reservations/components/MoveSessionDialog';
+import { ReservationActions } from '@/src/features/dashboard/reservations/components/ReservationActions';
+import { useCancelSession, useSession, useSessionReservations } from '@/src/features/dashboard/reservations/hooks';
+import { formatTime12h, isPastSession, sessionStartDate } from '@/src/features/dashboard/reservations/utils';
 import { ConfirmDialog } from '@/src/shared/components/confirm-dialog';
-
-import { useCancelSession, useSession, useSessionReservations } from '../hooks';
-import { formatTime12h, isPastSession, sessionStartDate } from '../utils';
-import { ClassStatusBadge } from './ClassStatusBadge';
-import { MoveSessionDialog } from './MoveSessionDialog';
-import { ReservationActions } from './ReservationActions';
 
 interface SessionDetailSheetProps {
     sessionId: string | null;

@@ -1,7 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 
 import { apiFetch } from '@/lib/api';
-
 import type {
     UserBase,
     UserDetail,
@@ -11,7 +10,7 @@ import type {
     MeasurementSummary,
     DailyActivity,
     Membership,
-} from './types';
+} from '@/src/features/dashboard/users/types';
 
 export const userKeys = {
     all: ['users'] as const,

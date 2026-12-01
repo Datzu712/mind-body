@@ -2,8 +2,7 @@ import { CheckCircle2, XCircle, CircleSlash, UserCheck, UserX, type LucideIcon }
 
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
-
-import type { ClassStatus, ReservationStatus } from '../types';
+import type { ClassStatus, ReservationStatus } from '@/src/features/dashboard/reservations/types';
 
 /** Union of the reservation states and the class-management states. */
 export type ClassBadgeStatus = ReservationStatus | ClassStatus;
