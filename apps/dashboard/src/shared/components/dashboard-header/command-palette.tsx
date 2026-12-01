@@ -1,14 +1,6 @@
 import { useNavigate } from '@tanstack/react-router';
-import {
-    LayoutDashboard,
-    Users,
-    Dumbbell,
-    CalendarDays,
-    BicepsFlexed,
-    ClipboardList,
-    type LucideIcon,
-} from 'lucide-react';
 
+import { NAV_GROUPS, NAV_ITEMS } from '@/shared/lib/navigation';
 import {
     Command,
     CommandDialog,
@@ -18,24 +10,6 @@ import {
     CommandGroup,
     CommandItem,
 } from '@/shared/ui/command';
-
-interface NavItem {
-    group: 'Principal' | 'Entrenamiento';
-    title: string;
-    href: string;
-    icon: LucideIcon;
-}
-
-const navItems: NavItem[] = [
-    { group: 'Principal', title: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
-    { group: 'Principal', title: 'Usuarios', href: '/dashboard/users', icon: Users },
-    { group: 'Principal', title: 'Clases', href: '/dashboard/classes', icon: Dumbbell },
-    { group: 'Principal', title: 'Reservas', href: '/dashboard/reservations', icon: CalendarDays },
-    { group: 'Entrenamiento', title: 'Ejercicios', href: '/dashboard/exercises', icon: BicepsFlexed },
-    { group: 'Entrenamiento', title: 'Rutinas', href: '/dashboard/routines', icon: ClipboardList },
-];
-
-const groups: Array<NavItem['group']> = ['Principal', 'Entrenamiento'];
 
 interface CommandPaletteProps {
     open: boolean;
@@ -61,16 +35,14 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
                 <CommandInput placeholder="Buscar páginas y acciones..." />
                 <CommandList>
                     <CommandEmpty>Sin resultados.</CommandEmpty>
-                    {groups.map((group) => (
+                    {NAV_GROUPS.map((group) => (
                         <CommandGroup key={group} heading={group}>
-                            {navItems
-                                .filter((item) => item.group === group)
-                                .map((item) => (
-                                    <CommandItem key={item.href} value={item.title} onSelect={() => go(item.href)}>
-                                        <item.icon />
-                                        <span>{item.title}</span>
-                                    </CommandItem>
-                                ))}
+                            {NAV_ITEMS.filter((item) => item.group === group).map((item) => (
+                                <CommandItem key={item.href} value={item.title} onSelect={() => go(item.href)}>
+                                    <item.icon />
+                                    <span>{item.title}</span>
+                                </CommandItem>
+                            ))}
                         </CommandGroup>
                     ))}
                 </CommandList>
