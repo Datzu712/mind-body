@@ -2,8 +2,7 @@ import { Plus, Search, MoreHorizontal, Edit, Power, Trash2 } from 'lucide-react'
 import { useMemo, useState } from 'react';
 import { sileo } from 'sileo';
 
-import { useAuth } from '@/features/auth/hooks/use-auth';
-import { isManagementRole } from '@/features/auth/lib/roles';
+import { useCanManage } from '@/features/auth/hooks/use-can-manage';
 import { ClassFormDialog } from '@/features/reservations/components/class-form-dialog';
 import { ClassStatusBadge } from '@/features/reservations/components/class-status-badge';
 import {
@@ -33,8 +32,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 export function ClassManagementTab() {
     // Crear, editar, cambiar estado y eliminar clases es ADMIN/STAFF en la API;
     // el TRAINER solo consulta el listado.
-    const { user: authUser } = useAuth();
-    const canManage = isManagementRole(authUser?.roles);
+    const canManage = useCanManage();
     const { data: classes = [] } = useGymClasses();
     const createClass = useCreateClass();
     const updateClass = useUpdateClass();

@@ -4,8 +4,7 @@ import { CalendarClock, CircleSlash, Search, Users, XCircle } from 'lucide-react
 import { useEffect, useState } from 'react';
 import { sileo } from 'sileo';
 
-import { useAuth } from '@/features/auth/hooks/use-auth';
-import { isManagementRole } from '@/features/auth/lib/roles';
+import { useCanManage } from '@/features/auth/hooks/use-can-manage';
 import { ClassStatusBadge } from '@/features/reservations/components/class-status-badge';
 import { MoveSessionDialog } from '@/features/reservations/components/move-session-dialog';
 import { ReservationActions } from '@/features/reservations/components/reservation-actions';
@@ -28,8 +27,7 @@ export function SessionDetailSheet({ sessionId, onOpenChange }: SessionDetailShe
     const [cancelOpen, setCancelOpen] = useState(false);
 
     // Mover y cancelar la sesión son ADMIN/STAFF en la API; el TRAINER solo consulta.
-    const { user: authUser } = useAuth();
-    const canManage = isManagementRole(authUser?.roles);
+    const canManage = useCanManage();
 
     // Al abrir otra sesión, la búsqueda anterior no debe arrastrarse.
     useEffect(() => {

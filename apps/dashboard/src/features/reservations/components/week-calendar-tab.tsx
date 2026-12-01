@@ -3,8 +3,7 @@ import { es } from 'date-fns/locale';
 import { CalendarX2, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Fragment, useEffect, useState } from 'react';
 
-import { useAuth } from '@/features/auth/hooks/use-auth';
-import { isManagementRole } from '@/features/auth/lib/roles';
+import { useCanManage } from '@/features/auth/hooks/use-can-manage';
 import { SessionCard } from '@/features/reservations/components/session-card';
 import { SessionDetailSheet } from '@/features/reservations/components/session-detail-sheet';
 import { useGymClasses, useTrainers } from '@/features/reservations/hooks/use-classes';
@@ -20,8 +19,7 @@ export function WeekCalendarTab() {
     // Sin rol de gestión el calendario pide `mine=true` (agenda propia), y el
     // listado de entrenadores (GET /classes/trainer-options, ADMIN/STAFF) no se
     // pide ni se muestra: filtrar por entrenador no aporta nada sobre tu agenda.
-    const { user: authUser } = useAuth();
-    const canManage = isManagementRole(authUser?.roles);
+    const canManage = useCanManage();
     const [weekOffset, setWeekOffset] = useState(0);
     const [classFilter, setClassFilter] = useState('all');
     const [trainerFilter, setTrainerFilter] = useState('all');

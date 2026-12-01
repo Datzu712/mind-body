@@ -3,8 +3,7 @@ import { useTable, type SortingState, type PaginationState } from '@tanstack/rea
 import { SlidersHorizontal, Plus } from 'lucide-react';
 import { useMemo, useState, useCallback } from 'react';
 
-import { useAuth } from '@/features/auth/hooks/use-auth';
-import { isManagementRole } from '@/features/auth/lib/roles';
+import { useCanManage } from '@/features/auth/hooks/use-can-manage';
 import { CreateProfileModal } from '@/features/users/components/create-profile-modal';
 import { CreateUserModal } from '@/features/users/components/create-user-modal';
 import { UsersActiveFilters } from '@/features/users/components/users-active-filters';
@@ -23,8 +22,7 @@ import { Button } from '@/shared/ui/button';
 export function UsersPage() {
     const navigate = useNavigate();
     // Crear usuarios y perfiles es ADMIN/STAFF en la API; el TRAINER solo consulta.
-    const { user: authUser } = useAuth();
-    const canManage = isManagementRole(authUser?.roles);
+    const canManage = useCanManage();
     const [sheetOpen, setSheetOpen] = useState(false);
     const [createModalOpen, setCreateModalOpen] = useState(false);
     const [profileModalUser, setProfileModalUser] = useState<{ user: UserBase; type: ProfileType } | null>(null);

@@ -1,5 +1,6 @@
 import { Archive, MoreHorizontal, Pencil, Trash2, UserPlus } from 'lucide-react';
 
+import { ROUTINE_STATUS_LABELS } from '@/features/routines/lib/status';
 import type { RoutineStatus, RoutineSummary } from '@/features/routines/types';
 import { Badge } from '@/shared/ui/badge';
 import { Button } from '@/shared/ui/button';
@@ -11,14 +12,6 @@ import {
     DropdownMenuTrigger,
 } from '@/shared/ui/dropdown-menu';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/shared/ui/table';
-
-const statusLabels: Record<RoutineStatus, string> = {
-    DRAFT: 'Borrador',
-    ACTIVE: 'Activa',
-    PAUSED: 'Pausada',
-    FINISHED: 'Finalizada',
-    ARCHIVED: 'Archivada',
-};
 
 const statusVariants: Record<RoutineStatus, 'default' | 'secondary' | 'outline'> = {
     DRAFT: 'secondary',
@@ -67,7 +60,9 @@ export function RoutinesTable({ routines, onOpen, onAssign, onArchive, onDelete 
                             </div>
                         </TableCell>
                         <TableCell>
-                            <Badge variant={statusVariants[routine.status]}>{statusLabels[routine.status]}</Badge>
+                            <Badge variant={statusVariants[routine.status]}>
+                                {ROUTINE_STATUS_LABELS[routine.status]}
+                            </Badge>
                         </TableCell>
                         <TableCell className="text-center text-muted-foreground">{routine.exerciseCount}</TableCell>
                         <TableCell className="text-muted-foreground">{routine.createdByName ?? '—'}</TableCell>

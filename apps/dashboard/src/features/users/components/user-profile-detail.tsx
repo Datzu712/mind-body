@@ -2,8 +2,7 @@ import { Mail, Calendar, Cake, Pencil, X } from 'lucide-react';
 import { useState } from 'react';
 import { sileo } from 'sileo';
 
-import { useAuth } from '@/features/auth/hooks/use-auth';
-import { isManagementRole } from '@/features/auth/lib/roles';
+import { useCanManage } from '@/features/auth/hooks/use-can-manage';
 import { MembershipCard } from '@/features/users/components/membership-card';
 import { ProfileGeneralTab } from '@/features/users/components/profile-general-tab';
 import { MemberProgressTab } from '@/features/users/components/progress/member-progress-tab';
@@ -35,8 +34,7 @@ export function UserProfileDetail({ user, profileType, isOwnProfile = false }: U
     const [editing, setEditing] = useState(false);
 
     // Editar el usuario y sus perfiles es ADMIN/STAFF en la API; el TRAINER solo consulta.
-    const { user: authUser } = useAuth();
-    const canManage = isManagementRole(authUser?.roles);
+    const canManage = useCanManage();
 
     const updateUser = useUpdateUser(user.id);
     const updateMember = useUpdateMemberProfile(user.id);

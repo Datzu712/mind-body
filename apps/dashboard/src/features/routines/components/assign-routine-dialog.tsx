@@ -1,9 +1,10 @@
 import { Loader2, Search, UserRound } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { sileo } from 'sileo';
 
 import { useAssignRoutine } from '@/features/routines/hooks/use-routine-assignments';
 import { useUser, useUsers } from '@/features/users/hooks/use-users';
+import { useDebouncedValue } from '@/shared/hooks/use-debounced-value';
 import { getErrorMessage } from '@/shared/lib/errors';
 import { cn, getInitials } from '@/shared/lib/utils';
 import { Avatar, AvatarFallback } from '@/shared/ui/avatar';
@@ -20,13 +21,8 @@ interface AssignRoutineDialogProps {
 
 export function AssignRoutineDialog({ routineId, routineName, open, onOpenChange }: AssignRoutineDialogProps) {
     const [search, setSearch] = useState('');
-    const [debounced, setDebounced] = useState('');
+    const debounced = useDebouncedValue(search, 300);
     const [selectedUserId, setSelectedUserId] = useState<string | null>(null);
-
-    useEffect(() => {
-        const t = setTimeout(() => setDebounced(search), 300);
-        return () => clearTimeout(t);
-    }, [search]);
 
     const { data: page, isLoading } = useUsers({
         profile: 'MEMBER',
