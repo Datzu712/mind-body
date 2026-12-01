@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { sileo } from 'sileo';
 
 import { useCreateProfile } from '@/features/users/hooks/use-user-mutations';
+import { PROFILE_TYPE_LABELS } from '@/features/users/lib/labels';
 import type { ProfileType } from '@/features/users/types';
 import { toIsoDate } from '@/shared/lib/dates';
 import { Button } from '@/shared/ui/button';
@@ -22,12 +23,6 @@ interface CreateProfileModalProps {
     /** Restrict the type selector to these options (e.g. only the profiles the user is missing). */
     availableTypes?: ProfileType[];
 }
-
-const PROFILE_TYPE_LABELS: Record<ProfileType, string> = {
-    MEMBER: 'Miembro',
-    TRAINER: 'Entrenador',
-    STAFF: 'Staff',
-};
 
 export function CreateProfileModal({
     open,

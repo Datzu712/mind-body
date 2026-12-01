@@ -1,20 +1,9 @@
 import { X } from 'lucide-react';
 
 import { DEFAULT_USERS_FILTER_FORM } from '@/features/users/lib/filters';
+import { PROFILE_TYPE_LABELS, RECORD_STATUS_LABELS } from '@/features/users/lib/labels';
 import type { UsersFilterForm } from '@/features/users/types';
 import { Button } from '@/shared/ui/button';
-
-const profileLabels: Record<string, string> = {
-    MEMBER: 'Miembro',
-    TRAINER: 'Entrenador',
-    STAFF: 'Staff',
-};
-
-const statusLabels: Record<string, string> = {
-    ACTIVE: 'Activo',
-    INACTIVE: 'Inactivo',
-    ARCHIVED: 'Archivado',
-};
 
 interface UsersActiveFiltersProps {
     filters: UsersFilterForm;
@@ -27,8 +16,12 @@ export function UsersActiveFilters({ filters, onChange }: UsersActiveFiltersProp
     if (filters.email) chips.push({ key: 'email', label: `Email: ${filters.email}` });
     if (filters.phone) chips.push({ key: 'phone', label: `Teléfono: ${filters.phone}` });
     if (filters.dni) chips.push({ key: 'dni', label: `Cédula: ${filters.dni}` });
-    if (filters.profile !== 'ALL') chips.push({ key: 'profile', label: `Perfil: ${profileLabels[filters.profile]}` });
-    if (filters.status !== 'ALL') chips.push({ key: 'status', label: `Estado: ${statusLabels[filters.status]}` });
+    if (filters.profile !== 'ALL') {
+        chips.push({ key: 'profile', label: `Perfil: ${PROFILE_TYPE_LABELS[filters.profile]}` });
+    }
+    if (filters.status !== 'ALL') {
+        chips.push({ key: 'status', label: `Estado: ${RECORD_STATUS_LABELS[filters.status]}` });
+    }
 
     if (chips.length === 0) return null;
 

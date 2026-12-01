@@ -14,12 +14,11 @@ import { createUsersColumns } from '@/features/users/components/users-table-colu
 import { usersTableFeatures } from '@/features/users/components/users-table-features';
 import { useUsers } from '@/features/users/hooks/use-users';
 import { countActiveFilters, DEFAULT_USERS_FILTER_FORM, toApiFilters } from '@/features/users/lib/filters';
+import { PROFILE_TYPES } from '@/features/users/lib/labels';
 import type { UserBase, ProfileType, UsersFilterForm, UsersFilters } from '@/features/users/types';
 import { DashboardHeader } from '@/shared/components/dashboard-header/dashboard-header';
 import { PageHeader } from '@/shared/components/page-header';
 import { Button } from '@/shared/ui/button';
-
-const ALL_PROFILE_TYPES: ProfileType[] = ['MEMBER', 'TRAINER', 'STAFF'];
 
 export function UsersPage() {
     const navigate = useNavigate();
@@ -154,7 +153,7 @@ export function UsersPage() {
                         userId={profileModalUser.user.id}
                         userName={profileModalUser.user.fullName}
                         suggestedType={profileModalUser.type}
-                        availableTypes={ALL_PROFILE_TYPES.filter((t) => !profileModalUser.user.profiles.includes(t))}
+                        availableTypes={PROFILE_TYPES.filter((t) => !profileModalUser.user.profiles.includes(t))}
                     />
                 )}
             </div>

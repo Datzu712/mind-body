@@ -12,6 +12,7 @@ import {
     useUpdateMemberProfile,
     useUpdateTrainerProfile,
 } from '@/features/users/hooks/use-user-mutations';
+import { PROFILE_TYPE_LABELS, RECORD_STATUS_BADGE_CLASS, RECORD_STATUS_LABELS } from '@/features/users/lib/labels';
 import type { DniType, GeneralFormValues, ProfileType, UserDetail } from '@/features/users/types';
 import { hasChanges, formatDate, getInitials } from '@/shared/lib/utils';
 import { Avatar, AvatarFallback } from '@/shared/ui/avatar';
@@ -26,18 +27,6 @@ interface UserProfileDetailProps {
     profileType: ProfileType;
     isOwnProfile?: boolean;
 }
-
-const statusLabels: Record<string, string> = {
-    ACTIVE: 'Activo',
-    INACTIVE: 'Inactivo',
-    ARCHIVED: 'Archivado',
-};
-
-const statusColors: Record<string, string> = {
-    ACTIVE: 'border-success/30 bg-success/20 text-success',
-    INACTIVE: 'border-border bg-muted/50 text-muted-foreground',
-    ARCHIVED: 'border-warning/30 bg-warning/20 text-warning',
-};
 
 // Entering-tab fade (Radix unmounts the leaving tab, so only the entry is animated).
 const tabContentAnim = 'animate-in fade-in-0 duration-300 ease-out';
@@ -130,10 +119,10 @@ export function UserProfileDetail({ user, profileType, isOwnProfile = false }: U
                             </Avatar>
                             <div className="flex flex-col gap-0.5">
                                 <p className="text-lg font-semibold text-foreground">{user.fullName}</p>
-                                <p className="text-xs text-muted-foreground">{profileTypeLabels[profileType]}</p>
+                                <p className="text-xs text-muted-foreground">{PROFILE_TYPE_LABELS[profileType]}</p>
                             </div>
-                            <Badge variant="outline" className={statusColors[user.status]}>
-                                {statusLabels[user.status]}
+                            <Badge variant="outline" className={RECORD_STATUS_BADGE_CLASS[user.status]}>
+                                {RECORD_STATUS_LABELS[user.status]}
                             </Badge>
                         </div>
 
@@ -223,9 +212,3 @@ export function UserProfileDetail({ user, profileType, isOwnProfile = false }: U
         </Tabs>
     );
 }
-
-const profileTypeLabels: Record<ProfileType, string> = {
-    MEMBER: 'Miembro',
-    TRAINER: 'Entrenador',
-    STAFF: 'Staff',
-};

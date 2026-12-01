@@ -2,6 +2,12 @@ import type { ColumnDef } from '@tanstack/react-table';
 import { MoreHorizontal, AlertTriangle, Eye, UserPlus } from 'lucide-react';
 
 import type { UsersTableFeatures } from '@/features/users/components/users-table-features';
+import {
+    PROFILE_TYPES,
+    PROFILE_TYPE_LABELS,
+    RECORD_STATUS_BADGE_CLASS,
+    RECORD_STATUS_LABELS,
+} from '@/features/users/lib/labels';
 import { hasMismatch } from '@/features/users/lib/mismatch';
 import type { UserBase, ProfileType, KCRole } from '@/features/users/types';
 import { formatDate, getInitials } from '@/shared/lib/utils';
@@ -33,30 +39,10 @@ const roleColors: Record<KCRole, string> = {
     STAFF: 'bg-chart-4/20 text-[#db9340] border-chart-4/30',
 };
 
-const profileLabels: Record<ProfileType, string> = {
-    MEMBER: 'Miembro',
-    TRAINER: 'Entrenador',
-    STAFF: 'Staff',
-};
-
-const ALL_PROFILE_TYPES: ProfileType[] = ['MEMBER', 'TRAINER', 'STAFF'];
-
 const profileRoutePrefix: Record<ProfileType, string> = {
     MEMBER: '/dashboard/users/members',
     TRAINER: '/dashboard/users/trainers',
     STAFF: '/dashboard/users/staff',
-};
-
-const statusLabels: Record<string, string> = {
-    ACTIVE: 'Activo',
-    INACTIVE: 'Inactivo',
-    ARCHIVED: 'Archivado',
-};
-
-const statusColors: Record<string, string> = {
-    ACTIVE: 'bg-success/20 text-success border-success/30',
-    INACTIVE: 'bg-muted/50 text-muted-foreground border-border',
-    ARCHIVED: 'bg-warning/20 text-warning border-warning/30',
 };
 
 /** Domain-profile badges with a warning icon when a KC role lacks its profile. */
@@ -67,7 +53,7 @@ function ProfilesCell({ user }: { user: UserBase }) {
             {user.profiles.length > 0 ? (
                 user.profiles.map((profile) => (
                     <Badge key={profile} variant="outline" className="text-xs border-border">
-                        {profileLabels[profile]}
+                        {PROFILE_TYPE_LABELS[profile]}
                     </Badge>
                 ))
             ) : (
@@ -105,7 +91,7 @@ function UserRowActions({
     canCreateProfile: boolean;
 }) {
     // Crear perfiles es ADMIN/STAFF en la API: sin ese rol no se ofrece la acción.
-    const missing = canCreateProfile ? ALL_PROFILE_TYPES.filter((t) => !user.profiles.includes(t)) : [];
+    const missing = canCreateProfile ? PROFILE_TYPES.filter((t) => !user.profiles.includes(t)) : [];
     return (
         <div className="flex justify-end">
             <DropdownMenu>
@@ -123,7 +109,7 @@ function UserRowActions({
                             onClick={() => onNavigate(`${profileRoutePrefix[profile]}/${user.id}`)}
                         >
                             <Eye className="mr-2 h-4 w-4" />
-                            Ver {profileLabels[profile].toLowerCase()}
+                            Ver {PROFILE_TYPE_LABELS[profile].toLowerCase()}
                         </DropdownMenuItem>
                     ))}
                     {user.profiles.length > 0 && missing.length > 0 && <DropdownMenuSeparator className="bg-border" />}
@@ -191,8 +177,8 @@ export function createUsersColumns(
             accessorKey: 'status',
             header: 'Estado',
             cell: ({ row }) => (
-                <Badge variant="outline" className={`text-xs ${statusColors[row.original.status]}`}>
-                    {statusLabels[row.original.status]}
+                <Badge variant="outline" className={`text-xs ${RECORD_STATUS_BADGE_CLASS[row.original.status]}`}>
+                    {RECORD_STATUS_LABELS[row.original.status]}
                 </Badge>
             ),
         },
