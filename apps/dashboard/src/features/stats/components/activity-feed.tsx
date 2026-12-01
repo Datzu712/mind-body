@@ -1,10 +1,10 @@
 import { Activity, CalendarCheck, CalendarX, Clock, UserCheck, UserX } from 'lucide-react';
 
+import { useRecentReservations } from '@/features/stats/hooks/use-stats';
+import type { ReservationStatus } from '@/features/stats/types';
 import { cn } from '@/shared/lib/utils';
 import { Card, CardContent, CardHeader, CardTitle } from '@/shared/ui/card';
 import { ScrollArea } from '@/shared/ui/scroll-area';
-import { useRecentReservations } from '@/src/features/dashboard/stats/hooks';
-import type { ReservationStatus } from '@/src/features/dashboard/stats/types';
 
 interface StatusMeta {
     icon: typeof Activity;
