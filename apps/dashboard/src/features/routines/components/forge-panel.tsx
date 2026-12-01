@@ -11,13 +11,13 @@ import {
 } from 'lucide-react';
 import { Fragment, useEffect, useRef, useState } from 'react';
 
+import { ForgeMarkdown } from '@/features/routines/components/forge-markdown';
+import { ForgeOrb } from '@/features/routines/components/forge-orb';
+import { useForgeActivity } from '@/features/routines/hooks/use-forge-activity';
+import type { ForgeChat } from '@/features/routines/hooks/use-forge-chat';
 import { cn } from '@/shared/lib/utils';
 import { Button } from '@/shared/ui/button';
 import { Textarea } from '@/shared/ui/textarea';
-import { ForgeMarkdown } from '@/src/features/dashboard/routines/components/forge-markdown';
-import { ForgeOrb } from '@/src/features/dashboard/routines/components/forge-orb';
-import { useForgeActivity } from '@/src/features/dashboard/routines/use-forge-activity';
-import type { ForgeChat } from '@/src/features/dashboard/routines/use-forge-chat';
 
 const SUGGESTIONS = [
     'Rutina de espalda y bíceps · hipertrofia · intermedio',

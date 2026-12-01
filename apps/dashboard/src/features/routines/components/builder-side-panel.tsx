@@ -1,9 +1,9 @@
 import { BookOpen, ChevronsRight, Sparkles } from 'lucide-react';
 import type { ReactNode } from 'react';
 
+import { ForgePanel } from '@/features/routines/components/forge-panel';
+import type { ForgeChat } from '@/features/routines/hooks/use-forge-chat';
 import { Button } from '@/shared/ui/button';
-import { ForgePanel } from '@/src/features/dashboard/routines/components/forge-panel';
-import type { ForgeChat } from '@/src/features/dashboard/routines/use-forge-chat';
 
 export type BuilderPanelTab = 'forge' | 'library';
 

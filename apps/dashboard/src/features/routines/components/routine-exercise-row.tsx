@@ -3,10 +3,10 @@ import { useEffect, useRef, useState } from 'react';
 
 import { ExerciseCard } from '@/features/exercises/components/exercise-card';
 import type { ExerciseSlim } from '@/features/exercises/types';
+import type { RoutineExerciseItem } from '@/features/routines/types';
 import { cn } from '@/shared/lib/utils';
 import { Button } from '@/shared/ui/button';
 import { Input } from '@/shared/ui/input';
-import type { RoutineExerciseItem } from '@/src/features/dashboard/routines/types';
 
 interface RoutineExerciseRowProps {
     item: RoutineExerciseItem;

@@ -3,21 +3,21 @@ import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
 import { sileo } from 'sileo';
 
+import { AssignRoutineDialog } from '@/features/routines/components/assign-routine-dialog';
+import { RoutineExerciseRow } from '@/features/routines/components/routine-exercise-row';
+import { useAssignedMembers } from '@/features/routines/hooks/use-routine-assignments';
+import {
+    useRemoveExerciseItem,
+    useReorderExercises,
+    useUpdateExerciseItem,
+} from '@/features/routines/hooks/use-routine-exercises';
+import { useUpdateRoutine } from '@/features/routines/hooks/use-routine-mutations';
+import type { RoutineDetail, RoutineStatus } from '@/features/routines/types';
 import { Badge } from '@/shared/ui/badge';
 import { Button } from '@/shared/ui/button';
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/shared/ui/empty';
 import { Input } from '@/shared/ui/input';
 import { Textarea } from '@/shared/ui/textarea';
-import { AssignRoutineDialog } from '@/src/features/dashboard/routines/components/assign-routine-dialog';
-import { RoutineExerciseRow } from '@/src/features/dashboard/routines/components/routine-exercise-row';
-import {
-    useAssignedMembers,
-    useRemoveExerciseItem,
-    useReorderExercises,
-    useUpdateExerciseItem,
-    useUpdateRoutine,
-} from '@/src/features/dashboard/routines/hooks';
-import type { RoutineDetail, RoutineStatus } from '@/src/features/dashboard/routines/types';
 
 const statusLabels: Record<RoutineStatus, string> = {
     DRAFT: 'Borrador',

@@ -1,38 +1,11 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-import { API_BASE, apiFetch } from '@/shared/api/http-client';
-import { isForgeActivityKind, type ForgeActivityKind } from '@/src/features/dashboard/routines/forge-activity';
-import { routineKeys } from '@/src/features/dashboard/routines/hooks';
-
-/** TEMPORAL (métricas de prueba): detalle del turno que reporta el backend. */
-export interface ForgeTurnMeta {
-    inputTokens: number;
-    outputTokens: number;
-    cachedInputTokens: number;
-    reasoningTokens: number;
-    steps: number;
-    toolCalls: number;
-    durationMs: number;
-    finishReason: string | null;
-    modelId: string;
-}
-
-export interface ForgeMessage {
-    role: 'user' | 'assistant';
-    content: string;
-    /** Presente solo en respuestas de turnos vivos de esta sesión. */
-    meta?: ForgeTurnMeta;
-}
-
-/** TEMPORAL (métricas de prueba): acumulado de tokens de la sesión de UI. */
-export interface ForgeSessionUsage {
-    inputTokens: number;
-    outputTokens: number;
-    cachedInputTokens: number;
-    turns: number;
-    modelId: string | null;
-}
+import { clearForgeHistory, fetchForgeHistory } from '@/features/routines/api/forge';
+import { routineKeys } from '@/features/routines/hooks/query-keys';
+import { isForgeActivityKind, type ForgeActivityKind } from '@/features/routines/lib/forge-activity';
+import type { ForgeMessage, ForgeSessionUsage, ForgeTurnMeta } from '@/features/routines/types';
+import { API_BASE } from '@/shared/api/http-client';
 
 export interface ForgeChat {
     messages: ForgeMessage[];
@@ -69,8 +42,8 @@ export function useForgeChat(routineId: string): ForgeChat {
     // Hidratación: la memoria real vive en el backend (Redis); al montar se
     // trae la conversación para que lo visible = lo que Forge recuerda.
     const { data: savedHistory, isPending: isLoadingHistory } = useQuery({
-        queryKey: ['routines', 'forge-history', routineId],
-        queryFn: async () => apiFetch<ForgeMessage[]>(`/api/v1/routines/${routineId}/forge/history`),
+        queryKey: routineKeys.forgeHistory(routineId),
+        queryFn: async () => fetchForgeHistory(routineId),
         staleTime: Infinity,
         retry: false,
     });
@@ -84,7 +57,7 @@ export function useForgeChat(routineId: string): ForgeChat {
 
     const reset = useCallback(() => {
         setMessages([]);
-        void apiFetch(`/api/v1/routines/${routineId}/forge/history`, { method: 'DELETE' }).catch(() => undefined);
+        void clearForgeHistory(routineId).catch(() => undefined);
     }, [routineId]);
 
     const appendToAssistant = useCallback((chunk: string) => {
