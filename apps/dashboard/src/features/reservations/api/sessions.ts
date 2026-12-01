@@ -1,13 +1,78 @@
-import {
-    ApiSession,
-    ApiRosterEntry,
+import type {
     ApiMutationImpact,
-    toSession,
-    toReservation,
-    ifMatch,
-} from '@/features/reservations/api/wire';
-import type { Reservation, SessionOccupancy } from '@/features/reservations/types';
-import { apiFetch } from '@/shared/api/http-client';
+    Reservation,
+    ReservationStatus,
+    SessionOccupancy,
+} from '@/features/reservations/types';
+import { apiFetch, ifMatch } from '@/shared/api/http-client';
+
+// ── Contrato wire y mapeo al dominio ────────────────────────────────────────
+
+export interface ApiSession {
+    id: string;
+    classId: string;
+    className: string;
+    trainerId: string;
+    trainerName: string;
+    localDate: string;
+    startTime: string;
+    endTime: string;
+    capacity: number;
+    booked: number;
+    availableSpots: number;
+    status: 'SCHEDULED' | 'CANCELLED';
+    version: number;
+}
+
+type ApiReservationStatus = 'CONFIRMED' | 'ATTENDED' | 'NO_SHOW' | 'CANCELLED';
+
+interface ApiReservation {
+    id: string;
+    status: ApiReservationStatus;
+    session: { id: string };
+    createdAt: string;
+}
+
+interface ApiRosterEntry {
+    reservation: ApiReservation;
+    member: { id: string; name: string };
+}
+
+const RESERVATION_STATUS: Record<ApiReservationStatus, ReservationStatus> = {
+    CONFIRMED: 'confirmada',
+    ATTENDED: 'asistio',
+    NO_SHOW: 'falto',
+    CANCELLED: 'cancelada',
+};
+
+export function toSession(api: ApiSession): SessionOccupancy {
+    return {
+        id: api.id,
+        classId: api.classId,
+        className: api.className,
+        trainerId: api.trainerId,
+        trainerName: api.trainerName,
+        date: api.localDate,
+        startTime: api.startTime,
+        endTime: api.endTime,
+        capacity: api.capacity,
+        status: api.status === 'CANCELLED' ? 'cancelada' : 'programada',
+        version: api.version,
+        booked: api.booked,
+        availableSpots: api.availableSpots,
+    };
+}
+
+function toReservation(entry: ApiRosterEntry): Reservation {
+    return {
+        id: entry.reservation.id,
+        sessionId: entry.reservation.session.id,
+        memberId: entry.member.id,
+        memberName: entry.member.name,
+        status: RESERVATION_STATUS[entry.reservation.status],
+        createdAt: entry.reservation.createdAt,
+    };
+}
 
 // ── Sesiones ────────────────────────────────────────────────────────────────
 

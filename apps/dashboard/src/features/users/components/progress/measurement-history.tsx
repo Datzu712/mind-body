@@ -6,12 +6,11 @@ import {
     MEASUREMENT_PERIODS,
     measurementRange,
     deltaTone,
-    fmtLongDate,
-    fmtWeekday,
     type MeasurementPeriodKey,
     type MetricKey,
-} from '@/features/users/components/progress/constants';
+} from '@/features/users/lib/measurement-metrics';
 import type { Measurement } from '@/features/users/types';
+import { fmtLongDate, fmtWeekday } from '@/shared/lib/dates';
 import { cn } from '@/shared/lib/utils';
 import { Badge } from '@/shared/ui/badge';
 import { Button } from '@/shared/ui/button';

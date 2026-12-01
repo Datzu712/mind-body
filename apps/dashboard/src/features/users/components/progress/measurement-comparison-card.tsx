@@ -1,14 +1,9 @@
 import { ArrowDown, ArrowUp, Minus } from 'lucide-react';
 
-import {
-    METRICS,
-    deltaTone,
-    fmtMetric,
-    fmtSignedDelta,
-    fmtLongDate,
-} from '@/features/users/components/progress/constants';
 import { MeasurementHistoryDialog } from '@/features/users/components/progress/measurement-history-dialog';
+import { METRICS, deltaTone, fmtMetric, fmtSignedDelta } from '@/features/users/lib/measurement-metrics';
 import type { MeasurementSummary } from '@/features/users/types';
+import { fmtLongDate } from '@/shared/lib/dates';
 import { cn } from '@/shared/lib/utils';
 import { Card, CardContent, CardHeader, CardTitle } from '@/shared/ui/card';
 

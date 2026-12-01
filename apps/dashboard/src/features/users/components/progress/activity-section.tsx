@@ -1,18 +1,16 @@
 import { useMemo, useState } from 'react';
 import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from 'recharts';
 
+import { useMemberActivity } from '@/features/users/hooks/use-member-progress';
 import {
     ACTIVITY_METRICS,
     ACTIVITY_PERIODS,
     activityRange,
-    fmtWeekday,
-    fmtShortDate,
-    fmtMonth,
     type ActivityMetricKey,
     type ActivityPeriodKey,
-} from '@/features/users/components/progress/constants';
-import { useMemberActivity } from '@/features/users/hooks/use-member-progress';
+} from '@/features/users/lib/activity-metrics';
 import type { DailyActivity } from '@/features/users/types';
+import { fmtWeekday, fmtShortDate, fmtMonth } from '@/shared/lib/dates';
 import { cn } from '@/shared/lib/utils';
 import { Button } from '@/shared/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/shared/ui/card';

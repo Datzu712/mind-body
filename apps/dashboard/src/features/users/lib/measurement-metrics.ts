@@ -1,9 +1,7 @@
-import { format, subMonths, startOfMonth, startOfWeek, subDays } from 'date-fns';
-import { es } from 'date-fns/locale';
+import { startOfMonth, subMonths } from 'date-fns';
 
-import { parseLocalDate, toIsoDate } from '@/shared/lib/dates';
+import { toIsoDate } from '@/shared/lib/dates';
 
-/** Parse 'YYYY-MM-DD' as local midnight (not UTC). */
 export const METRICS = [
     { key: 'weightKg', label: 'Peso', unit: 'kg' },
     { key: 'heightCm', label: 'Altura', unit: 'cm' },
@@ -49,35 +47,3 @@ export function fmtSignedDelta(value: number | null, unit: string): string {
     const sign = value > 0 ? '+' : '';
     return `${sign}${value.toLocaleString('es-CR', { maximumFractionDigits: 1 })} ${unit}`;
 }
-
-export const ACTIVITY_METRICS = [
-    { key: 'steps', label: 'Pasos' },
-    { key: 'caloriesTotal', label: 'Calorías' },
-    { key: 'activeMinutes', label: 'Min. activos' },
-    { key: 'exerciseCount', label: 'Ejercicios' },
-] as const;
-
-export type ActivityMetricKey = (typeof ACTIVITY_METRICS)[number]['key'];
-
-export const ACTIVITY_PERIODS = [
-    { key: 'week', label: 'Semana', days: 7 },
-    { key: 'month', label: 'Mes', days: 30 },
-    { key: '3months', label: '3 meses', days: 90 },
-] as const;
-
-export type ActivityPeriodKey = (typeof ACTIVITY_PERIODS)[number]['key'];
-
-export function activityRange(periodKey: ActivityPeriodKey): { from: string; to: string } {
-    const today = new Date();
-    const to = toIsoDate(today);
-    if (periodKey === 'week') {
-        return { from: toIsoDate(startOfWeek(today, { weekStartsOn: 1 })), to };
-    }
-    const { days } = ACTIVITY_PERIODS.find((p) => p.key === periodKey)!;
-    return { from: toIsoDate(subDays(today, days - 1)), to };
-}
-
-export const fmtLongDate = (iso: string) => format(parseLocalDate(iso), "d 'de' MMM yyyy", { locale: es });
-export const fmtShortDate = (iso: string) => format(parseLocalDate(iso), 'd MMM', { locale: es });
-export const fmtMonth = (iso: string) => format(parseLocalDate(iso), 'MMM', { locale: es });
-export const fmtWeekday = (iso: string) => format(parseLocalDate(iso), 'EEE', { locale: es });

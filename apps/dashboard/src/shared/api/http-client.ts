@@ -59,3 +59,6 @@ export class ApiError extends Error {
         this.name = 'ApiError';
     }
 }
+
+/** Optimistic-concurrency header for writes guarded by a version. */
+export const ifMatch = (version: number): HeadersInit => ({ 'If-Match': `"${version}"` });
