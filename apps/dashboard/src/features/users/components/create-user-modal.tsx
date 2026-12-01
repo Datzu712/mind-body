@@ -4,6 +4,7 @@ import { sileo } from 'sileo';
 
 import { useTseLookup } from '@/features/users/hooks/use-tse-lookup';
 import { useCreateUser } from '@/features/users/hooks/use-user-mutations';
+import { DNI_TYPE_LABELS, formatCedula } from '@/features/users/lib/cedula';
 import type { DniType, ProfileType, TsePersonData } from '@/features/users/types';
 import { toIsoDate } from '@/shared/lib/dates';
 import { cn, formatDate, getInitials } from '@/shared/lib/utils';
@@ -121,12 +122,7 @@ export function CreateUserModal({ open, onOpenChange }: CreateUserModalProps) {
     };
 
     const handleDniChange = (raw: string) => {
-        if (dniType === 'CEDULA_NACIONAL') {
-            const digits = raw.replace(/\D/g, '').slice(0, 9);
-            setDni([digits.slice(0, 1), digits.slice(1, 5), digits.slice(5, 9)].filter(Boolean).join('-'));
-        } else {
-            setDni(raw);
-        }
+        setDni(dniType === 'CEDULA_NACIONAL' ? formatCedula(raw) : raw);
         resetUserDataStep();
     };
 
@@ -203,12 +199,6 @@ export function CreateUserModal({ open, onOpenChange }: CreateUserModalProps) {
                 },
             },
         );
-    };
-
-    const dniTypeLabels: Record<DniType, string> = {
-        CEDULA_NACIONAL: 'Cedula Nacional',
-        DIMEX: 'DIMEX',
-        PASAPORTE: 'Pasaporte',
     };
 
     return (
@@ -307,7 +297,7 @@ export function CreateUserModal({ open, onOpenChange }: CreateUserModalProps) {
                                     <div className="flex items-center gap-2 min-w-0">
                                         <IdCard className="h-4 w-4 shrink-0 text-muted-foreground" />
                                         <div className="min-w-0">
-                                            <p className="text-xs text-muted-foreground">{dniTypeLabels[dniType]}</p>
+                                            <p className="text-xs text-muted-foreground">{DNI_TYPE_LABELS[dniType]}</p>
                                             <p className="truncate font-medium text-foreground">{dni}</p>
                                         </div>
                                     </div>

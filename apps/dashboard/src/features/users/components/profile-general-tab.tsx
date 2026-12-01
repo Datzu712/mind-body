@@ -4,6 +4,7 @@ import { sileo } from 'sileo';
 
 import { ProfileField } from '@/features/users/components/profile-field';
 import { useTseLookup } from '@/features/users/hooks/use-tse-lookup';
+import { CEDULA_REGEX, DNI_TYPE_LABELS, formatCedula } from '@/features/users/lib/cedula';
 import type { DniType, GeneralFormValues, ProfileType, UserDetail } from '@/features/users/types';
 import { ApiError } from '@/shared/api/http-client';
 import { useDebouncedValue } from '@/shared/hooks/use-debounced-value';
@@ -16,25 +17,7 @@ import { Input } from '@/shared/ui/input';
 import { Label } from '@/shared/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/shared/ui/select';
 
-const DNI_TYPE_LABELS: Record<DniType, string> = {
-    CEDULA_NACIONAL: 'Cédula Nacional',
-    DIMEX: 'DIMEX',
-    PASAPORTE: 'Pasaporte',
-};
-
 const LOOKUP_DEBOUNCE_MS = 600;
-
-/**
- * Costa Rica national ID (cédula física): 9 digits with a non-zero leading
- * province/category digit (1-7 province, 8 naturalized, 9 special).
- */
-const CEDULA_REGEX = /^[1-9]\d{8}$/;
-
-/** Format raw cédula digits into the canonical `0-0000-0000` display form. */
-function formatCedula(raw: string): string {
-    const digits = raw.replace(/\D/g, '').slice(0, 9);
-    return [digits.slice(0, 1), digits.slice(1, 5), digits.slice(5, 9)].filter(Boolean).join('-');
-}
 
 function dniForDisplay(dni: string | null, dniType: DniType | null): string {
     if (!dni) return '';
