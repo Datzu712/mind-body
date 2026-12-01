@@ -2,13 +2,13 @@ import { Loader2, Search, UserRound } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { sileo } from 'sileo';
 
+import { useUser, useUsers } from '@/features/users/hooks/use-users';
 import { cn } from '@/shared/lib/utils';
 import { Avatar, AvatarFallback } from '@/shared/ui/avatar';
 import { Button } from '@/shared/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/shared/ui/dialog';
 import { Input } from '@/shared/ui/input';
 import { useAssignRoutine } from '@/src/features/dashboard/routines/hooks';
-import { useUser, useUsers } from '@/src/features/dashboard/users/hooks';
 
 function initials(name: string): string {
     return name
