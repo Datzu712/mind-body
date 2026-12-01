@@ -5,10 +5,10 @@ import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 
-import { queryClient } from '@/routes/__root';
+import { queryClient } from '@/app/query-client';
 import { routeTree } from '@/routeTree.gen';
 
-import '@/globals.css';
+import '@/app/globals.css';
 
 const router = createRouter({
     routeTree,

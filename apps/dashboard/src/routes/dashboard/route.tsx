@@ -1,10 +1,9 @@
-import { createFileRoute, Outlet, redirect, useRouterState } from '@tanstack/react-router';
+import { createFileRoute, redirect } from '@tanstack/react-router';
 
+import { DashboardLayout } from '@/app/layouts/dashboard/dashboard-layout';
 import type { AuthUser } from '@/hooks/use-auth';
 import { AUTH_QUERY_KEY } from '@/hooks/use-auth';
 import { apiFetch, ApiError, getLoginUrl } from '@/shared/api/http-client';
-import { SidebarProvider, SidebarInset } from '@/shared/ui/sidebar';
-import { AppSidebar } from '@/src/features/dashboard/components/app-sidebar';
 
 export const Route = createFileRoute('/dashboard')({
     beforeLoad: async ({ context, location }) => {
@@ -36,20 +35,3 @@ export const Route = createFileRoute('/dashboard')({
     },
     component: DashboardLayout,
 });
-
-function DashboardLayout() {
-    // Re-key the content wrapper on each route change so the incoming page fades in.
-    // The sidebar lives outside the wrapper, so it stays put across navigations.
-    const pathname = useRouterState({ select: (s) => s.location.pathname });
-
-    return (
-        <SidebarProvider>
-            <AppSidebar />
-            <SidebarInset className="flex flex-col min-h-screen">
-                <div key={pathname} className="flex min-h-0 flex-1 flex-col duration-300 ease-out animate-in fade-in-0">
-                    <Outlet />
-                </div>
-            </SidebarInset>
-        </SidebarProvider>
-    );
-}
