@@ -1,11 +1,11 @@
 import { ArrowDown, ArrowUp, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 
+import { ExerciseCard } from '@/features/exercises/components/exercise-card';
+import type { ExerciseSlim } from '@/features/exercises/types';
 import { cn } from '@/shared/lib/utils';
 import { Button } from '@/shared/ui/button';
 import { Input } from '@/shared/ui/input';
-import { ExerciseCard } from '@/src/features/dashboard/exercises/components/exercise-card';
-import type { ExerciseSlim } from '@/src/features/dashboard/exercises/types';
 import type { RoutineExerciseItem } from '@/src/features/dashboard/routines/types';
 
 interface RoutineExerciseRowProps {

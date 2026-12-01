@@ -1,10 +1,10 @@
 import { Dumbbell } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 
+import { bodyPartLabel, equipmentLabel } from '@/features/exercises/lib/exercise-labels';
+import type { ExerciseSlim } from '@/features/exercises/types';
 import { cn } from '@/shared/lib/utils';
 import { Badge } from '@/shared/ui/badge';
-import { bodyPartLabel, equipmentLabel } from '@/src/features/dashboard/exercises/exercise-labels';
-import type { ExerciseSlim } from '@/src/features/dashboard/exercises/types';
 
 interface ExerciseCardProps {
     exercise: ExerciseSlim;

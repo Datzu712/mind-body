@@ -1,9 +1,9 @@
 import { useState } from 'react';
 
+import { ExerciseDetailSheet } from '@/features/exercises/components/exercise-detail-sheet';
+import { ExerciseLibrary } from '@/features/exercises/components/exercise-library';
 import { DashboardHeader } from '@/shared/components/dashboard-header/dashboard-header';
 import { PageHeader } from '@/shared/components/page-header';
-import { ExerciseDetailSheet } from '@/src/features/dashboard/exercises/components/exercise-detail-sheet';
-import { ExerciseLibrary } from '@/src/features/dashboard/exercises/components/exercise-library';
 
 export function ExercisesPage() {
     const [selectedId, setSelectedId] = useState<string | null>(null);

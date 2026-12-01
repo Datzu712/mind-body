@@ -1,16 +1,16 @@
 import { ChevronLeft, ChevronRight, Dumbbell, FilterX, Search, SearchX, X } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 
+import { ExerciseCard } from '@/features/exercises/components/exercise-card';
+import { useExerciseFacets, useExercises } from '@/features/exercises/hooks/use-exercises';
+import { bodyPartLabel, equipmentLabel } from '@/features/exercises/lib/exercise-labels';
+import type { ExerciseSlim } from '@/features/exercises/types';
 import { useDebouncedValue } from '@/shared/hooks/use-debounced-value';
 import { cn } from '@/shared/lib/utils';
 import { Button } from '@/shared/ui/button';
 import { Input } from '@/shared/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/shared/ui/select';
 import { Skeleton } from '@/shared/ui/skeleton';
-import { ExerciseCard } from '@/src/features/dashboard/exercises/components/exercise-card';
-import { bodyPartLabel, equipmentLabel } from '@/src/features/dashboard/exercises/exercise-labels';
-import { useExerciseFacets, useExercises } from '@/src/features/dashboard/exercises/hooks';
-import type { ExerciseSlim } from '@/src/features/dashboard/exercises/types';
 
 const PAGE_SIZE = 24;
 /** Sentinel para los Select: Radix no permite SelectItem con value "". */
