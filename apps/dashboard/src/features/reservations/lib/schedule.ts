@@ -18,11 +18,9 @@ const DAY_ABBREV: Record<WeekDay, string> = {
     Domingo: 'Dom',
 };
 
-/** La semana "actual" es la semana real en curso (lunes como inicio). */
-const CURRENT_WEEK_START = startOfWeek(new Date(), { weekStartsOn: 1 });
-
+/** Inicio (lunes) de la semana a `offset` semanas de la actual, calculada al momento de llamar. */
 export function weekStartForOffset(offset: number): Date {
-    return addWeeks(CURRENT_WEEK_START, offset);
+    return addWeeks(startOfWeek(new Date(), { weekStartsOn: 1 }), offset);
 }
 
 export function formatWeekLabel(weekStart: Date): string {
