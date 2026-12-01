@@ -83,8 +83,6 @@ export interface StaffProfile {
     status: RecordStatus;
 }
 
-export type ProfileData = MemberProfile | TrainerProfile | StaffProfile;
-
 // --- Member progress (measurements + activity) -----------------------------
 // Mirrors the mobile API shapes (apps/mobile/lib/api/types/). Numeric columns
 // come back from the backend as strings (drizzle numeric); parse with Number()
@@ -190,10 +188,6 @@ export interface UpdateMemberProfileInput {
 export interface UpdateTrainerProfileInput {
     specialty?: string;
     biography?: string;
-}
-
-export interface UpdateStaffProfileInput {
-    hiredAt?: string;
 }
 
 export interface TsePersonData {

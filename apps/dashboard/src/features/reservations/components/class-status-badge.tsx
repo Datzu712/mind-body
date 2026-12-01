@@ -5,7 +5,7 @@ import { cn } from '@/shared/lib/utils';
 import { Badge } from '@/shared/ui/badge';
 
 /** Union of the reservation states and the class-management states. */
-export type ClassBadgeStatus = ReservationStatus | ClassStatus;
+type ClassBadgeStatus = ReservationStatus | ClassStatus;
 
 const config: Record<ClassBadgeStatus, { label: string; icon: LucideIcon; className: string }> = {
     // Reservation states

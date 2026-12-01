@@ -10,11 +10,11 @@ export const IDLE_ORB_STATE: OrbState = 'listening';
  *  la fase visible aguanta al menos esto antes de ceder. */
 export const PHASE_MIN_HOLD_MS = 1500;
 /** Cadencia de rotación de frases dentro de una fase larga. */
-export const MESSAGE_ROTATE_MS = 4000;
+const MESSAGE_ROTATE_MS = 4000;
 
 /** La PRIMERA frase de cada pool es la literal (dice qué pasa de verdad);
  *  el resto es relleno con sabor a fragua. Round-robin nunca repite consecutivas. */
-export const FORGE_PHASES: Record<ForgeActivityKind, { orb: OrbState; messages: string[] }> = {
+const FORGE_PHASES: Record<ForgeActivityKind, { orb: OrbState; messages: string[] }> = {
     thinking: {
         orb: 'solving',
         messages: ['Pensando…', 'Martillando ideas…', 'Sopesando opciones…', 'Midiendo el hierro…'],
