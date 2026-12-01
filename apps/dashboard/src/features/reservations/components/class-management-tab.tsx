@@ -4,6 +4,17 @@ import { sileo } from 'sileo';
 
 import { useAuth } from '@/features/auth/hooks/use-auth';
 import { isManagementRole } from '@/features/auth/lib/roles';
+import { ClassFormDialog } from '@/features/reservations/components/class-form-dialog';
+import { ClassStatusBadge } from '@/features/reservations/components/class-status-badge';
+import {
+    useCreateClass,
+    useDeleteClass,
+    useGymClasses,
+    useSetClassStatus,
+    useUpdateClass,
+} from '@/features/reservations/hooks/use-classes';
+import { formatScheduleLabel } from '@/features/reservations/lib/schedule';
+import type { ClassFormData, ClassStatus, GymClass } from '@/features/reservations/types';
 import { ConfirmDialog } from '@/shared/components/confirm-dialog';
 import { Button } from '@/shared/ui/button';
 import { Card, CardContent } from '@/shared/ui/card';
@@ -17,17 +28,6 @@ import {
 import { Input } from '@/shared/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/shared/ui/select';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/shared/ui/table';
-import { ClassFormDialog } from '@/src/features/dashboard/reservations/components/ClassFormDialog';
-import { ClassStatusBadge } from '@/src/features/dashboard/reservations/components/ClassStatusBadge';
-import {
-    useCreateClass,
-    useDeleteClass,
-    useGymClasses,
-    useSetClassStatus,
-    useUpdateClass,
-} from '@/src/features/dashboard/reservations/hooks';
-import type { ClassFormData, ClassStatus, GymClass } from '@/src/features/dashboard/reservations/types';
-import { formatScheduleLabel } from '@/src/features/dashboard/reservations/utils';
 
 export function ClassManagementTab() {
     // Crear, editar, cambiar estado y eliminar clases es ADMIN/STAFF en la API;

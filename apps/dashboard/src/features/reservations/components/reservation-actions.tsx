@@ -4,6 +4,10 @@ import { sileo } from 'sileo';
 
 import { useAuth } from '@/features/auth/hooks/use-auth';
 import { isManagementRole } from '@/features/auth/lib/roles';
+import { RescheduleDialog } from '@/features/reservations/components/reschedule-dialog';
+import { useCancelReservation, useMarkAttendance } from '@/features/reservations/hooks/use-reservations';
+import { isLateCancellation, isPastSession } from '@/features/reservations/lib/schedule';
+import type { ClassSession, Reservation } from '@/features/reservations/types';
 import { ConfirmDialog } from '@/shared/components/confirm-dialog';
 import { Button } from '@/shared/ui/button';
 import {
@@ -13,10 +17,6 @@ import {
     DropdownMenuSeparator,
     DropdownMenuTrigger,
 } from '@/shared/ui/dropdown-menu';
-import { RescheduleDialog } from '@/src/features/dashboard/reservations/components/RescheduleDialog';
-import { useCancelReservation, useMarkAttendance } from '@/src/features/dashboard/reservations/hooks';
-import type { ClassSession, Reservation } from '@/src/features/dashboard/reservations/types';
-import { isLateCancellation, isPastSession } from '@/src/features/dashboard/reservations/utils';
 
 interface ReservationActionsProps {
     reservation: Reservation;

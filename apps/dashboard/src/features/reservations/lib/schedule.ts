@@ -4,7 +4,7 @@
 import { addDays, addWeeks, format, startOfWeek } from 'date-fns';
 import { es } from 'date-fns/locale';
 
-import type { ClassSession, GymClass, WeekDay } from '@/src/features/dashboard/reservations/types';
+import type { ClassSession, GymClass, WeekDay } from '@/features/reservations/types';
 
 export const WEEK_DAYS: WeekDay[] = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
 

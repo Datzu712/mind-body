@@ -5,14 +5,15 @@ import { Fragment, useEffect, useState } from 'react';
 
 import { useAuth } from '@/features/auth/hooks/use-auth';
 import { isManagementRole } from '@/features/auth/lib/roles';
+import { SessionCard } from '@/features/reservations/components/session-card';
+import { SessionDetailSheet } from '@/features/reservations/components/session-detail-sheet';
+import { useGymClasses, useTrainers } from '@/features/reservations/hooks/use-classes';
+import { useWeekSessions } from '@/features/reservations/hooks/use-sessions';
+import { formatTime12h, formatWeekLabel, weekStartForOffset } from '@/features/reservations/lib/schedule';
 import { cn } from '@/shared/lib/utils';
 import { Button } from '@/shared/ui/button';
 import { Card, CardContent } from '@/shared/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/shared/ui/select';
-import { SessionCard } from '@/src/features/dashboard/reservations/components/SessionCard';
-import { SessionDetailSheet } from '@/src/features/dashboard/reservations/components/SessionDetailSheet';
-import { useGymClasses, useTrainers, useWeekSessions } from '@/src/features/dashboard/reservations/hooks';
-import { formatTime12h, formatWeekLabel, weekStartForOffset } from '@/src/features/dashboard/reservations/utils';
 
 export function WeekCalendarTab() {
     // Sin rol de gestión el calendario pide `mine=true` (agenda propia), y el

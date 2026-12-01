@@ -1,8 +1,8 @@
 import { CheckCircle2, XCircle, CircleSlash, UserCheck, UserX, type LucideIcon } from 'lucide-react';
 
+import type { ClassStatus, ReservationStatus } from '@/features/reservations/types';
 import { cn } from '@/shared/lib/utils';
 import { Badge } from '@/shared/ui/badge';
-import type { ClassStatus, ReservationStatus } from '@/src/features/dashboard/reservations/types';
 
 /** Union of the reservation states and the class-management states. */
 export type ClassBadgeStatus = ReservationStatus | ClassStatus;

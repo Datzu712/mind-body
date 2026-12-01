@@ -3,12 +3,13 @@ import { es } from 'date-fns/locale';
 import { useState } from 'react';
 import { sileo } from 'sileo';
 
+import { useRescheduleReservation } from '@/features/reservations/hooks/use-reservations';
+import { useRescheduleOptions } from '@/features/reservations/hooks/use-sessions';
+import { formatTime12h, sessionStartDate } from '@/features/reservations/lib/schedule';
+import type { Reservation } from '@/features/reservations/types';
 import { Button } from '@/shared/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/shared/ui/dialog';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/shared/ui/select';
-import { useRescheduleOptions, useRescheduleReservation } from '@/src/features/dashboard/reservations/hooks';
-import type { Reservation } from '@/src/features/dashboard/reservations/types';
-import { formatTime12h, sessionStartDate } from '@/src/features/dashboard/reservations/utils';
 
 interface RescheduleDialogProps {
     open: boolean;

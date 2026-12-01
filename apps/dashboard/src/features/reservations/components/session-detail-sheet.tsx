@@ -6,15 +6,16 @@ import { sileo } from 'sileo';
 
 import { useAuth } from '@/features/auth/hooks/use-auth';
 import { isManagementRole } from '@/features/auth/lib/roles';
+import { ClassStatusBadge } from '@/features/reservations/components/class-status-badge';
+import { MoveSessionDialog } from '@/features/reservations/components/move-session-dialog';
+import { ReservationActions } from '@/features/reservations/components/reservation-actions';
+import { useSessionReservations } from '@/features/reservations/hooks/use-reservations';
+import { useCancelSession, useSession } from '@/features/reservations/hooks/use-sessions';
+import { formatTime12h, isPastSession, sessionStartDate } from '@/features/reservations/lib/schedule';
 import { ConfirmDialog } from '@/shared/components/confirm-dialog';
 import { Button } from '@/shared/ui/button';
 import { Input } from '@/shared/ui/input';
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/shared/ui/sheet';
-import { ClassStatusBadge } from '@/src/features/dashboard/reservations/components/ClassStatusBadge';
-import { MoveSessionDialog } from '@/src/features/dashboard/reservations/components/MoveSessionDialog';
-import { ReservationActions } from '@/src/features/dashboard/reservations/components/ReservationActions';
-import { useCancelSession, useSession, useSessionReservations } from '@/src/features/dashboard/reservations/hooks';
-import { formatTime12h, isPastSession, sessionStartDate } from '@/src/features/dashboard/reservations/utils';
 
 interface SessionDetailSheetProps {
     sessionId: string | null;

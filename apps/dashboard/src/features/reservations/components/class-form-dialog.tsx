@@ -2,6 +2,9 @@ import { Loader2 } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { sileo } from 'sileo';
 
+import { useTrainers } from '@/features/reservations/hooks/use-classes';
+import { WEEK_DAYS } from '@/features/reservations/lib/schedule';
+import type { ClassFormData, ClassStatus, GymClass, WeekDay } from '@/features/reservations/types';
 import { cn } from '@/shared/lib/utils';
 import { Button } from '@/shared/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/shared/ui/dialog';
@@ -10,9 +13,6 @@ import { Label } from '@/shared/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/shared/ui/select';
 import { Switch } from '@/shared/ui/switch';
 import { Textarea } from '@/shared/ui/textarea';
-import { useTrainers } from '@/src/features/dashboard/reservations/hooks';
-import type { ClassFormData, ClassStatus, GymClass, WeekDay } from '@/src/features/dashboard/reservations/types';
-import { WEEK_DAYS } from '@/src/features/dashboard/reservations/utils';
 
 interface ClassFormDialogProps {
     open: boolean;
