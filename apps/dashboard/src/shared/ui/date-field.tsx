@@ -2,6 +2,7 @@ import { IconCalendar } from '@tabler/icons-react';
 import { format, isValid, parse } from 'date-fns';
 import * as React from 'react';
 
+import { parseLocalDate } from '@/shared/lib/dates';
 import { cn } from '@/shared/lib/utils';
 import { Button } from '@/shared/ui/button';
 import { Calendar } from '@/shared/ui/calendar';
@@ -14,7 +15,7 @@ const DISPLAY_FORMAT = 'dd/MM/yyyy';
 /** Parse an ISO `yyyy-MM-dd` string to a local Date (avoids UTC off-by-one). */
 function parseIso(iso: string): Date | undefined {
     if (!iso) return undefined;
-    const date = new Date(`${iso}T00:00:00`);
+    const date = parseLocalDate(iso);
     return isValid(date) ? date : undefined;
 }
 

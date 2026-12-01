@@ -4,20 +4,12 @@ import { sileo } from 'sileo';
 
 import { useAssignRoutine } from '@/features/routines/hooks/use-routine-assignments';
 import { useUser, useUsers } from '@/features/users/hooks/use-users';
-import { cn } from '@/shared/lib/utils';
+import { getErrorMessage } from '@/shared/lib/errors';
+import { cn, getInitials } from '@/shared/lib/utils';
 import { Avatar, AvatarFallback } from '@/shared/ui/avatar';
 import { Button } from '@/shared/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/shared/ui/dialog';
 import { Input } from '@/shared/ui/input';
-
-function initials(name: string): string {
-    return name
-        .split(' ')
-        .slice(0, 2)
-        .map((w) => w[0])
-        .join('')
-        .toUpperCase();
-}
 
 interface AssignRoutineDialogProps {
     routineId: string;
@@ -60,9 +52,7 @@ export function AssignRoutineDialog({ routineId, routineName, open, onOpenChange
                 });
                 onOpenChange(false);
             })
-            .catch((e: unknown) =>
-                sileo.error({ title: 'No se pudo asignar', description: e instanceof Error ? e.message : String(e) }),
-            );
+            .catch((e: unknown) => sileo.error({ title: 'No se pudo asignar', description: getErrorMessage(e) }));
     };
 
     return (
@@ -107,7 +97,7 @@ export function AssignRoutineDialog({ routineId, routineName, open, onOpenChange
                             >
                                 <Avatar className="h-8 w-8 shrink-0">
                                     <AvatarFallback className="bg-primary/20 text-primary text-xs">
-                                        {initials(user.fullName)}
+                                        {getInitials(user.fullName)}
                                     </AvatarFallback>
                                 </Avatar>
                                 <div className="flex min-w-0 flex-col">

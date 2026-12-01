@@ -5,7 +5,8 @@ import { sileo } from 'sileo';
 import { useTseLookup } from '@/features/users/hooks/use-tse-lookup';
 import { useCreateUser } from '@/features/users/hooks/use-user-mutations';
 import type { DniType, ProfileType, TsePersonData } from '@/features/users/types';
-import { cn, formatDate } from '@/shared/lib/utils';
+import { toIsoDate } from '@/shared/lib/dates';
+import { cn, formatDate, getInitials } from '@/shared/lib/utils';
 import { Button } from '@/shared/ui/button';
 import { DateField } from '@/shared/ui/date-field';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/shared/ui/dialog';
@@ -57,16 +58,6 @@ function Stepper({ current }: { current: number }) {
             ))}
         </div>
     );
-}
-
-function getInitials(name: string): string {
-    return name
-        .split(' ')
-        .filter(Boolean)
-        .slice(0, 2)
-        .map((n) => n[0])
-        .join('')
-        .toUpperCase();
 }
 
 function Field({
@@ -393,7 +384,7 @@ export function CreateUserModal({ open, onOpenChange }: CreateUserModalProps) {
                                 <Field label="Fecha de ingreso" full>
                                     <DateField
                                         name="joinedAt"
-                                        defaultValue={new Date().toISOString().split('T')[0]}
+                                        defaultValue={toIsoDate(new Date())}
                                         fromYear={2010}
                                         inputClassName="bg-secondary/50 border-border"
                                     />
@@ -438,7 +429,7 @@ export function CreateUserModal({ open, onOpenChange }: CreateUserModalProps) {
                             <Field label="Fecha de contratacion" full>
                                 <DateField
                                     name="hiredAt"
-                                    defaultValue={new Date().toISOString().split('T')[0]}
+                                    defaultValue={toIsoDate(new Date())}
                                     fromYear={2010}
                                     inputClassName="bg-secondary/50 border-border"
                                 />

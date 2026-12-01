@@ -3,6 +3,7 @@ import { sileo } from 'sileo';
 
 import { useCreateProfile } from '@/features/users/hooks/use-user-mutations';
 import type { ProfileType } from '@/features/users/types';
+import { toIsoDate } from '@/shared/lib/dates';
 import { Button } from '@/shared/ui/button';
 import { DateField } from '@/shared/ui/date-field';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/shared/ui/dialog';
@@ -122,7 +123,7 @@ export function CreateProfileModal({
                                 <Label className="text-sm font-medium">Fecha de ingreso</Label>
                                 <DateField
                                     name="joinedAt"
-                                    defaultValue={new Date().toISOString().split('T')[0]}
+                                    defaultValue={toIsoDate(new Date())}
                                     fromYear={2010}
                                     inputClassName="bg-secondary/50 border-border"
                                 />
@@ -172,7 +173,7 @@ export function CreateProfileModal({
                             <Label className="text-sm font-medium">Fecha de contratacion</Label>
                             <DateField
                                 name="hiredAt"
-                                defaultValue={new Date().toISOString().split('T')[0]}
+                                defaultValue={toIsoDate(new Date())}
                                 fromYear={2010}
                                 inputClassName="bg-secondary/50 border-border"
                             />

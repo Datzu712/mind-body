@@ -16,6 +16,7 @@ import {
 import { getAccountUrl } from '@/features/auth/api/auth';
 import { useAuth } from '@/features/auth/hooks/use-auth';
 import { isManagementRole } from '@/features/auth/lib/roles';
+import { getInitials } from '@/shared/lib/utils';
 import { Avatar, AvatarFallback } from '@/shared/ui/avatar';
 import {
     DropdownMenu,
@@ -84,15 +85,6 @@ const trainingNavItems: Array<{ title: string; href: string; icon: LucideIcon; e
         icon: ClipboardList,
     },
 ];
-
-function getInitials(name: string): string {
-    return name
-        .split(' ')
-        .slice(0, 2)
-        .map((w) => w[0])
-        .join('')
-        .toUpperCase();
-}
 
 function getRoleLabel(roles: string[]): string {
     if (roles.includes('STAFF')) return 'Staff';

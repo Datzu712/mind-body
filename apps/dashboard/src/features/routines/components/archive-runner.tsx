@@ -3,6 +3,7 @@ import { sileo } from 'sileo';
 import { useUpdateRoutine } from '@/features/routines/hooks/use-routine-mutations';
 import type { RoutineSummary } from '@/features/routines/types';
 import { ConfirmDialog } from '@/shared/components/confirm-dialog';
+import { getErrorMessage } from '@/shared/lib/errors';
 
 /** El archivar cambia status; se maneja en una fila aparte para poder usar
  *  useUpdateRoutine (que necesita el id fijo) sin hooks condicionales. */
@@ -22,7 +23,7 @@ export function ArchiveRunner({ routine, onDone }: { routine: RoutineSummary; on
                     .catch((e: unknown) =>
                         sileo.error({
                             title: 'No se pudo archivar',
-                            description: e instanceof Error ? e.message : String(e),
+                            description: getErrorMessage(e),
                         }),
                     )
                     .finally(onDone);

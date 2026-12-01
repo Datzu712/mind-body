@@ -2,8 +2,6 @@
 // al dominio en español que consumen los componentes (inglés/UTC/ISO weekdays →
 // dominio). Las llamadas viven en classes.ts, sessions.ts y reservations.ts.
 
-import { format } from 'date-fns';
-
 import { WEEK_DAYS } from '@/features/reservations/lib/schedule';
 import type {
     ClassFormData,
@@ -13,6 +11,7 @@ import type {
     SessionOccupancy,
     WeekDay,
 } from '@/features/reservations/types';
+import { toIsoDate } from '@/shared/lib/dates';
 
 // ── Tipos wire (subconjunto que consume el dashboard) ───────────────────────
 
@@ -138,7 +137,7 @@ export function classWriteBody(dto: ClassFormData) {
         capacity: dto.capacity,
         allowWaitlist: dto.allowWaitlist,
         // El form no expone fecha de inicio: la serie arranca hoy (local).
-        startsOn: format(new Date(), 'yyyy-MM-dd'),
+        startsOn: toIsoDate(new Date()),
     };
 }
 

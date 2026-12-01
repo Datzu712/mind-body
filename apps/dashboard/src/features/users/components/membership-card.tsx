@@ -6,6 +6,8 @@ import { RenewMembershipDialog } from '@/features/users/components/renew-members
 import { useCancelMembership, useMemberships } from '@/features/users/hooks/use-memberships';
 import type { Membership, MembershipStatus } from '@/features/users/types';
 import { ConfirmDialog } from '@/shared/components/confirm-dialog';
+import { toIsoDate } from '@/shared/lib/dates';
+import { getErrorMessage } from '@/shared/lib/errors';
 import { formatDate } from '@/shared/lib/utils';
 import { Badge } from '@/shared/ui/badge';
 import { Button } from '@/shared/ui/button';
@@ -47,7 +49,7 @@ export function MembershipCard({ memberId, canManage }: MembershipCardProps) {
     // same as "the term running today": renewals are chained to start the day
     // after the current one ends, so the head can be a term that has not begun.
     const memberships = data ?? [];
-    const today = new Date().toLocaleDateString('en-CA'); // 'YYYY-MM-DD', local
+    const today = toIsoDate(new Date()); // 'YYYY-MM-DD', local
     const current =
         memberships.find((m) => m.startDate <= today && m.endDate >= today && m.status !== 'CANCELLED') ??
         memberships[0];
@@ -67,7 +69,7 @@ export function MembershipCard({ memberId, canManage }: MembershipCardProps) {
             .catch((e: unknown) =>
                 sileo.error({
                     title: 'No se pudo cancelar',
-                    description: e instanceof Error ? e.message : undefined,
+                    description: getErrorMessage(e),
                 }),
             )
             .finally(() => setCancelTarget(null));

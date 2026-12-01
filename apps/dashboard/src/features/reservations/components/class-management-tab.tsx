@@ -16,6 +16,7 @@ import {
 import { formatScheduleLabel } from '@/features/reservations/lib/schedule';
 import type { ClassFormData, ClassStatus, GymClass } from '@/features/reservations/types';
 import { ConfirmDialog } from '@/shared/components/confirm-dialog';
+import { getErrorMessage } from '@/shared/lib/errors';
 import { Button } from '@/shared/ui/button';
 import { Card, CardContent } from '@/shared/ui/card';
 import {
@@ -67,7 +68,7 @@ export function ClassManagementTab() {
             sileo.success({ title: `Clase "${data.name}" creada` });
             return { success: true };
         } catch (error) {
-            return { success: false, error: error instanceof Error ? error.message : 'No se pudo crear la clase' };
+            return { success: false, error: getErrorMessage(error, 'No se pudo crear la clase') };
         }
     };
 
@@ -96,7 +97,7 @@ export function ClassManagementTab() {
             }
             return { success: true };
         } catch (error) {
-            return { success: false, error: error instanceof Error ? error.message : 'No se pudo actualizar' };
+            return { success: false, error: getErrorMessage(error, 'No se pudo actualizar') };
         }
     };
 
@@ -111,7 +112,7 @@ export function ClassManagementTab() {
                 }
             })
             .catch((error: unknown) => {
-                sileo.error({ title: error instanceof Error ? error.message : 'No se pudo cambiar el estado' });
+                sileo.error({ title: getErrorMessage(error, 'No se pudo cambiar el estado') });
             });
     };
 
@@ -127,7 +128,7 @@ export function ClassManagementTab() {
                 }
             })
             .catch((error: unknown) => {
-                sileo.error({ title: error instanceof Error ? error.message : 'No se pudo eliminar la clase' });
+                sileo.error({ title: getErrorMessage(error, 'No se pudo eliminar la clase') });
             });
         setConfirmDialog({ open: false, item: null });
     };

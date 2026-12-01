@@ -10,6 +10,7 @@ import { SessionDetailSheet } from '@/features/reservations/components/session-d
 import { useGymClasses, useTrainers } from '@/features/reservations/hooks/use-classes';
 import { useWeekSessions } from '@/features/reservations/hooks/use-sessions';
 import { formatTime12h, formatWeekLabel, weekStartForOffset } from '@/features/reservations/lib/schedule';
+import { toIsoDate } from '@/shared/lib/dates';
 import { cn } from '@/shared/lib/utils';
 import { Button } from '@/shared/ui/button';
 import { Card, CardContent } from '@/shared/ui/card';
@@ -53,7 +54,7 @@ export function WeekCalendarTab() {
     // línea posicionada proporcionalmente a los minutos dentro de la fila de
     // la hora actual (estilo Google Calendar). Si la hora actual no tiene
     // fila (fuera del rango de franjas), la línea se oculta.
-    const todayKey = format(now, 'yyyy-MM-dd');
+    const todayKey = toIsoDate(now);
     const nowRow = times.findIndex((t) => t.slice(0, 2) === format(now, 'HH'));
     const nowMinutePct = (now.getMinutes() / 60) * 100;
 
@@ -152,7 +153,7 @@ export function WeekCalendarTab() {
                             >
                                 <div className="sticky top-0 z-10 border-b border-border bg-card" />
                                 {days.map((day) => {
-                                    const isToday = format(day, 'yyyy-MM-dd') === todayKey;
+                                    const isToday = toIsoDate(day) === todayKey;
                                     return (
                                         <div
                                             key={day.toISOString()}
@@ -171,7 +172,7 @@ export function WeekCalendarTab() {
                                             {formatTime12h(time)}
                                         </div>
                                         {days.map((day) => {
-                                            const dayKey = format(day, 'yyyy-MM-dd');
+                                            const dayKey = toIsoDate(day);
                                             const cell = sessions.filter(
                                                 (s) =>
                                                     s.date === dayKey && s.startTime.slice(0, 2) === time.slice(0, 2),
