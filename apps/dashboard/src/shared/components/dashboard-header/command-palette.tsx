@@ -1,6 +1,7 @@
 import { useNavigate } from '@tanstack/react-router';
 
-import { NAV_GROUPS, NAV_ITEMS } from '@/shared/lib/navigation';
+import { useNavItems } from '@/shared/hooks/use-nav-items';
+import { NAV_GROUPS } from '@/shared/lib/navigation';
 import {
     Command,
     CommandDialog,
@@ -17,6 +18,7 @@ interface CommandPaletteProps {
 }
 
 export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
+    const navItems = useNavItems();
     const navigate = useNavigate();
 
     const go = (href: string) => {
@@ -37,12 +39,14 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
                     <CommandEmpty>Sin resultados.</CommandEmpty>
                     {NAV_GROUPS.map((group) => (
                         <CommandGroup key={group} heading={group}>
-                            {NAV_ITEMS.filter((item) => item.group === group).map((item) => (
-                                <CommandItem key={item.href} value={item.title} onSelect={() => go(item.href)}>
-                                    <item.icon />
-                                    <span>{item.title}</span>
-                                </CommandItem>
-                            ))}
+                            {navItems
+                                .filter((item) => item.group === group)
+                                .map((item) => (
+                                    <CommandItem key={item.href} value={item.title} onSelect={() => go(item.href)}>
+                                        <item.icon />
+                                        <span>{item.title}</span>
+                                    </CommandItem>
+                                ))}
                         </CommandGroup>
                     ))}
                 </CommandList>

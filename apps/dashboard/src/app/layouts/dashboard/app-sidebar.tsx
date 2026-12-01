@@ -3,8 +3,9 @@ import { LogOut, ChevronsUpDown, ExternalLink, Settings } from 'lucide-react';
 
 import { getAccountUrl } from '@/features/auth/api/auth';
 import { useAuth } from '@/features/auth/hooks/use-auth';
-import { isManagementRole } from '@/features/auth/lib/roles';
-import { NAV_GROUPS, NAV_ITEMS, type NavItem } from '@/shared/lib/navigation';
+import { getRoleLabel } from '@/features/auth/lib/roles';
+import { useNavItems } from '@/shared/hooks/use-nav-items';
+import { NAV_GROUPS, type NavItem } from '@/shared/lib/navigation';
 import { getInitials } from '@/shared/lib/utils';
 import { Avatar, AvatarFallback } from '@/shared/ui/avatar';
 import {
@@ -33,16 +34,10 @@ function isNavActive(item: NavItem, pathname: string): boolean {
     return item.exact ? pathname === item.href : pathname === item.href || pathname.startsWith(item.href + '/');
 }
 
-function getRoleLabel(roles: string[]): string {
-    if (roles.includes('STAFF')) return 'Staff';
-    if (roles.includes('TRAINER')) return 'Entrenador';
-    return 'Usuario';
-}
-
 export function AppSidebar() {
     const pathname = useLocation().pathname;
     const { user, logout } = useAuth();
-    const canManage = isManagementRole(user?.roles);
+    const navItems = useNavItems();
 
     return (
         <Sidebar collapsible="icon" className="border-r border-sidebar-border">
@@ -66,22 +61,22 @@ export function AppSidebar() {
                         </SidebarGroupLabel>
                         <SidebarGroupContent>
                             <SidebarMenu>
-                                {NAV_ITEMS.filter(
-                                    (item) => item.group === group && (!item.management || canManage),
-                                ).map((item) => (
-                                    <SidebarMenuItem key={item.href}>
-                                        <SidebarMenuButton
-                                            asChild
-                                            isActive={isNavActive(item, pathname)}
-                                            tooltip={item.title}
-                                        >
-                                            <Link to={item.href}>
-                                                <item.icon className="h-4 w-4" />
-                                                <span>{item.title}</span>
-                                            </Link>
-                                        </SidebarMenuButton>
-                                    </SidebarMenuItem>
-                                ))}
+                                {navItems
+                                    .filter((item) => item.group === group)
+                                    .map((item) => (
+                                        <SidebarMenuItem key={item.href}>
+                                            <SidebarMenuButton
+                                                asChild
+                                                isActive={isNavActive(item, pathname)}
+                                                tooltip={item.title}
+                                            >
+                                                <Link to={item.href}>
+                                                    <item.icon className="h-4 w-4" />
+                                                    <span>{item.title}</span>
+                                                </Link>
+                                            </SidebarMenuButton>
+                                        </SidebarMenuItem>
+                                    ))}
                             </SidebarMenu>
                         </SidebarGroupContent>
                     </SidebarGroup>
