@@ -5,14 +5,14 @@ import { sileo } from 'sileo';
 import { useAuth } from '@/features/auth/hooks/use-auth';
 import { isManagementRole } from '@/features/auth/lib/roles';
 import { MembershipCard } from '@/features/users/components/membership-card';
-import { ProfileGeneralTab, type GeneralFormValues } from '@/features/users/components/profile-general-tab';
+import { ProfileGeneralTab } from '@/features/users/components/profile-general-tab';
 import { MemberProgressTab } from '@/features/users/components/progress/member-progress-tab';
 import {
     useUpdateUser,
     useUpdateMemberProfile,
     useUpdateTrainerProfile,
 } from '@/features/users/hooks/use-user-mutations';
-import type { UserDetail, ProfileType, DniType } from '@/features/users/types';
+import type { DniType, GeneralFormValues, ProfileType, UserDetail } from '@/features/users/types';
 import { hasChanges, formatDate, getInitials } from '@/shared/lib/utils';
 import { Avatar, AvatarFallback } from '@/shared/ui/avatar';
 import { Badge } from '@/shared/ui/badge';

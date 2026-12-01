@@ -4,7 +4,7 @@ import { sileo } from 'sileo';
 
 import { ProfileField } from '@/features/users/components/profile-field';
 import { useTseLookup } from '@/features/users/hooks/use-tse-lookup';
-import type { DniType, ProfileType, UserDetail } from '@/features/users/types';
+import type { DniType, GeneralFormValues, ProfileType, UserDetail } from '@/features/users/types';
 import { ApiError } from '@/shared/api/http-client';
 import { useDebouncedValue } from '@/shared/hooks/use-debounced-value';
 import { formatDate } from '@/shared/lib/utils';
@@ -29,19 +29,6 @@ const LOOKUP_DEBOUNCE_MS = 600;
  * province/category digit (1-7 province, 8 naturalized, 9 special).
  */
 const CEDULA_REGEX = /^[1-9]\d{8}$/;
-
-export interface GeneralFormValues {
-    fullName: string;
-    dni: string;
-    dniType: DniType | '';
-    birthDate: string;
-    phone: string;
-    emergencyContactName: string;
-    emergencyContactPhone: string;
-    notes: string;
-    specialty: string;
-    biography: string;
-}
 
 /** Format raw cédula digits into the canonical `0-0000-0000` display form. */
 function formatCedula(raw: string): string {

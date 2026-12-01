@@ -205,3 +205,27 @@ export interface CreateMembershipInput {
     endDate: string;
     planId?: string;
 }
+
+/** The users-list filter form (UI state); `toApiFilters` turns it into `UsersFilters`. */
+export interface UsersFilterForm {
+    profile: ProfileType | 'ALL';
+    status: RecordStatus | 'ALL';
+    name: string;
+    email: string;
+    phone: string;
+    dni: string;
+}
+
+/** Values of the profile "General" tab form. */
+export interface GeneralFormValues {
+    fullName: string;
+    dni: string;
+    dniType: DniType | '';
+    birthDate: string;
+    phone: string;
+    emergencyContactName: string;
+    emergencyContactPhone: string;
+    notes: string;
+    specialty: string;
+    biography: string;
+}

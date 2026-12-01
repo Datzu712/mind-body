@@ -1,41 +1,24 @@
 import { Search, X } from 'lucide-react';
 import { useEffect, useId, useState } from 'react';
 
-import type { ProfileType, RecordStatus } from '@/features/users/types';
+import { countActiveFilters, DEFAULT_USERS_FILTER_FORM } from '@/features/users/lib/filters';
+import type { UsersFilterForm } from '@/features/users/types';
 import { Button } from '@/shared/ui/button';
 import { Input } from '@/shared/ui/input';
 import { Label } from '@/shared/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/shared/ui/select';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetFooter } from '@/shared/ui/sheet';
 
-export interface UsersFilters {
-    profile: ProfileType | 'ALL';
-    status: RecordStatus | 'ALL';
-    name: string;
-    email: string;
-    phone: string;
-    dni: string;
-}
-
-export const defaultFilters: UsersFilters = {
-    profile: 'ALL',
-    status: 'ALL',
-    name: '',
-    email: '',
-    phone: '',
-    dni: '',
-};
-
 interface UsersFilterSheetProps {
     open: boolean;
     onOpenChange: (open: boolean) => void;
-    filters: UsersFilters;
-    onApply: (filters: UsersFilters) => void;
+    filters: UsersFilterForm;
+    onApply: (filters: UsersFilterForm) => void;
 }
 
 export function UsersFilterSheet({ open, onOpenChange, filters, onApply }: UsersFilterSheetProps) {
     const uid = useId();
-    const [local, setLocal] = useState<UsersFilters>(filters);
+    const [local, setLocal] = useState<UsersFilterForm>(filters);
 
     useEffect(() => {
         if (open) {
@@ -49,21 +32,14 @@ export function UsersFilterSheet({ open, onOpenChange, filters, onApply }: Users
     };
 
     const handleClear = () => {
-        setLocal(defaultFilters);
+        setLocal(DEFAULT_USERS_FILTER_FORM);
     };
 
-    const update = (field: keyof UsersFilters, value: string) => {
+    const update = (field: keyof UsersFilterForm, value: string) => {
         setLocal((prev) => ({ ...prev, [field]: value }));
     };
 
-    const activeCount = [
-        local.profile !== 'ALL',
-        local.status !== 'ALL',
-        local.name !== '',
-        local.email !== '',
-        local.phone !== '',
-        local.dni !== '',
-    ].filter(Boolean).length;
+    const activeCount = countActiveFilters(local);
 
     return (
         <Sheet open={open} onOpenChange={onOpenChange}>
