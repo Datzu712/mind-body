@@ -9,13 +9,10 @@ import type {
     UpdateRoutineInput,
 } from '@/features/routines/types';
 import { apiFetch } from '@/shared/api/http-client';
+import { toQueryString } from '@/shared/api/query-string';
 
 export async function fetchRoutines(filters: RoutinesFilters): Promise<RoutineSummary[]> {
-    const params = new URLSearchParams();
-    if (filters.q) params.set('q', filters.q);
-    if (filters.status) params.set('status', filters.status);
-    const qs = params.toString();
-    return apiFetch<RoutineSummary[]>(`/api/v1/routines${qs ? `?${qs}` : ''}`);
+    return apiFetch<RoutineSummary[]>(`/api/v1/routines${toQueryString({ q: filters.q, status: filters.status })}`);
 }
 
 export async function fetchRoutine(id: string): Promise<RoutineDetail> {

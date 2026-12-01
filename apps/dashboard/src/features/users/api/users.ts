@@ -7,16 +7,10 @@ import type {
     UsersFilters,
 } from '@/features/users/types';
 import { apiFetch } from '@/shared/api/http-client';
+import { toQueryString } from '@/shared/api/query-string';
 
 export async function fetchUsers(filters: UsersFilters): Promise<PaginatedResponse<UserBase>> {
-    const params = new URLSearchParams();
-    for (const [key, value] of Object.entries(filters)) {
-        if (value !== undefined && value !== '') {
-            params.set(key, String(value));
-        }
-    }
-    const qs = params.toString();
-    return apiFetch<PaginatedResponse<UserBase>>(`/api/v1/users${qs ? `?${qs}` : ''}`);
+    return apiFetch<PaginatedResponse<UserBase>>(`/api/v1/users${toQueryString({ ...filters })}`);
 }
 
 export async function fetchUser(id: string): Promise<UserDetail> {

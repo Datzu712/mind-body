@@ -1,12 +1,9 @@
 import type { DailyActivity, Measurement, MeasurementSummary } from '@/features/users/types';
 import { apiFetch } from '@/shared/api/http-client';
+import { toQueryString } from '@/shared/api/query-string';
 
 export async function fetchMemberMeasurements(userId: string, from?: string, to?: string): Promise<Measurement[]> {
-    const params = new URLSearchParams();
-    if (from) params.set('from', from);
-    if (to) params.set('to', to);
-    const qs = params.toString();
-    return apiFetch<Measurement[]>(`/api/v1/users/${userId}/measurements${qs ? `?${qs}` : ''}`);
+    return apiFetch<Measurement[]>(`/api/v1/users/${userId}/measurements${toQueryString({ from, to })}`);
 }
 
 export async function fetchMemberMeasurementSummary(userId: string): Promise<MeasurementSummary> {
@@ -14,5 +11,5 @@ export async function fetchMemberMeasurementSummary(userId: string): Promise<Mea
 }
 
 export async function fetchMemberActivity(userId: string, from: string, to: string): Promise<DailyActivity[]> {
-    return apiFetch<DailyActivity[]>(`/api/v1/users/${userId}/activity/daily/range?from=${from}&to=${to}`);
+    return apiFetch<DailyActivity[]>(`/api/v1/users/${userId}/activity/daily/range${toQueryString({ from, to })}`);
 }

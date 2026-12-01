@@ -1,12 +1,10 @@
 import type { ExerciseDetail, ExerciseFacets, ExercisesFilters, PaginatedExercises } from '@/features/exercises/types';
 import { apiFetch } from '@/shared/api/http-client';
+import { toQueryString } from '@/shared/api/query-string';
 
 export async function fetchExercises(filters: ExercisesFilters): Promise<PaginatedExercises> {
-    const params = new URLSearchParams({ limit: String(filters.limit), offset: String(filters.offset) });
-    if (filters.q) params.set('q', filters.q);
-    if (filters.bodyPart) params.set('bodyPart', filters.bodyPart);
-    if (filters.equipment) params.set('equipment', filters.equipment);
-    return apiFetch<PaginatedExercises>(`/api/v1/exercises?${params.toString()}`);
+    const { limit, offset, q, bodyPart, equipment } = filters;
+    return apiFetch<PaginatedExercises>(`/api/v1/exercises${toQueryString({ limit, offset, q, bodyPart, equipment })}`);
 }
 
 export async function fetchExercise(id: string): Promise<ExerciseDetail> {
