@@ -1,8 +1,8 @@
 /* ── Landing page (public route) ──────────────────────────────────────────────
-   Visual layer for src/routes/index.tsx. It lives here instead of globals.css
-   because no other screen uses it — the stylesheet ships with the route's lazy
-   chunk. The two accents come straight from the Mind & Body mark: the amber of
-   the flame and the teal of the leaves. */
+   Visual layer for features/landing/pages/landing-page.tsx (route `/`). It
+   lives here instead of globals.css because no other screen uses it — the
+   stylesheet ships with the route's lazy chunk. The two accents come straight
+   from the Mind & Body mark: the amber of the flame and the teal of the leaves. */
 
 .landing {
     --lp-ink: oklch(0.115 0.006 286);
