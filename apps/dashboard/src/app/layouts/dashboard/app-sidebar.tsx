@@ -13,8 +13,9 @@ import {
     type LucideIcon,
 } from 'lucide-react';
 
-import { useAuth, isManagementRole } from '@/hooks/use-auth';
-import { getAccountUrl } from '@/shared/api/http-client';
+import { getAccountUrl } from '@/features/auth/api/auth';
+import { useAuth } from '@/features/auth/hooks/use-auth';
+import { isManagementRole } from '@/features/auth/lib/roles';
 import { Avatar, AvatarFallback } from '@/shared/ui/avatar';
 import {
     DropdownMenu,

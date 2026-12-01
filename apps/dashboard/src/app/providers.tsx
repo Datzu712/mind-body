@@ -3,7 +3,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { Toaster } from 'sileo';
 
 import { queryClient, setSessionExpiredHandler } from '@/app/query-client';
-import { SessionExpiredDialog } from '@/components/session-expired-dialog';
+import { SessionExpiredDialog } from '@/features/auth/components/session-expired-dialog';
 import { TooltipProvider } from '@/shared/ui/tooltip';
 
 export function Providers({ children }: { children: ReactNode }) {

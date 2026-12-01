@@ -3,7 +3,8 @@ import { es } from 'date-fns/locale';
 import { CalendarX2, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Fragment, useEffect, useState } from 'react';
 
-import { useAuth, isManagementRole } from '@/hooks/use-auth';
+import { useAuth } from '@/features/auth/hooks/use-auth';
+import { isManagementRole } from '@/features/auth/lib/roles';
 import { cn } from '@/shared/lib/utils';
 import { Button } from '@/shared/ui/button';
 import { Card, CardContent } from '@/shared/ui/card';

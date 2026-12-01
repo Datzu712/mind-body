@@ -2,7 +2,8 @@ import { Plus, Search, MoreHorizontal, Edit, Power, Trash2 } from 'lucide-react'
 import { useMemo, useState } from 'react';
 import { sileo } from 'sileo';
 
-import { useAuth, isManagementRole } from '@/hooks/use-auth';
+import { useAuth } from '@/features/auth/hooks/use-auth';
+import { isManagementRole } from '@/features/auth/lib/roles';
 import { ConfirmDialog } from '@/shared/components/confirm-dialog';
 import { Button } from '@/shared/ui/button';
 import { Card, CardContent } from '@/shared/ui/card';

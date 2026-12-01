@@ -1,4 +1,4 @@
-import { getLoginUrl } from '@/shared/api/http-client';
+import { getLoginUrl } from '@/features/auth/api/auth';
 import {
     AlertDialog,
     AlertDialogAction,

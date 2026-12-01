@@ -3,7 +3,8 @@ import { useTable, type SortingState, type PaginationState } from '@tanstack/rea
 import { SlidersHorizontal, Plus } from 'lucide-react';
 import { useMemo, useState, useCallback } from 'react';
 
-import { useAuth, isManagementRole } from '@/hooks/use-auth';
+import { useAuth } from '@/features/auth/hooks/use-auth';
+import { isManagementRole } from '@/features/auth/lib/roles';
 import { DashboardHeader } from '@/shared/components/dashboard-header/dashboard-header';
 import { PageHeader } from '@/shared/components/page-header';
 import { Button } from '@/shared/ui/button';

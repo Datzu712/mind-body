@@ -2,7 +2,8 @@ import { Mail, Calendar, Cake, Pencil, X } from 'lucide-react';
 import { useState } from 'react';
 import { sileo } from 'sileo';
 
-import { useAuth, isManagementRole } from '@/hooks/use-auth';
+import { useAuth } from '@/features/auth/hooks/use-auth';
+import { isManagementRole } from '@/features/auth/lib/roles';
 import { hasChanges, formatDate, getInitials } from '@/shared/lib/utils';
 import { Avatar, AvatarFallback } from '@/shared/ui/avatar';
 import { Badge } from '@/shared/ui/badge';

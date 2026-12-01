@@ -4,7 +4,8 @@ import { CalendarClock, CircleSlash, Search, Users, XCircle } from 'lucide-react
 import { useEffect, useState } from 'react';
 import { sileo } from 'sileo';
 
-import { useAuth, isManagementRole } from '@/hooks/use-auth';
+import { useAuth } from '@/features/auth/hooks/use-auth';
+import { isManagementRole } from '@/features/auth/lib/roles';
 import { ConfirmDialog } from '@/shared/components/confirm-dialog';
 import { Button } from '@/shared/ui/button';
 import { Input } from '@/shared/ui/input';
