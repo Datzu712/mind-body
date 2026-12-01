@@ -1,14 +1,7 @@
 import { useState } from 'react';
 
-import {
-    Dialog,
-    DialogContent,
-    DialogDescription,
-    DialogHeader,
-    DialogTitle,
-    DialogTrigger,
-} from '@/components/ui/dialog';
-import { Skeleton } from '@/components/ui/skeleton';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/shared/ui/dialog';
+import { Skeleton } from '@/shared/ui/skeleton';
 import { MeasurementHistoryTable } from '@/src/features/dashboard/users/components/progress/measurement-history';
 import { useMemberMeasurements } from '@/src/features/dashboard/users/hooks';
 

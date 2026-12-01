@@ -1,18 +1,18 @@
 import type { ColumnDef } from '@tanstack/react-table';
 import { MoreHorizontal, AlertTriangle, Eye, UserPlus } from 'lucide-react';
 
-import { Avatar, AvatarFallback } from '@/components/ui/avatar';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
+import { formatDate, getInitials } from '@/shared/lib/utils';
+import { Avatar, AvatarFallback } from '@/shared/ui/avatar';
+import { Badge } from '@/shared/ui/badge';
+import { Button } from '@/shared/ui/button';
 import {
     DropdownMenu,
     DropdownMenuContent,
     DropdownMenuItem,
     DropdownMenuSeparator,
     DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
-import { formatDate, getInitials } from '@/lib/utils';
+} from '@/shared/ui/dropdown-menu';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/shared/ui/tooltip';
 import type { UsersTableFeatures } from '@/src/features/dashboard/users/components/users-table-features';
 import type { UserBase, ProfileType, KCRole } from '@/src/features/dashboard/users/types';
 import { hasMismatch } from '@/src/features/dashboard/users/utils';

@@ -1,6 +1,6 @@
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 
-import { apiFetch } from '@/lib/api';
+import { apiFetch } from '@/shared/api/http-client';
 import type {
     ExerciseDetail,
     ExerciseFacets,

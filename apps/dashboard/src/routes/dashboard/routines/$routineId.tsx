@@ -4,10 +4,10 @@ import { useEffect, useRef, useState } from 'react';
 import type { PanelImperativeHandle } from 'react-resizable-panels';
 import { sileo } from 'sileo';
 
-import { Button } from '@/components/ui/button';
-import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from '@/components/ui/resizable';
-import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet';
-import { DashboardHeader } from '@/src/features/dashboard/components/dashboard-header';
+import { DashboardHeader } from '@/shared/components/dashboard-header/dashboard-header';
+import { Button } from '@/shared/ui/button';
+import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from '@/shared/ui/resizable';
+import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/shared/ui/sheet';
 import { ExerciseDetailSheet } from '@/src/features/dashboard/exercises/components/exercise-detail-sheet';
 import { ExerciseLibrary } from '@/src/features/dashboard/exercises/components/exercise-library';
 import {

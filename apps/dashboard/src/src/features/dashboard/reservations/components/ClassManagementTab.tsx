@@ -2,19 +2,20 @@ import { Plus, Search, MoreHorizontal, Edit, Power, Trash2 } from 'lucide-react'
 import { useMemo, useState } from 'react';
 import { sileo } from 'sileo';
 
-import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
+import { useAuth, isManagementRole } from '@/hooks/use-auth';
+import { ConfirmDialog } from '@/shared/components/confirm-dialog';
+import { Button } from '@/shared/ui/button';
+import { Card, CardContent } from '@/shared/ui/card';
 import {
     DropdownMenu,
     DropdownMenuContent,
     DropdownMenuItem,
     DropdownMenuSeparator,
     DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
-import { Input } from '@/components/ui/input';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { useAuth, isManagementRole } from '@/hooks/use-auth';
+} from '@/shared/ui/dropdown-menu';
+import { Input } from '@/shared/ui/input';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/shared/ui/select';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/shared/ui/table';
 import { ClassFormDialog } from '@/src/features/dashboard/reservations/components/ClassFormDialog';
 import { ClassStatusBadge } from '@/src/features/dashboard/reservations/components/ClassStatusBadge';
 import {
@@ -26,7 +27,6 @@ import {
 } from '@/src/features/dashboard/reservations/hooks';
 import type { ClassFormData, ClassStatus, GymClass } from '@/src/features/dashboard/reservations/types';
 import { formatScheduleLabel } from '@/src/features/dashboard/reservations/utils';
-import { ConfirmDialog } from '@/src/shared/components/confirm-dialog';
 
 export function ClassManagementTab() {
     // Crear, editar, cambiar estado y eliminar clases es ADMIN/STAFF en la API;

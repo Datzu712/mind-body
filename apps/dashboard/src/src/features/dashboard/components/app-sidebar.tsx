@@ -13,7 +13,9 @@ import {
     type LucideIcon,
 } from 'lucide-react';
 
-import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { useAuth, isManagementRole } from '@/hooks/use-auth';
+import { getAccountUrl } from '@/shared/api/http-client';
+import { Avatar, AvatarFallback } from '@/shared/ui/avatar';
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -21,7 +23,7 @@ import {
     DropdownMenuLabel,
     DropdownMenuSeparator,
     DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
+} from '@/shared/ui/dropdown-menu';
 import {
     Sidebar,
     SidebarContent,
@@ -34,9 +36,7 @@ import {
     SidebarMenuButton,
     SidebarMenuItem,
     SidebarSeparator,
-} from '@/components/ui/sidebar';
-import { useAuth, isManagementRole } from '@/hooks/use-auth';
-import { getAccountUrl } from '@/lib/api';
+} from '@/shared/ui/sidebar';
 
 // `management`: toda acción de la pantalla es ADMIN/STAFF en la API, así que al
 // TRAINER no se le ofrece la entrada (cada request respondería 403).

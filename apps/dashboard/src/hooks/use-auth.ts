@@ -1,6 +1,6 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 
-import { apiFetch, ApiError } from '@/lib/api';
+import { apiFetch, ApiError } from '@/shared/api/http-client';
 
 export interface AuthUser {
     id: string;

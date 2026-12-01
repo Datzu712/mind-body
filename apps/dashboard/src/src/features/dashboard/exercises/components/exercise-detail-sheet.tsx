@@ -1,9 +1,9 @@
 import { useState } from 'react';
 
-import { Badge } from '@/components/ui/badge';
-import { Separator } from '@/components/ui/separator';
-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet';
-import { Skeleton } from '@/components/ui/skeleton';
+import { Badge } from '@/shared/ui/badge';
+import { Separator } from '@/shared/ui/separator';
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/shared/ui/sheet';
+import { Skeleton } from '@/shared/ui/skeleton';
 import { bodyPartLabel, equipmentLabel, targetLabel } from '@/src/features/dashboard/exercises/exercise-labels';
 import { useExercise } from '@/src/features/dashboard/exercises/hooks';
 

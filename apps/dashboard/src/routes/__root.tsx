@@ -4,8 +4,8 @@ import { useState, useCallback } from 'react';
 import { Toaster } from 'sileo';
 
 import { SessionExpiredDialog } from '@/components/session-expired-dialog';
-import { TooltipProvider } from '@/components/ui/tooltip';
-import { ApiError } from '@/lib/api';
+import { ApiError } from '@/shared/api/http-client';
+import { TooltipProvider } from '@/shared/ui/tooltip';
 
 interface RouterContext {
     queryClient: QueryClient;

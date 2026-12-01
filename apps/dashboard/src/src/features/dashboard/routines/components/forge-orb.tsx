@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ThinkingOrb, type OrbState, type ThinkingOrbProps } from 'thinking-orbs';
 
-import { cn } from '@/lib/utils';
+import { cn } from '@/shared/lib/utils';
 
 /** thinking-orbs cambia de animación de un frame al otro (sin transición):
  *  al cambiar `state` se hace un crossfade manteniendo el orb saliente

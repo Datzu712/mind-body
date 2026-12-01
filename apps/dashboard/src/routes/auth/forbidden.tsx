@@ -1,8 +1,8 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { ShieldX } from 'lucide-react';
 
-import { Button } from '@/components/ui/button';
-import { getLoginUrl } from '@/lib/api';
+import { getLoginUrl } from '@/shared/api/http-client';
+import { Button } from '@/shared/ui/button';
 
 export const Route = createFileRoute('/auth/forbidden')({
     component: ForbiddenPage,

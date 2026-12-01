@@ -2,16 +2,16 @@ import { IdCard, Ban, RefreshCw } from 'lucide-react';
 import { useState } from 'react';
 import { sileo } from 'sileo';
 
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Separator } from '@/components/ui/separator';
-import { Skeleton } from '@/components/ui/skeleton';
-import { formatDate } from '@/lib/utils';
+import { ConfirmDialog } from '@/shared/components/confirm-dialog';
+import { formatDate } from '@/shared/lib/utils';
+import { Badge } from '@/shared/ui/badge';
+import { Button } from '@/shared/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/shared/ui/card';
+import { Separator } from '@/shared/ui/separator';
+import { Skeleton } from '@/shared/ui/skeleton';
 import { RenewMembershipDialog } from '@/src/features/dashboard/users/components/renew-membership-dialog';
 import { useCancelMembership, useMemberships } from '@/src/features/dashboard/users/hooks';
 import type { Membership, MembershipStatus } from '@/src/features/dashboard/users/types';
-import { ConfirmDialog } from '@/src/shared/components/confirm-dialog';
 
 const membershipStatusLabels: Record<MembershipStatus, string> = {
     ACTIVE: 'Activa',

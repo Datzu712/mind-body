@@ -1,7 +1,7 @@
 import { flexRender, type RowData, type Table as TTable } from '@tanstack/react-table';
 import { ArrowUp, ArrowDown, ChevronsUpDown } from 'lucide-react';
 
-import { TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { TableHead, TableHeader, TableRow } from '@/shared/ui/table';
 import type { UsersTableFeatures } from '@/src/features/dashboard/users/components/users-table-features';
 
 /**

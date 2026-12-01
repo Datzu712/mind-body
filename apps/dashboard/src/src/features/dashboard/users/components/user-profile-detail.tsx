@@ -2,14 +2,14 @@ import { Mail, Calendar, Cake, Pencil, X } from 'lucide-react';
 import { useState } from 'react';
 import { sileo } from 'sileo';
 
-import { Avatar, AvatarFallback } from '@/components/ui/avatar';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
-import { Separator } from '@/components/ui/separator';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useAuth, isManagementRole } from '@/hooks/use-auth';
-import { hasChanges, formatDate, getInitials } from '@/lib/utils';
+import { hasChanges, formatDate, getInitials } from '@/shared/lib/utils';
+import { Avatar, AvatarFallback } from '@/shared/ui/avatar';
+import { Badge } from '@/shared/ui/badge';
+import { Button } from '@/shared/ui/button';
+import { Card, CardContent } from '@/shared/ui/card';
+import { Separator } from '@/shared/ui/separator';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/shared/ui/tabs';
 import { MembershipCard } from '@/src/features/dashboard/users/components/membership-card';
 import {
     ProfileGeneralTab,

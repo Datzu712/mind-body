@@ -1,15 +1,15 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { UserX, AlertTriangle } from 'lucide-react';
 
-import { ApiError } from '@/lib/api';
-import { DashboardHeader } from '@/src/features/dashboard/components/dashboard-header';
+import { ApiError } from '@/shared/api/http-client';
+import { DashboardHeader } from '@/shared/components/dashboard-header/dashboard-header';
+import { PageHeader } from '@/shared/components/page-header';
 import { UserProfileDetail } from '@/src/features/dashboard/users/components/user-profile-detail';
 import {
     UserProfileDetailSkeleton,
     UserProfileMessage,
 } from '@/src/features/dashboard/users/components/user-profile-states';
 import { useUser } from '@/src/features/dashboard/users/hooks';
-import { PageHeader } from '@/src/shared/components/page-header';
 
 export const Route = createFileRoute('/dashboard/users/staff/$id')({
     component: StaffDetailPage,

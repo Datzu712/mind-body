@@ -1,4 +1,4 @@
-import { cn } from '@/lib/utils';
+import { cn } from '@/shared/lib/utils';
 import type { SessionOccupancy } from '@/src/features/dashboard/reservations/types';
 
 function occupancyTone(session: SessionOccupancy): string {

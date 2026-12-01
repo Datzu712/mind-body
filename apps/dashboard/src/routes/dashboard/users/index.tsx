@@ -3,9 +3,10 @@ import { useTable, type SortingState, type PaginationState } from '@tanstack/rea
 import { SlidersHorizontal, Plus } from 'lucide-react';
 import { useMemo, useState, useCallback } from 'react';
 
-import { Button } from '@/components/ui/button';
 import { useAuth, isManagementRole } from '@/hooks/use-auth';
-import { DashboardHeader } from '@/src/features/dashboard/components/dashboard-header';
+import { DashboardHeader } from '@/shared/components/dashboard-header/dashboard-header';
+import { PageHeader } from '@/shared/components/page-header';
+import { Button } from '@/shared/ui/button';
 import { CreateProfileModal } from '@/src/features/dashboard/users/components/create-profile-modal';
 import { CreateUserModal } from '@/src/features/dashboard/users/components/create-user-modal';
 import { UsersActiveFilters } from '@/src/features/dashboard/users/components/users-active-filters';
@@ -15,7 +16,6 @@ import { UsersDataTable, createUsersColumns } from '@/src/features/dashboard/use
 import { usersTableFeatures } from '@/src/features/dashboard/users/components/users-table-features';
 import { useUsers, type UsersFilters as ApiFilters } from '@/src/features/dashboard/users/hooks';
 import type { UserBase, ProfileType } from '@/src/features/dashboard/users/types';
-import { PageHeader } from '@/src/shared/components/page-header';
 
 const ALL_PROFILE_TYPES: ProfileType[] = ['MEMBER', 'TRAINER', 'STAFF'];
 

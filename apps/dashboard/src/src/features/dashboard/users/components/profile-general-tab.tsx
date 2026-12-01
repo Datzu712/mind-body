@@ -2,19 +2,19 @@ import { Dumbbell, IdCard, Loader2, Save, ShieldAlert, ShieldCheck, type LucideI
 import { useEffect, useId, useRef, useState } from 'react';
 import { sileo } from 'sileo';
 
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { Card, CardAction, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { DateField } from '@/components/ui/date-field';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { ApiError } from '@/lib/api';
-import { formatDate } from '@/lib/utils';
+import { ApiError } from '@/shared/api/http-client';
+import { useDebouncedValue } from '@/shared/hooks/use-debounced-value';
+import { formatDate } from '@/shared/lib/utils';
+import { Badge } from '@/shared/ui/badge';
+import { Button } from '@/shared/ui/button';
+import { Card, CardAction, CardContent, CardHeader, CardTitle } from '@/shared/ui/card';
+import { DateField } from '@/shared/ui/date-field';
+import { Input } from '@/shared/ui/input';
+import { Label } from '@/shared/ui/label';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/shared/ui/select';
 import { ProfileField } from '@/src/features/dashboard/users/components/profile-field';
 import { useTseLookup } from '@/src/features/dashboard/users/hooks';
 import type { DniType, ProfileType, UserDetail } from '@/src/features/dashboard/users/types';
-import { useDebouncedValue } from '@/src/features/dashboard/users/use-debounced-value';
 
 const DNI_TYPE_LABELS: Record<DniType, string> = {
     CEDULA_NACIONAL: 'Cédula Nacional',

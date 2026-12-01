@@ -1,6 +1,6 @@
 import { X } from 'lucide-react';
 
-import { Button } from '@/components/ui/button';
+import { Button } from '@/shared/ui/button';
 import { defaultFilters, type UsersFilters } from '@/src/features/dashboard/users/components/users-filter-sheet';
 
 const profileLabels: Record<string, string> = {

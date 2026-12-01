@@ -1,13 +1,13 @@
 import { createFileRoute } from '@tanstack/react-router';
 
+import { DashboardHeader } from '@/shared/components/dashboard-header/dashboard-header';
+import { KPICard } from '@/shared/components/kpi-card';
+import { PageHeader } from '@/shared/components/page-header';
 import { ActivityFeed } from '@/src/features/dashboard/components/activity-feed';
 import { ReservationsTrendChart, ClassPopularityChart } from '@/src/features/dashboard/components/dashboard-charts';
-import { DashboardHeader } from '@/src/features/dashboard/components/dashboard-header';
 import { QuickActions } from '@/src/features/dashboard/components/quick-actions';
 import { useStatsOverview } from '@/src/features/dashboard/stats/hooks';
 import type { StatsOverview } from '@/src/features/dashboard/stats/types';
-import { KPICard } from '@/src/shared/components/kpi-card';
-import { PageHeader } from '@/src/shared/components/page-header';
 
 export const Route = createFileRoute('/dashboard/')({
     component: DashboardPage,

@@ -4,7 +4,7 @@
 
 import { format } from 'date-fns';
 
-import { apiFetch } from '@/lib/api';
+import { apiFetch } from '@/shared/api/http-client';
 import type {
     ClassFormData,
     ClassStatus,

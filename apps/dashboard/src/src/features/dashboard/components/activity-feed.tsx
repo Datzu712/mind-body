@@ -1,8 +1,8 @@
 import { Activity, CalendarCheck, CalendarX, Clock, UserCheck, UserX } from 'lucide-react';
 
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { ScrollArea } from '@/components/ui/scroll-area';
-import { cn } from '@/lib/utils';
+import { cn } from '@/shared/lib/utils';
+import { Card, CardContent, CardHeader, CardTitle } from '@/shared/ui/card';
+import { ScrollArea } from '@/shared/ui/scroll-area';
 import { useRecentReservations } from '@/src/features/dashboard/stats/hooks';
 import type { ReservationStatus } from '@/src/features/dashboard/stats/types';
 

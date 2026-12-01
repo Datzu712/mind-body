@@ -1,3 +1,4 @@
+import { getLoginUrl } from '@/shared/api/http-client';
 import {
     AlertDialog,
     AlertDialogAction,
@@ -6,8 +7,7 @@ import {
     AlertDialogFooter,
     AlertDialogHeader,
     AlertDialogTitle,
-} from '@/components/ui/alert-dialog';
-import { getLoginUrl } from '@/lib/api';
+} from '@/shared/ui/alert-dialog';
 
 interface SessionExpiredDialogProps {
     open: boolean;

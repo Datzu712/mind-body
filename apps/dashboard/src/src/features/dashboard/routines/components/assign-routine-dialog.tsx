@@ -2,18 +2,11 @@ import { Loader2, Search, UserRound } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { sileo } from 'sileo';
 
-import { Avatar, AvatarFallback } from '@/components/ui/avatar';
-import { Button } from '@/components/ui/button';
-import {
-    Dialog,
-    DialogContent,
-    DialogDescription,
-    DialogFooter,
-    DialogHeader,
-    DialogTitle,
-} from '@/components/ui/dialog';
-import { Input } from '@/components/ui/input';
-import { cn } from '@/lib/utils';
+import { cn } from '@/shared/lib/utils';
+import { Avatar, AvatarFallback } from '@/shared/ui/avatar';
+import { Button } from '@/shared/ui/button';
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/shared/ui/dialog';
+import { Input } from '@/shared/ui/input';
 import { useAssignRoutine } from '@/src/features/dashboard/routines/hooks';
 import { useUser, useUsers } from '@/src/features/dashboard/users/hooks';
 

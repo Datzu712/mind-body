@@ -4,16 +4,16 @@ import { CalendarClock, CircleSlash, Search, Users, XCircle } from 'lucide-react
 import { useEffect, useState } from 'react';
 import { sileo } from 'sileo';
 
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 import { useAuth, isManagementRole } from '@/hooks/use-auth';
+import { ConfirmDialog } from '@/shared/components/confirm-dialog';
+import { Button } from '@/shared/ui/button';
+import { Input } from '@/shared/ui/input';
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/shared/ui/sheet';
 import { ClassStatusBadge } from '@/src/features/dashboard/reservations/components/ClassStatusBadge';
 import { MoveSessionDialog } from '@/src/features/dashboard/reservations/components/MoveSessionDialog';
 import { ReservationActions } from '@/src/features/dashboard/reservations/components/ReservationActions';
 import { useCancelSession, useSession, useSessionReservations } from '@/src/features/dashboard/reservations/hooks';
 import { formatTime12h, isPastSession, sessionStartDate } from '@/src/features/dashboard/reservations/utils';
-import { ConfirmDialog } from '@/src/shared/components/confirm-dialog';
 
 interface SessionDetailSheetProps {
     sessionId: string | null;

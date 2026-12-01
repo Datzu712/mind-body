@@ -1,9 +1,9 @@
 import { createFileRoute, Outlet, redirect, useRouterState } from '@tanstack/react-router';
 
-import { SidebarProvider, SidebarInset } from '@/components/ui/sidebar';
 import type { AuthUser } from '@/hooks/use-auth';
 import { AUTH_QUERY_KEY } from '@/hooks/use-auth';
-import { apiFetch, ApiError, getLoginUrl } from '@/lib/api';
+import { apiFetch, ApiError, getLoginUrl } from '@/shared/api/http-client';
+import { SidebarProvider, SidebarInset } from '@/shared/ui/sidebar';
 import { AppSidebar } from '@/src/features/dashboard/components/app-sidebar';
 
 export const Route = createFileRoute('/dashboard')({

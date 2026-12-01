@@ -1,8 +1,8 @@
 import { createFileRoute } from '@tanstack/react-router';
 
-import { DashboardHeader } from '@/src/features/dashboard/components/dashboard-header';
+import { DashboardHeader } from '@/shared/components/dashboard-header/dashboard-header';
+import { PageHeader } from '@/shared/components/page-header';
 import { WeekCalendarTab } from '@/src/features/dashboard/reservations/components/WeekCalendarTab';
-import { PageHeader } from '@/src/shared/components/page-header';
 
 export const Route = createFileRoute('/dashboard/reservations')({
     component: ReservationsPage,

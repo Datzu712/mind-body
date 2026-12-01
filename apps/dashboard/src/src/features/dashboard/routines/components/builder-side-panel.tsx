@@ -1,7 +1,7 @@
 import { BookOpen, ChevronsRight, Sparkles } from 'lucide-react';
 import type { ReactNode } from 'react';
 
-import { Button } from '@/components/ui/button';
+import { Button } from '@/shared/ui/button';
 import { ForgePanel } from '@/src/features/dashboard/routines/components/forge-panel';
 import type { ForgeChat } from '@/src/features/dashboard/routines/use-forge-chat';
 

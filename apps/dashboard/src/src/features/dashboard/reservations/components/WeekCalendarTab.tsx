@@ -3,11 +3,11 @@ import { es } from 'date-fns/locale';
 import { CalendarX2, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Fragment, useEffect, useState } from 'react';
 
-import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useAuth, isManagementRole } from '@/hooks/use-auth';
-import { cn } from '@/lib/utils';
+import { cn } from '@/shared/lib/utils';
+import { Button } from '@/shared/ui/button';
+import { Card, CardContent } from '@/shared/ui/card';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/shared/ui/select';
 import { SessionCard } from '@/src/features/dashboard/reservations/components/SessionCard';
 import { SessionDetailSheet } from '@/src/features/dashboard/reservations/components/SessionDetailSheet';
 import { useGymClasses, useTrainers, useWeekSessions } from '@/src/features/dashboard/reservations/hooks';

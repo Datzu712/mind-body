@@ -13,8 +13,8 @@ import {
     type LucideIcon,
 } from 'lucide-react';
 
-import { Button } from '@/components/ui/button';
-import { getLoginUrl } from '@/lib/api';
+import { getLoginUrl } from '@/shared/api/http-client';
+import { Button } from '@/shared/ui/button';
 import { BrandLockup } from '@/src/features/landing/components/brand-lockup';
 import { ImagePlaceholder } from '@/src/features/landing/components/image-placeholder';
 import { LiveAgenda } from '@/src/features/landing/components/live-agenda';

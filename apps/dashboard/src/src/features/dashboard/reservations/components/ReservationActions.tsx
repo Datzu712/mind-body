@@ -2,20 +2,20 @@ import { CalendarClock, MoreHorizontal, UserCheck, UserX, XCircle } from 'lucide
 import { useState } from 'react';
 import { sileo } from 'sileo';
 
-import { Button } from '@/components/ui/button';
+import { useAuth, isManagementRole } from '@/hooks/use-auth';
+import { ConfirmDialog } from '@/shared/components/confirm-dialog';
+import { Button } from '@/shared/ui/button';
 import {
     DropdownMenu,
     DropdownMenuContent,
     DropdownMenuItem,
     DropdownMenuSeparator,
     DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
-import { useAuth, isManagementRole } from '@/hooks/use-auth';
+} from '@/shared/ui/dropdown-menu';
 import { RescheduleDialog } from '@/src/features/dashboard/reservations/components/RescheduleDialog';
 import { useCancelReservation, useMarkAttendance } from '@/src/features/dashboard/reservations/hooks';
 import type { ClassSession, Reservation } from '@/src/features/dashboard/reservations/types';
 import { isLateCancellation, isPastSession } from '@/src/features/dashboard/reservations/utils';
-import { ConfirmDialog } from '@/src/shared/components/confirm-dialog';
 
 interface ReservationActionsProps {
     reservation: Reservation;

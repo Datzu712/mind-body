@@ -11,9 +11,9 @@ import {
 } from 'lucide-react';
 import { Fragment, useEffect, useRef, useState } from 'react';
 
-import { Button } from '@/components/ui/button';
-import { Textarea } from '@/components/ui/textarea';
-import { cn } from '@/lib/utils';
+import { cn } from '@/shared/lib/utils';
+import { Button } from '@/shared/ui/button';
+import { Textarea } from '@/shared/ui/textarea';
 import { ForgeMarkdown } from '@/src/features/dashboard/routines/components/forge-markdown';
 import { ForgeOrb } from '@/src/features/dashboard/routines/components/forge-orb';
 import { useForgeActivity } from '@/src/features/dashboard/routines/use-forge-activity';

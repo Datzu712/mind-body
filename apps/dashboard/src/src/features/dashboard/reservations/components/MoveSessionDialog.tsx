@@ -3,17 +3,10 @@ import { es } from 'date-fns/locale';
 import { useEffect, useState } from 'react';
 import { sileo } from 'sileo';
 
-import { Button } from '@/components/ui/button';
-import {
-    Dialog,
-    DialogContent,
-    DialogDescription,
-    DialogFooter,
-    DialogHeader,
-    DialogTitle,
-} from '@/components/ui/dialog';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
+import { Button } from '@/shared/ui/button';
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/shared/ui/dialog';
+import { Input } from '@/shared/ui/input';
+import { Label } from '@/shared/ui/label';
 import { useMoveSession } from '@/src/features/dashboard/reservations/hooks';
 import type { SessionOccupancy } from '@/src/features/dashboard/reservations/types';
 

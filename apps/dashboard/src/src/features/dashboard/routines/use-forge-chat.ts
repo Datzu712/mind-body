@@ -1,7 +1,7 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-import { API_BASE, apiFetch } from '@/lib/api';
+import { API_BASE, apiFetch } from '@/shared/api/http-client';
 import { isForgeActivityKind, type ForgeActivityKind } from '@/src/features/dashboard/routines/forge-activity';
 import { routineKeys } from '@/src/features/dashboard/routines/hooks';
 

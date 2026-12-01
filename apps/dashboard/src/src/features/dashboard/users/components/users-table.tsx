@@ -1,6 +1,6 @@
 import { flexRender, type Table as TTable } from '@tanstack/react-table';
 
-import { Table, TableBody, TableCell, TableRow } from '@/components/ui/table';
+import { Table, TableBody, TableCell, TableRow } from '@/shared/ui/table';
 import { SortableTableHeader } from '@/src/features/dashboard/users/components/sortable-table-header';
 import { TablePaginationControls } from '@/src/features/dashboard/users/components/table-pagination-controls';
 import type { UsersTableFeatures } from '@/src/features/dashboard/users/components/users-table-features';
