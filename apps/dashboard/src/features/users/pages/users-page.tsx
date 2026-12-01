@@ -3,44 +3,41 @@ import { useTable, type SortingState, type PaginationState } from '@tanstack/rea
 import { SlidersHorizontal, Plus } from 'lucide-react';
 import { useMemo, useState, useCallback } from 'react';
 
-import { useAuth } from '@/features/auth/hooks/use-auth';
-import { isManagementRole } from '@/features/auth/lib/roles';
+import { useCanManage } from '@/features/auth/hooks/use-can-manage';
 import { CreateProfileModal } from '@/features/users/components/create-profile-modal';
 import { CreateUserModal } from '@/features/users/components/create-user-modal';
 import { UsersActiveFilters } from '@/features/users/components/users-active-filters';
-import { UsersFilterSheet, defaultFilters } from '@/features/users/components/users-filter-sheet';
-import type { UsersFilters } from '@/features/users/components/users-filter-sheet';
-import { UsersDataTable, createUsersColumns } from '@/features/users/components/users-table';
+import { UsersFilterSheet } from '@/features/users/components/users-filter-sheet';
+import { UsersDataTable } from '@/features/users/components/users-table';
+import { createUsersColumns } from '@/features/users/components/users-table-columns';
 import { usersTableFeatures } from '@/features/users/components/users-table-features';
 import { useUsers } from '@/features/users/hooks/use-users';
-import { countActiveFilters, toApiFilters } from '@/features/users/lib/filters';
-import type { UserBase, ProfileType, UsersFilters as ApiFilters } from '@/features/users/types';
+import { countActiveFilters, DEFAULT_USERS_FILTER_FORM, toApiFilters } from '@/features/users/lib/filters';
+import { PROFILE_TYPES } from '@/features/users/lib/labels';
+import type { UserBase, ProfileType, UsersFilterForm, UsersFilters } from '@/features/users/types';
 import { DashboardHeader } from '@/shared/components/dashboard-header/dashboard-header';
 import { PageHeader } from '@/shared/components/page-header';
 import { Button } from '@/shared/ui/button';
 
-const ALL_PROFILE_TYPES: ProfileType[] = ['MEMBER', 'TRAINER', 'STAFF'];
-
 export function UsersPage() {
     const navigate = useNavigate();
     // Crear usuarios y perfiles es ADMIN/STAFF en la API; el TRAINER solo consulta.
-    const { user: authUser } = useAuth();
-    const canManage = isManagementRole(authUser?.roles);
+    const canManage = useCanManage();
     const [sheetOpen, setSheetOpen] = useState(false);
     const [createModalOpen, setCreateModalOpen] = useState(false);
     const [profileModalUser, setProfileModalUser] = useState<{ user: UserBase; type: ProfileType } | null>(null);
-    const [filters, setFilters] = useState<UsersFilters>(defaultFilters);
+    const [filters, setFilters] = useState<UsersFilterForm>(DEFAULT_USERS_FILTER_FORM);
     const [sorting, setSorting] = useState<SortingState>([]);
     const [pagination, setPagination] = useState<PaginationState>({ pageIndex: 0, pageSize: 10 });
 
-    const apiFilters = useMemo<ApiFilters>(() => {
+    const apiFilters = useMemo<UsersFilters>(() => {
         const sort = sorting[0];
         return {
             ...toApiFilters(filters),
             page: pagination.pageIndex + 1,
             limit: pagination.pageSize,
             ...(sort && {
-                sortBy: sort.id as ApiFilters['sortBy'],
+                sortBy: sort.id as UsersFilters['sortBy'],
                 sortDir: sort.desc ? 'desc' : 'asc',
             }),
         };
@@ -50,7 +47,7 @@ export function UsersPage() {
     const users = useMemo(() => response?.data ?? [], [response]);
 
     // Filtering or sorting changes the result set, so jump back to the first page.
-    const handleApplyFilters = useCallback((next: UsersFilters) => {
+    const handleApplyFilters = useCallback((next: UsersFilterForm) => {
         setFilters(next);
         setPagination((p) => ({ ...p, pageIndex: 0 }));
     }, []);
@@ -134,7 +131,7 @@ export function UsersPage() {
                     isLoading={isLoading}
                     isError={isError}
                     hasActiveFilters={activeCount > 0}
-                    onClearFilters={() => handleApplyFilters(defaultFilters)}
+                    onClearFilters={() => handleApplyFilters(DEFAULT_USERS_FILTER_FORM)}
                 />
 
                 <UsersFilterSheet
@@ -154,7 +151,7 @@ export function UsersPage() {
                         userId={profileModalUser.user.id}
                         userName={profileModalUser.user.fullName}
                         suggestedType={profileModalUser.type}
-                        availableTypes={ALL_PROFILE_TYPES.filter((t) => !profileModalUser.user.profiles.includes(t))}
+                        availableTypes={PROFILE_TYPES.filter((t) => !profileModalUser.user.profiles.includes(t))}
                     />
                 )}
             </div>

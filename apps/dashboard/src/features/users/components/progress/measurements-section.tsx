@@ -1,17 +1,17 @@
 import { useMemo, useState } from 'react';
 import { CartesianGrid, Line, LineChart, XAxis, YAxis } from 'recharts';
 
+import { MeasurementComparisonCard } from '@/features/users/components/progress/measurement-comparison-card';
+import { useMemberMeasurements, useMemberMeasurementSummary } from '@/features/users/hooks/use-member-progress';
 import {
     METRICS,
     MEASUREMENT_PERIODS,
     measurementRange,
-    fmtMonth,
     type MetricKey,
     type MeasurementPeriodKey,
-} from '@/features/users/components/progress/constants';
-import { MeasurementComparisonCard } from '@/features/users/components/progress/measurement-comparison-card';
-import { useMemberMeasurements, useMemberMeasurementSummary } from '@/features/users/hooks/use-member-progress';
+} from '@/features/users/lib/measurement-metrics';
 import type { Measurement } from '@/features/users/types';
+import { fmtMonth } from '@/shared/lib/dates';
 import { cn } from '@/shared/lib/utils';
 import { Button } from '@/shared/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/shared/ui/card';

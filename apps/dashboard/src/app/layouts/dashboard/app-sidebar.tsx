@@ -1,21 +1,12 @@
 import { Link, useLocation } from '@tanstack/react-router';
-import {
-    LayoutDashboard,
-    Users,
-    CalendarDays,
-    ClipboardList,
-    Dumbbell,
-    LogOut,
-    BicepsFlexed,
-    ChevronsUpDown,
-    ExternalLink,
-    Settings,
-    type LucideIcon,
-} from 'lucide-react';
+import { LogOut, ChevronsUpDown, ExternalLink, Settings } from 'lucide-react';
 
 import { getAccountUrl } from '@/features/auth/api/auth';
 import { useAuth } from '@/features/auth/hooks/use-auth';
-import { isManagementRole } from '@/features/auth/lib/roles';
+import { getRoleLabel } from '@/features/auth/lib/roles';
+import { useNavItems } from '@/shared/hooks/use-nav-items';
+import { NAV_GROUPS, type NavItem } from '@/shared/lib/navigation';
+import { getInitials } from '@/shared/lib/utils';
 import { Avatar, AvatarFallback } from '@/shared/ui/avatar';
 import {
     DropdownMenu,
@@ -39,70 +30,14 @@ import {
     SidebarSeparator,
 } from '@/shared/ui/sidebar';
 
-// `management`: toda acción de la pantalla es ADMIN/STAFF en la API, así que al
-// TRAINER no se le ofrece la entrada (cada request respondería 403).
-const mainNavItems: Array<{
-    title: string;
-    href: string;
-    icon: LucideIcon;
-    exact?: boolean;
-    management?: boolean;
-}> = [
-    {
-        title: 'Dashboard',
-        href: '/dashboard',
-        icon: LayoutDashboard,
-        exact: true,
-    },
-    {
-        title: 'Usuarios',
-        href: '/dashboard/users',
-        icon: Users,
-    },
-    {
-        title: 'Clases',
-        href: '/dashboard/classes',
-        icon: Dumbbell,
-        management: true,
-    },
-    {
-        title: 'Reservas',
-        href: '/dashboard/reservations',
-        icon: CalendarDays,
-    },
-];
-
-const trainingNavItems: Array<{ title: string; href: string; icon: LucideIcon; exact?: boolean }> = [
-    {
-        title: 'Ejercicios',
-        href: '/dashboard/exercises',
-        icon: BicepsFlexed,
-    },
-    {
-        title: 'Rutinas',
-        href: '/dashboard/routines',
-        icon: ClipboardList,
-    },
-];
-
-function getInitials(name: string): string {
-    return name
-        .split(' ')
-        .slice(0, 2)
-        .map((w) => w[0])
-        .join('')
-        .toUpperCase();
-}
-
-function getRoleLabel(roles: string[]): string {
-    if (roles.includes('STAFF')) return 'Staff';
-    if (roles.includes('TRAINER')) return 'Entrenador';
-    return 'Usuario';
+function isNavActive(item: NavItem, pathname: string): boolean {
+    return item.exact ? pathname === item.href : pathname === item.href || pathname.startsWith(item.href + '/');
 }
 
 export function AppSidebar() {
     const pathname = useLocation().pathname;
     const { user, logout } = useAuth();
+    const navItems = useNavItems();
 
     return (
         <Sidebar collapsible="icon" className="border-r border-sidebar-border">
@@ -119,63 +54,33 @@ export function AppSidebar() {
             </SidebarHeader>
 
             <SidebarContent>
-                <SidebarGroup>
-                    <SidebarGroupLabel className="text-muted-foreground/70 uppercase text-xs tracking-wider">
-                        Principal
-                    </SidebarGroupLabel>
-                    <SidebarGroupContent>
-                        <SidebarMenu>
-                            {mainNavItems
-                                .filter((item) => !item.management || isManagementRole(user?.roles))
-                                .map((item) => (
-                                    <SidebarMenuItem key={item.href}>
-                                        <SidebarMenuButton
-                                            asChild
-                                            isActive={
-                                                item.exact
-                                                    ? pathname === item.href
-                                                    : pathname === item.href || pathname.startsWith(item.href + '/')
-                                            }
-                                            tooltip={item.title}
-                                        >
-                                            <Link to={item.href}>
-                                                <item.icon className="h-4 w-4" />
-                                                <span>{item.title}</span>
-                                            </Link>
-                                        </SidebarMenuButton>
-                                    </SidebarMenuItem>
-                                ))}
-                        </SidebarMenu>
-                    </SidebarGroupContent>
-                </SidebarGroup>
-
-                <SidebarGroup>
-                    <SidebarGroupLabel className="text-muted-foreground/70 uppercase text-xs tracking-wider">
-                        Entrenamiento
-                    </SidebarGroupLabel>
-                    <SidebarGroupContent>
-                        <SidebarMenu>
-                            {trainingNavItems.map((item) => (
-                                <SidebarMenuItem key={item.href}>
-                                    <SidebarMenuButton
-                                        asChild
-                                        isActive={
-                                            item.exact
-                                                ? pathname === item.href
-                                                : pathname === item.href || pathname.startsWith(item.href + '/')
-                                        }
-                                        tooltip={item.title}
-                                    >
-                                        <Link to={item.href}>
-                                            <item.icon className="h-4 w-4" />
-                                            <span>{item.title}</span>
-                                        </Link>
-                                    </SidebarMenuButton>
-                                </SidebarMenuItem>
-                            ))}
-                        </SidebarMenu>
-                    </SidebarGroupContent>
-                </SidebarGroup>
+                {NAV_GROUPS.map((group) => (
+                    <SidebarGroup key={group}>
+                        <SidebarGroupLabel className="text-muted-foreground/70 uppercase text-xs tracking-wider">
+                            {group}
+                        </SidebarGroupLabel>
+                        <SidebarGroupContent>
+                            <SidebarMenu>
+                                {navItems
+                                    .filter((item) => item.group === group)
+                                    .map((item) => (
+                                        <SidebarMenuItem key={item.href}>
+                                            <SidebarMenuButton
+                                                asChild
+                                                isActive={isNavActive(item, pathname)}
+                                                tooltip={item.title}
+                                            >
+                                                <Link to={item.href}>
+                                                    <item.icon className="h-4 w-4" />
+                                                    <span>{item.title}</span>
+                                                </Link>
+                                            </SidebarMenuButton>
+                                        </SidebarMenuItem>
+                                    ))}
+                            </SidebarMenu>
+                        </SidebarGroupContent>
+                    </SidebarGroup>
+                ))}
             </SidebarContent>
 
             <SidebarFooter className="p-2">

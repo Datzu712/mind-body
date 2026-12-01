@@ -12,20 +12,13 @@ import {
     useUpdateExerciseItem,
 } from '@/features/routines/hooks/use-routine-exercises';
 import { useUpdateRoutine } from '@/features/routines/hooks/use-routine-mutations';
-import type { RoutineDetail, RoutineStatus } from '@/features/routines/types';
+import { ROUTINE_STATUS_LABELS } from '@/features/routines/lib/status';
+import type { RoutineDetail } from '@/features/routines/types';
 import { Badge } from '@/shared/ui/badge';
 import { Button } from '@/shared/ui/button';
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/shared/ui/empty';
 import { Input } from '@/shared/ui/input';
 import { Textarea } from '@/shared/ui/textarea';
-
-const statusLabels: Record<RoutineStatus, string> = {
-    DRAFT: 'Borrador',
-    ACTIVE: 'Activa',
-    PAUSED: 'Pausada',
-    FINISHED: 'Finalizada',
-    ARCHIVED: 'Archivada',
-};
 
 interface RoutineEditorProps {
     routine: RoutineDetail;
@@ -82,7 +75,7 @@ export function RoutineEditor({ routine, disabled, onShowDetail }: RoutineEditor
             <div className="rounded-lg border border-border bg-card p-4">
                 <div className="mb-3 flex items-center justify-between gap-3">
                     <Badge variant={routine.status === 'ACTIVE' ? 'default' : 'secondary'}>
-                        {statusLabels[routine.status]}
+                        {ROUTINE_STATUS_LABELS[routine.status]}
                     </Badge>
                     <div className="flex items-center gap-2">
                         {routine.status === 'DRAFT' && (

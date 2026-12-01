@@ -1,7 +1,15 @@
-import type { UsersFilters } from '@/features/users/components/users-filter-sheet';
-import type { UsersFilters as ApiFilters } from '@/features/users/types';
+import type { UsersFilterForm, UsersFilters } from '@/features/users/types';
 
-export function countActiveFilters(f: UsersFilters): number {
+export const DEFAULT_USERS_FILTER_FORM: UsersFilterForm = {
+    profile: 'ALL',
+    status: 'ALL',
+    name: '',
+    email: '',
+    phone: '',
+    dni: '',
+};
+
+export function countActiveFilters(f: UsersFilterForm): number {
     return [
         f.profile !== 'ALL',
         f.status !== 'ALL',
@@ -12,7 +20,7 @@ export function countActiveFilters(f: UsersFilters): number {
     ].filter(Boolean).length;
 }
 
-export function toApiFilters(f: UsersFilters): ApiFilters {
+export function toApiFilters(f: UsersFilterForm): UsersFilters {
     return {
         name: f.name || undefined,
         email: f.email || undefined,

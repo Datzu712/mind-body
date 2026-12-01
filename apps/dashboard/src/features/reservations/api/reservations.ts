@@ -1,4 +1,4 @@
-import { ApiSession, toSession } from '@/features/reservations/api/wire';
+import { type ApiSession, toSession } from '@/features/reservations/api/sessions';
 import type { SessionOccupancy } from '@/features/reservations/types';
 import { apiFetch } from '@/shared/api/http-client';
 

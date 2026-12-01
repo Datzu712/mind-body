@@ -3,13 +3,13 @@ import { es } from 'date-fns/locale';
 import { CalendarX2, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Fragment, useEffect, useState } from 'react';
 
-import { useAuth } from '@/features/auth/hooks/use-auth';
-import { isManagementRole } from '@/features/auth/lib/roles';
+import { useCanManage } from '@/features/auth/hooks/use-can-manage';
 import { SessionCard } from '@/features/reservations/components/session-card';
 import { SessionDetailSheet } from '@/features/reservations/components/session-detail-sheet';
 import { useGymClasses, useTrainers } from '@/features/reservations/hooks/use-classes';
 import { useWeekSessions } from '@/features/reservations/hooks/use-sessions';
 import { formatTime12h, formatWeekLabel, weekStartForOffset } from '@/features/reservations/lib/schedule';
+import { toIsoDate } from '@/shared/lib/dates';
 import { cn } from '@/shared/lib/utils';
 import { Button } from '@/shared/ui/button';
 import { Card, CardContent } from '@/shared/ui/card';
@@ -19,8 +19,7 @@ export function WeekCalendarTab() {
     // Sin rol de gestión el calendario pide `mine=true` (agenda propia), y el
     // listado de entrenadores (GET /classes/trainer-options, ADMIN/STAFF) no se
     // pide ni se muestra: filtrar por entrenador no aporta nada sobre tu agenda.
-    const { user: authUser } = useAuth();
-    const canManage = isManagementRole(authUser?.roles);
+    const canManage = useCanManage();
     const [weekOffset, setWeekOffset] = useState(0);
     const [classFilter, setClassFilter] = useState('all');
     const [trainerFilter, setTrainerFilter] = useState('all');
@@ -53,7 +52,7 @@ export function WeekCalendarTab() {
     // línea posicionada proporcionalmente a los minutos dentro de la fila de
     // la hora actual (estilo Google Calendar). Si la hora actual no tiene
     // fila (fuera del rango de franjas), la línea se oculta.
-    const todayKey = format(now, 'yyyy-MM-dd');
+    const todayKey = toIsoDate(now);
     const nowRow = times.findIndex((t) => t.slice(0, 2) === format(now, 'HH'));
     const nowMinutePct = (now.getMinutes() / 60) * 100;
 
@@ -152,7 +151,7 @@ export function WeekCalendarTab() {
                             >
                                 <div className="sticky top-0 z-10 border-b border-border bg-card" />
                                 {days.map((day) => {
-                                    const isToday = format(day, 'yyyy-MM-dd') === todayKey;
+                                    const isToday = toIsoDate(day) === todayKey;
                                     return (
                                         <div
                                             key={day.toISOString()}
@@ -171,7 +170,7 @@ export function WeekCalendarTab() {
                                             {formatTime12h(time)}
                                         </div>
                                         {days.map((day) => {
-                                            const dayKey = format(day, 'yyyy-MM-dd');
+                                            const dayKey = toIsoDate(day);
                                             const cell = sessions.filter(
                                                 (s) =>
                                                     s.date === dayKey && s.startTime.slice(0, 2) === time.slice(0, 2),

@@ -83,8 +83,6 @@ export interface StaffProfile {
     status: RecordStatus;
 }
 
-export type ProfileData = MemberProfile | TrainerProfile | StaffProfile;
-
 // --- Member progress (measurements + activity) -----------------------------
 // Mirrors the mobile API shapes (apps/mobile/lib/api/types/). Numeric columns
 // come back from the backend as strings (drizzle numeric); parse with Number()
@@ -192,10 +190,6 @@ export interface UpdateTrainerProfileInput {
     biography?: string;
 }
 
-export interface UpdateStaffProfileInput {
-    hiredAt?: string;
-}
-
 export interface TsePersonData {
     fullName: string;
     dni: string;
@@ -210,4 +204,28 @@ export interface CreateMembershipInput {
     startDate: string;
     endDate: string;
     planId?: string;
+}
+
+/** The users-list filter form (UI state); `toApiFilters` turns it into `UsersFilters`. */
+export interface UsersFilterForm {
+    profile: ProfileType | 'ALL';
+    status: RecordStatus | 'ALL';
+    name: string;
+    email: string;
+    phone: string;
+    dni: string;
+}
+
+/** Values of the profile "General" tab form. */
+export interface GeneralFormValues {
+    fullName: string;
+    dni: string;
+    dniType: DniType | '';
+    birthDate: string;
+    phone: string;
+    emergencyContactName: string;
+    emergencyContactPhone: string;
+    notes: string;
+    specialty: string;
+    biography: string;
 }

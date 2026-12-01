@@ -1,18 +1,19 @@
 import { useMutation, useQuery } from '@tanstack/react-query';
-import { addDays, format } from 'date-fns';
+import { addDays } from 'date-fns';
 
 import { fetchRescheduleOptions } from '@/features/reservations/api/reservations';
 import { cancelSession, fetchSession, fetchSessions, moveSession } from '@/features/reservations/api/sessions';
 import { reservationKeys } from '@/features/reservations/hooks/query-keys';
 import { useInvalidateReservations } from '@/features/reservations/hooks/use-invalidate-reservations';
 import { weekStartForOffset } from '@/features/reservations/lib/schedule';
+import { toIsoDate } from '@/shared/lib/dates';
 
 // `mine`: agenda propia del entrenador. Es un filtro del servidor, no un permiso —
 // el catálogo completo lo puede leer cualquier rol autenticado.
 export function useWeekSessions(weekOffset: number, mine = false) {
     const start = weekStartForOffset(weekOffset);
-    const from = format(start, 'yyyy-MM-dd');
-    const to = format(addDays(start, 6), 'yyyy-MM-dd');
+    const from = toIsoDate(start);
+    const to = toIsoDate(addDays(start, 6));
     return useQuery({
         queryKey: reservationKeys.sessions(from, to, mine),
         queryFn: async () => fetchSessions(from, to, mine),

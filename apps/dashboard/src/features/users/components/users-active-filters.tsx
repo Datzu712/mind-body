@@ -1,37 +1,31 @@
 import { X } from 'lucide-react';
 
-import { defaultFilters, type UsersFilters } from '@/features/users/components/users-filter-sheet';
+import { DEFAULT_USERS_FILTER_FORM } from '@/features/users/lib/filters';
+import { PROFILE_TYPE_LABELS, RECORD_STATUS_LABELS } from '@/features/users/lib/labels';
+import type { UsersFilterForm } from '@/features/users/types';
 import { Button } from '@/shared/ui/button';
 
-const profileLabels: Record<string, string> = {
-    MEMBER: 'Miembro',
-    TRAINER: 'Entrenador',
-    STAFF: 'Staff',
-};
-
-const statusLabels: Record<string, string> = {
-    ACTIVE: 'Activo',
-    INACTIVE: 'Inactivo',
-    ARCHIVED: 'Archivado',
-};
-
 interface UsersActiveFiltersProps {
-    filters: UsersFilters;
-    onChange: (filters: UsersFilters) => void;
+    filters: UsersFilterForm;
+    onChange: (filters: UsersFilterForm) => void;
 }
 
 export function UsersActiveFilters({ filters, onChange }: UsersActiveFiltersProps) {
-    const chips: Array<{ key: keyof UsersFilters; label: string }> = [];
+    const chips: Array<{ key: keyof UsersFilterForm; label: string }> = [];
     if (filters.name) chips.push({ key: 'name', label: `Nombre: ${filters.name}` });
     if (filters.email) chips.push({ key: 'email', label: `Email: ${filters.email}` });
     if (filters.phone) chips.push({ key: 'phone', label: `Teléfono: ${filters.phone}` });
     if (filters.dni) chips.push({ key: 'dni', label: `Cédula: ${filters.dni}` });
-    if (filters.profile !== 'ALL') chips.push({ key: 'profile', label: `Perfil: ${profileLabels[filters.profile]}` });
-    if (filters.status !== 'ALL') chips.push({ key: 'status', label: `Estado: ${statusLabels[filters.status]}` });
+    if (filters.profile !== 'ALL') {
+        chips.push({ key: 'profile', label: `Perfil: ${PROFILE_TYPE_LABELS[filters.profile]}` });
+    }
+    if (filters.status !== 'ALL') {
+        chips.push({ key: 'status', label: `Estado: ${RECORD_STATUS_LABELS[filters.status]}` });
+    }
 
     if (chips.length === 0) return null;
 
-    const remove = (key: keyof UsersFilters) => onChange({ ...filters, [key]: defaultFilters[key] });
+    const remove = (key: keyof UsersFilterForm) => onChange({ ...filters, [key]: DEFAULT_USERS_FILTER_FORM[key] });
 
     return (
         <div className="mb-4 flex flex-wrap items-center gap-2">
@@ -57,7 +51,7 @@ export function UsersActiveFilters({ filters, onChange }: UsersActiveFiltersProp
                     variant="ghost"
                     size="sm"
                     className="h-7 text-xs text-muted-foreground"
-                    onClick={() => onChange(defaultFilters)}
+                    onClick={() => onChange(DEFAULT_USERS_FILTER_FORM)}
                 >
                     Limpiar todo
                 </Button>

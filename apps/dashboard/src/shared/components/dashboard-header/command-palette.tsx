@@ -1,14 +1,7 @@
 import { useNavigate } from '@tanstack/react-router';
-import {
-    LayoutDashboard,
-    Users,
-    Dumbbell,
-    CalendarDays,
-    BicepsFlexed,
-    ClipboardList,
-    type LucideIcon,
-} from 'lucide-react';
 
+import { useNavItems } from '@/shared/hooks/use-nav-items';
+import { NAV_GROUPS } from '@/shared/lib/navigation';
 import {
     Command,
     CommandDialog,
@@ -19,30 +12,13 @@ import {
     CommandItem,
 } from '@/shared/ui/command';
 
-interface NavItem {
-    group: 'Principal' | 'Entrenamiento';
-    title: string;
-    href: string;
-    icon: LucideIcon;
-}
-
-const navItems: NavItem[] = [
-    { group: 'Principal', title: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
-    { group: 'Principal', title: 'Usuarios', href: '/dashboard/users', icon: Users },
-    { group: 'Principal', title: 'Clases', href: '/dashboard/classes', icon: Dumbbell },
-    { group: 'Principal', title: 'Reservas', href: '/dashboard/reservations', icon: CalendarDays },
-    { group: 'Entrenamiento', title: 'Ejercicios', href: '/dashboard/exercises', icon: BicepsFlexed },
-    { group: 'Entrenamiento', title: 'Rutinas', href: '/dashboard/routines', icon: ClipboardList },
-];
-
-const groups: Array<NavItem['group']> = ['Principal', 'Entrenamiento'];
-
 interface CommandPaletteProps {
     open: boolean;
     onOpenChange: (open: boolean) => void;
 }
 
 export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
+    const navItems = useNavItems();
     const navigate = useNavigate();
 
     const go = (href: string) => {
@@ -61,7 +37,7 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
                 <CommandInput placeholder="Buscar páginas y acciones..." />
                 <CommandList>
                     <CommandEmpty>Sin resultados.</CommandEmpty>
-                    {groups.map((group) => (
+                    {NAV_GROUPS.map((group) => (
                         <CommandGroup key={group} heading={group}>
                             {navItems
                                 .filter((item) => item.group === group)

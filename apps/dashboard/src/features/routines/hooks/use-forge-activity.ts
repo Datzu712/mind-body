@@ -15,7 +15,7 @@ import {
 
 const HEARTBEAT_MS = 250;
 
-export interface ForgeActivityView {
+interface ForgeActivityView {
     orbState: OrbState;
     message: string;
     /** Segundos transcurridos del turno en curso (0 en idle). */

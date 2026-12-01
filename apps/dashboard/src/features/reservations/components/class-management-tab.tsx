@@ -2,8 +2,7 @@ import { Plus, Search, MoreHorizontal, Edit, Power, Trash2 } from 'lucide-react'
 import { useMemo, useState } from 'react';
 import { sileo } from 'sileo';
 
-import { useAuth } from '@/features/auth/hooks/use-auth';
-import { isManagementRole } from '@/features/auth/lib/roles';
+import { useCanManage } from '@/features/auth/hooks/use-can-manage';
 import { ClassFormDialog } from '@/features/reservations/components/class-form-dialog';
 import { ClassStatusBadge } from '@/features/reservations/components/class-status-badge';
 import {
@@ -16,6 +15,7 @@ import {
 import { formatScheduleLabel } from '@/features/reservations/lib/schedule';
 import type { ClassFormData, ClassStatus, GymClass } from '@/features/reservations/types';
 import { ConfirmDialog } from '@/shared/components/confirm-dialog';
+import { getErrorMessage } from '@/shared/lib/errors';
 import { Button } from '@/shared/ui/button';
 import { Card, CardContent } from '@/shared/ui/card';
 import {
@@ -32,8 +32,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 export function ClassManagementTab() {
     // Crear, editar, cambiar estado y eliminar clases es ADMIN/STAFF en la API;
     // el TRAINER solo consulta el listado.
-    const { user: authUser } = useAuth();
-    const canManage = isManagementRole(authUser?.roles);
+    const canManage = useCanManage();
     const { data: classes = [] } = useGymClasses();
     const createClass = useCreateClass();
     const updateClass = useUpdateClass();
@@ -67,7 +66,7 @@ export function ClassManagementTab() {
             sileo.success({ title: `Clase "${data.name}" creada` });
             return { success: true };
         } catch (error) {
-            return { success: false, error: error instanceof Error ? error.message : 'No se pudo crear la clase' };
+            return { success: false, error: getErrorMessage(error, 'No se pudo crear la clase') };
         }
     };
 
@@ -96,7 +95,7 @@ export function ClassManagementTab() {
             }
             return { success: true };
         } catch (error) {
-            return { success: false, error: error instanceof Error ? error.message : 'No se pudo actualizar' };
+            return { success: false, error: getErrorMessage(error, 'No se pudo actualizar') };
         }
     };
 
@@ -111,7 +110,7 @@ export function ClassManagementTab() {
                 }
             })
             .catch((error: unknown) => {
-                sileo.error({ title: error instanceof Error ? error.message : 'No se pudo cambiar el estado' });
+                sileo.error({ title: getErrorMessage(error, 'No se pudo cambiar el estado') });
             });
     };
 
@@ -127,7 +126,7 @@ export function ClassManagementTab() {
                 }
             })
             .catch((error: unknown) => {
-                sileo.error({ title: error instanceof Error ? error.message : 'No se pudo eliminar la clase' });
+                sileo.error({ title: getErrorMessage(error, 'No se pudo eliminar la clase') });
             });
         setConfirmDialog({ open: false, item: null });
     };

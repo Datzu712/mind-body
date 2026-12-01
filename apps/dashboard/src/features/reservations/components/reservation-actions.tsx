@@ -2,8 +2,7 @@ import { CalendarClock, MoreHorizontal, UserCheck, UserX, XCircle } from 'lucide
 import { useState } from 'react';
 import { sileo } from 'sileo';
 
-import { useAuth } from '@/features/auth/hooks/use-auth';
-import { isManagementRole } from '@/features/auth/lib/roles';
+import { useCanManage } from '@/features/auth/hooks/use-can-manage';
 import { RescheduleDialog } from '@/features/reservations/components/reschedule-dialog';
 import { useCancelReservation, useMarkAttendance } from '@/features/reservations/hooks/use-reservations';
 import { isLateCancellation, isPastSession } from '@/features/reservations/lib/schedule';
@@ -34,8 +33,7 @@ export function ReservationActions({ reservation, session }: ReservationActionsP
     const [rescheduleOpen, setRescheduleOpen] = useState(false);
     // Asistencia, cancelación y reprogramación son ADMIN/STAFF en la API; el
     // TRAINER solo consulta el roster.
-    const { user: authUser } = useAuth();
-    const canManage = isManagementRole(authUser?.roles);
+    const canManage = useCanManage();
     const cancelReservation = useCancelReservation();
     const markAttendanceMutation = useMarkAttendance();
 

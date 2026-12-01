@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, BarChart, Bar } from 'recharts';
 
 import { usePopularClasses, useReservationsTrend } from '@/features/stats/hooks/use-stats';
+import { parseLocalDate } from '@/shared/lib/dates';
 import { Card, CardContent, CardHeader, CardTitle } from '@/shared/ui/card';
 
 const GRID = 'oklch(0.28 0.005 260)';
@@ -60,7 +61,7 @@ function ChartCard({
 
 /** 'YYYY-MM-DD' → '4 ago'. Parsed as local time so the bucket keeps its business date. */
 function weekLabel(week: string): string {
-    return new Intl.DateTimeFormat('es-CR', { day: 'numeric', month: 'short' }).format(new Date(`${week}T00:00:00`));
+    return new Intl.DateTimeFormat('es-CR', { day: 'numeric', month: 'short' }).format(parseLocalDate(week));
 }
 
 export function ReservationsTrendChart() {

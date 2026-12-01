@@ -5,6 +5,8 @@ import { sileo } from 'sileo';
 
 import { useMoveSession } from '@/features/reservations/hooks/use-sessions';
 import type { SessionOccupancy } from '@/features/reservations/types';
+import { parseLocalDate, toIsoDate } from '@/shared/lib/dates';
+import { getErrorMessage } from '@/shared/lib/errors';
 import { Button } from '@/shared/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/shared/ui/dialog';
 import { Input } from '@/shared/ui/input';
@@ -37,12 +39,12 @@ export function MoveSessionDialog({ open, onOpenChange, session }: MoveSessionDi
             .mutateAsync({ id: session.id, date, startTime: time, version: session.version })
             .then(() => {
                 sileo.success({
-                    title: `Sesión movida al ${format(new Date(`${date}T00:00:00`), 'EEEE d MMM', { locale: es })}. Los miembros serán notificados.`,
+                    title: `Sesión movida al ${format(parseLocalDate(date), 'EEEE d MMM', { locale: es })}. Los miembros serán notificados.`,
                 });
                 onOpenChange(false);
             })
             .catch((error: unknown) => {
-                sileo.error({ title: error instanceof Error ? error.message : 'No se pudo mover la sesión' });
+                sileo.error({ title: getErrorMessage(error, 'No se pudo mover la sesión') });
             });
     };
 
@@ -63,7 +65,7 @@ export function MoveSessionDialog({ open, onOpenChange, session }: MoveSessionDi
                         <Input
                             id="move-date"
                             type="date"
-                            min={format(new Date(), 'yyyy-MM-dd')}
+                            min={toIsoDate(new Date())}
                             value={date}
                             onChange={(e) => setDate(e.target.value)}
                             className="bg-secondary/50 border-border"

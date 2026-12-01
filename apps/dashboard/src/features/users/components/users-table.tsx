@@ -11,8 +11,6 @@ import {
 import type { UserBase } from '@/features/users/types';
 import { Table, TableBody, TableCell, TableRow } from '@/shared/ui/table';
 
-export { createUsersColumns } from '@/features/users/components/users-table-columns';
-
 interface UsersDataTableProps {
     table: TTable<UsersTableFeatures, UserBase>;
     isLoading?: boolean;

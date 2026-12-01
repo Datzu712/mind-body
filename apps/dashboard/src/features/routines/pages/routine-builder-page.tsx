@@ -17,6 +17,7 @@ import { useForgeChat } from '@/features/routines/hooks/use-forge-chat';
 import { useAddExercise } from '@/features/routines/hooks/use-routine-exercises';
 import { useRoutine } from '@/features/routines/hooks/use-routines';
 import { DashboardHeader } from '@/shared/components/dashboard-header/dashboard-header';
+import { getErrorMessage } from '@/shared/lib/errors';
 import { Button } from '@/shared/ui/button';
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from '@/shared/ui/resizable';
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/shared/ui/sheet';
@@ -84,7 +85,7 @@ export function RoutineBuilderPage({ routineId }: { routineId: string }) {
                         addExercise.mutateAsync({ exerciseId: exercise.id }).catch((e: unknown) =>
                             sileo.error({
                                 title: 'No se pudo agregar',
-                                description: e instanceof Error ? e.message : String(e),
+                                description: getErrorMessage(e),
                             }),
                         );
                     }}

@@ -12,6 +12,7 @@ import type { RoutineSummary, RoutinesFilters } from '@/features/routines/types'
 import { ConfirmDialog } from '@/shared/components/confirm-dialog';
 import { DashboardHeader } from '@/shared/components/dashboard-header/dashboard-header';
 import { PageHeader } from '@/shared/components/page-header';
+import { getErrorMessage } from '@/shared/lib/errors';
 import { Button } from '@/shared/ui/button';
 import { Card, CardContent } from '@/shared/ui/card';
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/shared/ui/empty';
@@ -45,7 +46,7 @@ export function RoutinesPage() {
             .catch((e: unknown) =>
                 sileo.error({
                     title: 'No se pudo crear la rutina',
-                    description: e instanceof Error ? e.message : String(e),
+                    description: getErrorMessage(e),
                 }),
             );
     };
@@ -148,7 +149,7 @@ export function RoutinesPage() {
                             .catch((e: unknown) =>
                                 sileo.error({
                                     title: 'No se pudo eliminar',
-                                    description: e instanceof Error ? e.message : String(e),
+                                    description: getErrorMessage(e),
                                 }),
                             )
                             .finally(() => setToDelete(null));

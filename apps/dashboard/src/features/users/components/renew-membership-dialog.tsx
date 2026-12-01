@@ -1,9 +1,11 @@
-import { addDays, format } from 'date-fns';
+import { addDays } from 'date-fns';
 import { useEffect, useId, useState } from 'react';
 import { sileo } from 'sileo';
 
 import { useCreateMembership } from '@/features/users/hooks/use-memberships';
 import type { Membership } from '@/features/users/types';
+import { parseLocalDate, toIsoDate } from '@/shared/lib/dates';
+import { getErrorMessage } from '@/shared/lib/errors';
 import { formatDate } from '@/shared/lib/utils';
 import { Button } from '@/shared/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter, DialogDescription } from '@/shared/ui/dialog';
@@ -19,24 +21,22 @@ const DURATIONS = [
 ];
 
 /** Local 'YYYY-MM-DD'; parsing an ISO date needs the time part or it shifts to UTC. */
-const toIso = (date: Date) => format(date, 'yyyy-MM-dd');
-const fromIso = (iso: string) => new Date(`${iso}T00:00:00`);
 
 /**
  * A term covers [startDate, endDate] INCLUSIVE — that is how the backend checks
  * coverage — so 30 days means `start + 29`, and the next term can start the very
  * next day without overlapping.
  */
-const endOfTerm = (startIso: string, days: number) => toIso(addDays(fromIso(startIso), days - 1));
+const endOfTerm = (startIso: string, days: number) => toIsoDate(addDays(parseLocalDate(startIso), days - 1));
 
 /**
  * A renewal starts the day after the running term ends, so paying early does not
  * throw away the days already covered. With no running term it starts today.
  */
 function defaultStart(runningEndDate: string | undefined): string {
-    const today = toIso(new Date());
+    const today = toIsoDate(new Date());
     if (runningEndDate && runningEndDate >= today) {
-        return toIso(addDays(fromIso(runningEndDate), 1));
+        return toIsoDate(addDays(parseLocalDate(runningEndDate), 1));
     }
     return today;
 }
@@ -88,7 +88,7 @@ export function RenewMembershipDialog({ open, onOpenChange, memberId, current }:
             .catch((error: unknown) => {
                 sileo.error({
                     title: 'Error al renovar la membresia',
-                    description: error instanceof Error ? error.message : undefined,
+                    description: getErrorMessage(error),
                 });
             });
     };

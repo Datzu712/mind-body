@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router';
 
-import { MemberDetailPage } from '@/features/users/pages/member-detail-page';
+import { UserDetailPage } from '@/features/users/pages/user-detail-page';
 
 export const Route = createFileRoute('/dashboard/users/members/$id')({
     component: RouteComponent,
@@ -8,5 +8,5 @@ export const Route = createFileRoute('/dashboard/users/members/$id')({
 
 function RouteComponent() {
     const { id = '' }: { id: string } = Route.useParams();
-    return <MemberDetailPage id={id} />;
+    return <UserDetailPage id={id} profileType="MEMBER" />;
 }

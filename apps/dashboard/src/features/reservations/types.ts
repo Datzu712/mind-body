@@ -77,3 +77,10 @@ export interface Reservation {
     status: ReservationStatus;
     createdAt: string;
 }
+
+/** What a class/session mutation affected, as the API reports it. */
+export interface ApiMutationImpact {
+    affectedSessions: number;
+    affectedReservations: number;
+    cancelledReservations: number;
+}

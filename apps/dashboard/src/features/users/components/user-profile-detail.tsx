@@ -2,17 +2,17 @@ import { Mail, Calendar, Cake, Pencil, X } from 'lucide-react';
 import { useState } from 'react';
 import { sileo } from 'sileo';
 
-import { useAuth } from '@/features/auth/hooks/use-auth';
-import { isManagementRole } from '@/features/auth/lib/roles';
+import { useCanManage } from '@/features/auth/hooks/use-can-manage';
 import { MembershipCard } from '@/features/users/components/membership-card';
-import { ProfileGeneralTab, type GeneralFormValues } from '@/features/users/components/profile-general-tab';
+import { ProfileGeneralTab } from '@/features/users/components/profile-general-tab';
 import { MemberProgressTab } from '@/features/users/components/progress/member-progress-tab';
 import {
     useUpdateUser,
     useUpdateMemberProfile,
     useUpdateTrainerProfile,
 } from '@/features/users/hooks/use-user-mutations';
-import type { UserDetail, ProfileType, DniType } from '@/features/users/types';
+import { PROFILE_TYPE_LABELS, RECORD_STATUS_BADGE_CLASS, RECORD_STATUS_LABELS } from '@/features/users/lib/labels';
+import type { DniType, GeneralFormValues, ProfileType, UserDetail } from '@/features/users/types';
 import { hasChanges, formatDate, getInitials } from '@/shared/lib/utils';
 import { Avatar, AvatarFallback } from '@/shared/ui/avatar';
 import { Badge } from '@/shared/ui/badge';
@@ -27,18 +27,6 @@ interface UserProfileDetailProps {
     isOwnProfile?: boolean;
 }
 
-const statusLabels: Record<string, string> = {
-    ACTIVE: 'Activo',
-    INACTIVE: 'Inactivo',
-    ARCHIVED: 'Archivado',
-};
-
-const statusColors: Record<string, string> = {
-    ACTIVE: 'border-success/30 bg-success/20 text-success',
-    INACTIVE: 'border-border bg-muted/50 text-muted-foreground',
-    ARCHIVED: 'border-warning/30 bg-warning/20 text-warning',
-};
-
 // Entering-tab fade (Radix unmounts the leaving tab, so only the entry is animated).
 const tabContentAnim = 'animate-in fade-in-0 duration-300 ease-out';
 
@@ -46,8 +34,7 @@ export function UserProfileDetail({ user, profileType, isOwnProfile = false }: U
     const [editing, setEditing] = useState(false);
 
     // Editar el usuario y sus perfiles es ADMIN/STAFF en la API; el TRAINER solo consulta.
-    const { user: authUser } = useAuth();
-    const canManage = isManagementRole(authUser?.roles);
+    const canManage = useCanManage();
 
     const updateUser = useUpdateUser(user.id);
     const updateMember = useUpdateMemberProfile(user.id);
@@ -130,10 +117,10 @@ export function UserProfileDetail({ user, profileType, isOwnProfile = false }: U
                             </Avatar>
                             <div className="flex flex-col gap-0.5">
                                 <p className="text-lg font-semibold text-foreground">{user.fullName}</p>
-                                <p className="text-xs text-muted-foreground">{profileTypeLabels[profileType]}</p>
+                                <p className="text-xs text-muted-foreground">{PROFILE_TYPE_LABELS[profileType]}</p>
                             </div>
-                            <Badge variant="outline" className={statusColors[user.status]}>
-                                {statusLabels[user.status]}
+                            <Badge variant="outline" className={RECORD_STATUS_BADGE_CLASS[user.status]}>
+                                {RECORD_STATUS_LABELS[user.status]}
                             </Badge>
                         </div>
 
@@ -223,9 +210,3 @@ export function UserProfileDetail({ user, profileType, isOwnProfile = false }: U
         </Tabs>
     );
 }
-
-const profileTypeLabels: Record<ProfileType, string> = {
-    MEMBER: 'Miembro',
-    TRAINER: 'Entrenador',
-    STAFF: 'Staff',
-};

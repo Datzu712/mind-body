@@ -45,6 +45,9 @@ export function useForgeChat(routineId: string): ForgeChat {
         queryKey: routineKeys.forgeHistory(routineId),
         queryFn: async () => fetchForgeHistory(routineId),
         staleTime: Infinity,
+        // Dropped on unmount: the next visit re-reads what Forge remembers, so a
+        // reset (or turns sent meanwhile) never comes back from a stale cache.
+        gcTime: 0,
         retry: false,
     });
     const hydrated = useRef(false);
